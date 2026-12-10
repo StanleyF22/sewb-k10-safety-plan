@@ -2,7 +2,7 @@
 <html lang="en-AU">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none';" />
   <title>SEWB Yarning Check-In (K10) &amp; Cultural Safety Plan (APP-Secured)</title>
@@ -35,10 +35,22 @@
     }
   </script>
   <style>
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
     body {
       background-color: #FAF5EE;
       color: #241F1C;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    /* Hide scrollbar on horizontal mobile pill bars while keeping smooth touch scroll */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Touch-friendly 44px minimum tap target for mobile & tablet accessibility */
+    button, a[href], select, input, textarea, label[for], label.cursor-pointer {
+      touch-action: manipulation;
     }
     h1, h2, h3, .font-display {
       font-family: 'Fraunces', Georgia, serif;
@@ -93,8 +105,8 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- SECURITY VAULT / LOCK SCREEN MODAL (AES-256-GCM Encryption At Rest) -->
-  <div id="security-vault-modal" class="fixed inset-0 z-[70] bg-charcoal/90 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-lg w-full bg-sand rounded-2xl shadow-2xl border border-amber-900/20 overflow-hidden">
+  <div id="security-vault-modal" class="fixed inset-0 z-[70] bg-charcoal/90 backdrop-blur-sm overflow-y-auto flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-6">
+    <div class="w-full max-w-lg md:max-w-xl bg-sand rounded-t-3xl sm:rounded-2xl shadow-2xl border border-amber-900/20 overflow-hidden max-h-[94dvh] flex flex-col">
       <div class="bg-charcoal text-sand px-6 py-4 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <span class="text-2xl">🔐</span>
@@ -106,7 +118,7 @@
         <span class="text-[11px] font-mono bg-eucalyptus text-white px-2.5 py-1 rounded-full">AES-256-GCM</span>
       </div>
 
-      <div class="p-6 space-y-4 text-sm text-charcoal">
+      <div class="p-4 sm:p-6 space-y-3.5 sm:space-y-4 text-sm text-charcoal overflow-y-auto">
         <div class="bg-eucalyptusLight/60 border border-eucalyptus/30 rounded-xl p-3.5 text-xs text-charcoal space-y-1">
           <div class="font-bold text-eucalyptus">🛡️ How Your Health &amp; Cultural Information Is Protected:</div>
           <ul class="list-disc pl-4 space-y-0.5 text-earth">
@@ -201,44 +213,45 @@
   <!-- INTERACTIVE APP SHELL -->
   <div id="interactive-app-shell" class="min-h-screen flex flex-col">
 
-    <!-- Persistent Crisis Support Banner -->
-    <div class="bg-charcoal text-sand text-xs sm:text-sm py-2.5 px-4 sticky top-0 z-50 shadow-md no-print">
-      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 font-medium">
-          <span class="inline-block w-2.5 h-2.5 rounded-full bg-ochre animate-pulse"></span>
-          <span>24/7 Free Yarn &amp; Crisis Support:</span>
+    <!-- Persistent Crisis Support Banner (Single-row horizontal swipe on mobile; full bar on tablet/PC) -->
+    <div class="bg-charcoal text-sand text-xs sm:text-sm py-2 px-3 sm:px-6 sticky top-0 z-50 shadow-md no-print">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 font-semibold shrink-0">
+          <span class="inline-block w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-ochre animate-pulse"></span>
+          <span class="hidden md:inline">24/7 Free Yarn &amp; Crisis Support:</span>
+          <span class="md:hidden text-[11px]">24/7 Yarn:</span>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
-          <a href="tel:139276" class="bg-ochre hover:bg-amber-600 text-white font-semibold px-2.5 py-1 rounded-md transition">📞 13YARN (13 92 76)</a>
-          <a href="tel:1800551800" class="bg-sky-700 hover:bg-sky-800 text-white font-semibold px-2.5 py-1 rounded-md transition">🧒 Kids Helpline (1800 55 1800)</a>
-          <a href="tel:1800435799" class="bg-eucalyptus hover:bg-emerald-800 text-white font-semibold px-2.5 py-1 rounded-md transition">🤝 Brother to Brother</a>
-          <a href="tel:131114" class="bg-stone-700 hover:bg-stone-600 text-white font-semibold px-2.5 py-1 rounded-md transition">Lifeline (13 11 14)</a>
-          <a href="tel:000" class="bg-terracotta hover:bg-red-800 text-white font-bold px-2.5 py-1 rounded-md transition">🚨 000</a>
+        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5">
+          <a href="tel:139276" class="shrink-0 min-h-[34px] sm:min-h-[36px] inline-flex items-center bg-ochre hover:bg-amber-600 text-white font-bold px-2.5 py-1 rounded-lg transition">📞 13YARN (13 92 76)</a>
+          <a href="tel:1800551800" class="shrink-0 min-h-[34px] sm:min-h-[36px] inline-flex items-center bg-sky-700 hover:bg-sky-800 text-white font-semibold px-2.5 py-1 rounded-lg transition">🧒 Kids Helpline</a>
+          <a href="tel:1800435799" class="shrink-0 min-h-[34px] sm:min-h-[36px] inline-flex items-center bg-eucalyptus hover:bg-emerald-800 text-white font-semibold px-2.5 py-1 rounded-lg transition">🤝 Brother to Brother</a>
+          <a href="tel:131114" class="shrink-0 min-h-[34px] sm:min-h-[36px] inline-flex items-center bg-stone-700 hover:bg-stone-600 text-white font-semibold px-2.5 py-1 rounded-lg transition">Lifeline (13 11 14)</a>
+          <a href="tel:000" class="shrink-0 min-h-[34px] sm:min-h-[36px] inline-flex items-center bg-terracotta hover:bg-red-800 text-white font-bold px-2.5 py-1 rounded-lg transition">🚨 000</a>
         </div>
       </div>
     </div>
 
     <!-- APP 11 Security Status & Quick-Lock Bar -->
-    <div class="bg-eucalyptus text-white text-xs py-2 px-4 no-print border-b border-emerald-900/20">
-      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="security-mode-badge" class="font-bold bg-black/25 px-2.5 py-0.5 rounded-full">🔐 AES-256 Encrypted Session</span>
-          <span id="autolock-countdown" class="text-emerald-100">Auto-locks after 10 min inactivity</span>
-          <button type="button" onclick="openPrivacyNotice()" class="underline hover:text-amber-200 font-semibold">APP Privacy Notice</button>
+    <div class="bg-eucalyptus text-white text-xs py-2 px-3 sm:px-6 no-print border-b border-emerald-900/20">
+      <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between sm:justify-start gap-2">
+          <span id="security-mode-badge" class="font-bold bg-black/25 px-2.5 py-1 rounded-full">🔐 AES-256 Encrypted Session</span>
+          <span id="autolock-countdown" class="text-emerald-100">Auto-locks in 10:00</span>
+          <button type="button" onclick="openPrivacyNotice()" class="underline hover:text-amber-200 font-semibold py-1">APP Privacy Notice</button>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" onclick="exportEncryptedBackup()" class="bg-white/15 hover:bg-white/25 text-white font-bold px-2.5 py-1 rounded-lg transition" title="Download encrypted .sewbenc file">
-            💾 Encrypted Backup
+        <div class="grid grid-cols-4 sm:flex sm:flex-wrap items-center gap-1.5">
+          <button type="button" onclick="exportEncryptedBackup()" class="min-h-[36px] inline-flex items-center justify-center bg-white/15 hover:bg-white/25 text-white font-bold px-2.5 py-1.5 rounded-lg transition text-[11px] sm:text-xs" title="Download encrypted .sewbenc file">
+            💾 <span class="ml-1 hidden sm:inline">Encrypted </span>Backup
           </button>
-          <label class="cursor-pointer bg-white/15 hover:bg-white/25 text-white font-bold px-2.5 py-1 rounded-lg transition" title="Restore encrypted .sewbenc file">
-            📂 Restore
+          <label class="min-h-[36px] inline-flex items-center justify-center cursor-pointer bg-white/15 hover:bg-white/25 text-white font-bold px-2.5 py-1.5 rounded-lg transition text-[11px] sm:text-xs" title="Restore encrypted .sewbenc file">
+            📂 <span class="ml-1">Restore</span>
             <input type="file" accept=".sewbenc,.json" onchange="importEncryptedBackup(event)" class="hidden" />
           </label>
-          <button type="button" onclick="lockVaultNow()" class="bg-charcoal hover:bg-black text-sand font-bold px-3 py-1 rounded-lg transition">
-            🔒 Lock Now
+          <button type="button" onclick="lockVaultNow()" class="min-h-[36px] inline-flex items-center justify-center bg-charcoal hover:bg-black text-sand font-bold px-2.5 py-1.5 rounded-lg transition text-[11px] sm:text-xs">
+            🔒 <span class="ml-1">Lock</span>
           </button>
-          <button type="button" onclick="cryptographicShredAll()" class="bg-terracotta hover:bg-red-800 text-white font-bold px-2.5 py-1 rounded-lg transition">
-            🗑️ Purge Data
+          <button type="button" onclick="cryptographicShredAll()" class="min-h-[36px] inline-flex items-center justify-center bg-terracotta hover:bg-red-800 text-white font-bold px-2.5 py-1.5 rounded-lg transition text-[11px] sm:text-xs">
+            🗑️ <span class="ml-1">Purge</span>
           </button>
         </div>
       </div>
@@ -247,7 +260,7 @@
     <!-- Header & Accessibility / FNQ Voice Bar -->
     <header class="relative bg-sandDark border-b border-amber-900/10 overflow-hidden">
       <div class="dot-pattern opacity-15 absolute inset-0 pointer-events-none"></div>
-      <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8 relative space-y-4">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7 lg:py-8 relative space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="space-y-2 max-w-2xl">
             <div class="flex flex-wrap items-center gap-2">
@@ -270,7 +283,7 @@
           </div>
 
           <!-- Concentric Meeting Place Emblem -->
-          <div class="shrink-0 flex items-center justify-center">
+          <div class="hidden sm:flex shrink-0 items-center justify-center">
             <svg width="92" height="92" viewBox="0 0 120 120" class="drop-shadow-sm" aria-hidden="true">
               <circle cx="60" cy="60" r="54" fill="none" stroke="#C87D32" stroke-width="3" stroke-dasharray="4 4"/>
               <circle cx="60" cy="60" r="42" fill="#F4E3CE" stroke="#B54A2C" stroke-width="3"/>
@@ -295,14 +308,14 @@
               </p>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="voice-select" onchange="selectCustomVoice(this.value)" class="text-xs font-semibold bg-sand border border-stone-300 rounded-xl px-2.5 py-2 text-charcoal max-w-[220px]">
+          <div class="grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-wrap items-stretch lg:items-center gap-2 w-full lg:w-auto">
+            <select id="voice-select" onchange="selectCustomVoice(this.value)" class="min-h-[42px] text-xs font-semibold bg-sand border border-stone-300 rounded-xl px-2.5 py-2 text-charcoal w-full lg:max-w-[230px]">
               <option value="auto">Auto: Best Australian Voice (en-AU)</option>
             </select>
-            <button type="button" onclick="toggleFnqYarnStyle()" id="fnq-style-btn" class="text-xs font-bold px-3 py-2 rounded-xl bg-ochre text-white transition">
+            <button type="button" onclick="toggleFnqYarnStyle()" id="fnq-style-btn" class="min-h-[42px] text-xs font-bold px-3 py-2 rounded-xl bg-ochre text-white transition">
               🌴 FNQ Yarning Phrasing: ON
             </button>
-            <button type="button" onclick="testFnqVoice()" class="text-xs font-bold px-3 py-2 rounded-xl bg-charcoal hover:bg-stone-800 text-sand transition">
+            <button type="button" onclick="testFnqVoice()" class="min-h-[42px] text-xs font-bold px-3 py-2 rounded-xl bg-charcoal hover:bg-stone-800 text-sand transition">
               🔊 Test Yarn Voice
             </button>
           </div>
@@ -314,31 +327,31 @@
       </div>
     </header>
 
-    <!-- Step Navigation -->
-    <nav class="bg-white/90 backdrop-blur border-b border-amber-900/10 no-print">
-      <div class="max-w-5xl mx-auto px-4 py-3 grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
-        <button onclick="setStep(1)" id="tab-1" class="step-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-charcoal text-sand flex items-center justify-center gap-1.5">
-          <span>🌀</span> <span>1. My 7 Circles</span>
+    <!-- Step Navigation (Responsive across Mobile, Tablet & Laptop/PC) -->
+    <nav class="bg-white/95 backdrop-blur border-b border-amber-900/10 no-print">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 grid grid-cols-4 lg:flex lg:flex-wrap gap-1.5 sm:gap-2.5">
+        <button onclick="setStep(1)" id="tab-1" class="step-tab min-h-[44px] px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs md:text-sm font-bold transition bg-charcoal text-sand flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 text-center leading-tight">
+          <span>🌀</span> <span><span class="sm:hidden">1. Circles</span><span class="hidden sm:inline">1. My 7 Circles</span></span>
         </button>
-        <button onclick="setStep(2)" id="tab-2" class="step-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-sandDark text-charcoal hover:bg-ochreLight flex items-center justify-center gap-1.5">
-          <span>💭</span> <span>2. Feelings Check (K10)</span>
+        <button onclick="setStep(2)" id="tab-2" class="step-tab min-h-[44px] px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs md:text-sm font-bold transition bg-sandDark text-charcoal hover:bg-ochreLight flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 text-center leading-tight">
+          <span>💭</span> <span><span class="sm:hidden">2. K10 Check</span><span class="hidden sm:inline">2. Feelings Check (K10)</span></span>
         </button>
-        <button onclick="setStep(3)" id="tab-3" class="step-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-sandDark text-charcoal hover:bg-ochreLight flex items-center justify-center gap-1.5">
-          <span>📸</span> <span>3. Strengths &amp; Photos</span>
+        <button onclick="setStep(3)" id="tab-3" class="step-tab min-h-[44px] px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs md:text-sm font-bold transition bg-sandDark text-charcoal hover:bg-ochreLight flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 text-center leading-tight">
+          <span>📸</span> <span><span class="sm:hidden">3. Photos</span><span class="hidden sm:inline">3. Strengths &amp; Photos</span></span>
         </button>
-        <button onclick="setStep(4)" id="tab-4" class="step-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-sandDark text-charcoal hover:bg-ochreLight flex items-center justify-center gap-1.5">
-          <span>🛡️</span> <span>4. Keeping-Safe Plan</span>
+        <button onclick="setStep(4)" id="tab-4" class="step-tab min-h-[44px] px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs md:text-sm font-bold transition bg-sandDark text-charcoal hover:bg-ochreLight flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 text-center leading-tight">
+          <span>🛡️</span> <span><span class="sm:hidden">4. Safe Plan</span><span class="hidden sm:inline">4. Keeping-Safe Plan</span></span>
         </button>
       </div>
     </nav>
 
     <!-- Main Content -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7 lg:py-8 space-y-6 sm:space-y-8">
 
       <!-- STEP 1: SEWB 7 DOMAINS -->
       <section id="step-1" class="step-section space-y-6">
         <div class="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-amber-900/10">
-          <div class="flex flex-col lg:flex-row gap-8 items-center">
+          <div class="flex flex-col lg:flex-row gap-6 lg:gap-8 items-stretch lg:items-start">
             <div class="flex-1 space-y-3 w-full">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold uppercase tracking-wider text-eucalyptus">Step 1 of 4 • Holistic SEWB</span>
@@ -355,13 +368,13 @@
                 <span class="easy-text">Tap a button for each picture below: <strong>👍 Strong</strong>, <strong>🙂 Steady / Okay</strong>, or <strong>❤️‍🩹 Needs Care</strong>.</span>
               </p>
 
-              <div id="sewb-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"></div>
+              <div id="sewb-cards" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2"></div>
             </div>
 
             <!-- Interactive SVG SEWB Concentric Wheel -->
-            <div class="w-full lg:w-80 flex flex-col items-center bg-sand rounded-2xl p-5 border border-amber-900/10">
+            <div class="w-full lg:w-80 xl:w-88 shrink-0 lg:sticky lg:top-20 flex flex-col items-center bg-sand rounded-2xl p-4 sm:p-5 border border-amber-900/10">
               <h3 class="text-sm font-bold text-charcoal mb-2">Your SEWB Balance Wheel</h3>
-              <svg id="sewb-wheel" viewBox="0 0 260 260" class="w-60 h-60"></svg>
+              <svg id="sewb-wheel" viewBox="0 0 260 260" class="w-56 h-56 sm:w-64 sm:h-64"></svg>
               <div class="flex items-center gap-4 text-xs mt-3 text-earth font-semibold">
                 <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-eucalyptus inline-block"></span> 👍 Strong</span>
                 <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-ochre inline-block"></span> 🙂 Steady</span>
@@ -473,7 +486,7 @@
               </label>
             </div>
 
-            <div id="photo-gallery" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+            <div id="photo-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
             <p id="photo-empty-hint" class="text-xs text-earth italic">
               No photos added yet. Tap <strong>➕ Add Photos</strong> to pick pictures of mob, your dog, fishing spot, reef/rainforest, footy team, or art.
             </p>
@@ -554,7 +567,7 @@
           </div>
 
           <!-- Optional Plan Header Details (APP 2 Pseudonym / Data Minimisation) -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-sand p-4 rounded-2xl border border-amber-900/10">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-sand p-4 rounded-2xl border border-amber-900/10">
             <div>
               <label class="block text-xs font-bold text-earth mb-1">Preferred Name / Nickname (APP 2 Pseudonym)</label>
               <input id="plan-person-name" type="text" oninput="savePlan()" placeholder="e.g., Jarrah / First Name only" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm" />
@@ -583,7 +596,7 @@
               </label>
               <button type="button" onclick="speakFnq('Step 1. Early warning signs. What tells you your spirit is getting heavy, or things starting to build up?')" class="no-print text-xs font-bold bg-sandDark px-2.5 py-1 rounded-lg">🔊 Listen</button>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 no-print" id="chips-warnings"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 no-print" id="chips-warnings"></div>
             <textarea id="plan-warnings" rows="2" oninput="savePlan()" placeholder="Tap picture buttons above or type your own signs..." class="w-full rounded-xl border border-stone-300 p-3 text-sm focus:ring-2 focus:ring-eucalyptus focus:outline-none"></textarea>
           </div>
 
@@ -595,7 +608,7 @@
               </label>
               <button type="button" onclick="speakFnq('Step 2. Grounding on Country, culture and spirit. What can you do by yourself to steady your spirit right away?')" class="no-print text-xs font-bold bg-sandDark px-2.5 py-1 rounded-lg">🔊 Listen</button>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 no-print" id="chips-grounding"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 no-print" id="chips-grounding"></div>
             <textarea id="plan-grounding" rows="2" oninput="savePlan()" placeholder="Tap picture buttons above or type what calms your spirit..." class="w-full rounded-xl border border-stone-300 p-3 text-sm focus:ring-2 focus:ring-eucalyptus focus:outline-none"></textarea>
           </div>
 
@@ -604,7 +617,7 @@
             <label class="block font-display font-bold text-lg text-charcoal">
               3. 🏕️ Safe Places &amp; Youth/Community Spaces That Lift My Spirit
             </label>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 no-print" id="chips-places"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 no-print" id="chips-places"></div>
             <textarea id="plan-places" rows="2" oninput="savePlan()" placeholder="e.g., Aunty's house, youth drop-in centre, local ACCHO, beach/river, basketball court..." class="w-full rounded-xl border border-stone-300 p-3 text-sm focus:ring-2 focus:ring-eucalyptus focus:outline-none"></textarea>
           </div>
 
@@ -694,8 +707,8 @@
   </div>
 
   <!-- COMPILED CULTURAL SAFETY PLAN DOCUMENT VIEW (Rendered on Preview & Print) -->
-  <div id="compiled-safety-document" class="fixed inset-0 z-50 bg-stone-900/75 overflow-y-auto p-3 sm:p-8">
-    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl border border-amber-900/20 overflow-hidden">
+  <div id="compiled-safety-document" class="fixed inset-0 z-50 bg-stone-900/80 overflow-y-auto p-0 sm:p-4 md:p-8">
+    <div class="max-w-4xl lg:max-w-5xl mx-auto bg-white min-h-screen sm:min-h-0 sm:rounded-2xl shadow-2xl border border-amber-900/20 overflow-hidden">
       <div class="no-print bg-charcoal text-sand px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2 text-sm font-bold">
           <span>📄</span>
@@ -1394,9 +1407,9 @@
       });
       document.querySelectorAll('.step-tab').forEach((btn, idx) => {
         if (idx + 1 === step) {
-          btn.className = 'step-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-charcoal text-sand flex items-center justify-center gap-1.5';
+          btn.className = 'step-tab min-h-[44px] px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs md:text-sm font-bold transition bg-charcoal text-sand flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 text-center leading-tight';
         } else {
-          btn.className = 'step-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-sandDark text-charcoal hover:bg-ochreLight flex items-center justify-center gap-1.5';
+          btn.className = 'step-tab min-h-[44px] px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs md:text-sm font-bold transition bg-sandDark text-charcoal hover:bg-ochreLight flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 text-center leading-tight';
         }
       });
       if (step === 4) renderPlanPhotoStrip();
@@ -1503,11 +1516,11 @@
                 🔊 Listen
               </button>
             </div>
-            <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
               ${K10_OPTIONS.map(opt => {
                 const selected = state.k10[idx] === opt.val;
                 return `
-                  <button onclick="setK10(${idx}, ${opt.val})" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border text-center transition ${selected ? 'bg-charcoal text-sand border-charcoal shadow-sm scale-[1.02]' : 'bg-white text-charcoal border-stone-300 hover:bg-ochreLight'}">
+                  <button onclick="setK10(${idx}, ${opt.val})" class="min-h-[54px] sm:min-h-[68px] flex flex-row sm:flex-col items-center justify-center gap-2 sm:gap-0.5 py-2.5 px-2.5 sm:px-1.5 rounded-xl border text-left sm:text-center transition ${selected ? 'bg-charcoal text-sand border-charcoal shadow-sm scale-[1.02]' : 'bg-white text-charcoal border-stone-300 hover:bg-ochreLight'}">
                     <span class="text-xl sm:text-2xl mb-0.5">${opt.emoji}</span>
                     <span class="text-[11px] sm:text-xs font-bold leading-tight">${isEasy ? opt.easyLabel : opt.label}</span>
                   </button>

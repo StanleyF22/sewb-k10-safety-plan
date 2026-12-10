@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEWB Yarning Check-In (K10) &amp; Cultural Safety Plan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: '#FAF5EE',
+            sandDark: '#EFE6D8',
+            ochre: '#C87D32',
+            ochreLight: '#F4E3CE',
+            terracotta: '#B54A2C',
+            terracottaLight: '#F6DFD8',
+            eucalyptus: '#3A6B5C',
+            eucalyptusLight: '#DCEBE5',
+            charcoal: '#241F1C',
+            earth: '#594D46'
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF5EE;
+      color: #241F1C;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    .dot-pattern {
+      background-image: radial-gradient(#C87D32 1.25px, transparent 1.25px);
+      background-size: 18px 18px;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; color: #000 !important; }
+      .print-card { border: 1px solid #ccc !important; box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Persistent Crisis Support Banner -->
+  <div class="bg-charcoal text-sand text-xs sm:text-sm py-2.5 px-4 sticky top-0 z-50 shadow-md no-print">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-ochre animate-pulse"></span>
+        <span>24/7 Culturally Safe Crisis Support:</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <a href="tel:139276" class="bg-ochre hover:bg-amber-600 text-white font-semibold px-2.5 py-1 rounded-md transition">13YARN (13 92 76)</a>
+        <a href="tel:1800435799" class="bg-eucalyptus hover:bg-emerald-800 text-white font-semibold px-2.5 py-1 rounded-md transition">Brother to Brother (1800 435 799)</a>
+        <a href="tel:131114" class="bg-stone-700 hover:bg-stone-600 text-white font-semibold px-2.5 py-1 rounded-md transition">Lifeline (13 11 14)</a>
+        <a href="tel:000" class="bg-terracotta hover:bg-red-800 text-white font-bold px-2.5 py-1 rounded-md transition">Emergency 000</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Acknowledgement of Country -->
+  <header class="relative bg-sandDark border-b border-amber-900/10 overflow-hidden">
+    <div class="dot-pattern opacity-15 absolute inset-0 pointer-events-none"></div>
+    <div class="max-w-5xl mx-auto px-4 py-8 sm:py-10 relative">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-terracotta bg-terracottaLight/70 px-3 py-1 rounded-full">
+            <span>Holistic Social &amp; Emotional Wellbeing (SEWB)</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-bold text-charcoal leading-tight">
+            SEWB Yarning Check-In (K10) &amp; Cultural Safety Plan
+          </h1>
+          <p class="text-earth text-sm sm:text-base leading-relaxed">
+            A culturally grounded check-in bringing together the <strong>7 SEWB Domains (Gee et al.)</strong>, the <strong>Kessler-10 (K10)</strong> distress reflection, and a practical <strong>Safety &amp; Means Mitigation Plan</strong>. All entries stay privately on your device.
+          </p>
+        </div>
+
+        <!-- Concentric Meeting Place Emblem -->
+        <div class="shrink-0 flex items-center justify-center">
+          <svg width="108" height="108" viewBox="0 0 120 120" class="drop-shadow-sm" aria-hidden="true">
+            <circle cx="60" cy="60" r="54" fill="none" stroke="#C87D32" stroke-width="3" stroke-dasharray="4 4"/>
+            <circle cx="60" cy="60" r="42" fill="#F4E3CE" stroke="#B54A2C" stroke-width="3"/>
+            <circle cx="60" cy="60" r="28" fill="#DCEBE5" stroke="#3A6B5C" stroke-width="3"/>
+            <circle cx="60" cy="60" r="14" fill="#B54A2C"/>
+            <circle cx="60" cy="60" r="5" fill="#FAF5EE"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="mt-6 bg-sand/90 border-l-4 border-eucalyptus rounded-r-xl p-4 text-xs sm:text-sm text-earth">
+        <strong class="text-charcoal">Acknowledgement of Country:</strong> We acknowledge the Traditional Custodians of Country throughout Australia and their enduring connection to land, sea, waterways, community, culture, and ancestors. We pay respect to Elders past and present and honour the strength and resilience of Aboriginal and Torres Strait Islander peoples.
+      </div>
+    </div>
+  </header>
+
+  <!-- Step Navigation -->
+  <nav class="bg-white/80 backdrop-blur border-b border-amber-900/10 no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap gap-2">
+      <button onclick="setStep(1)" id="tab-1" class="step-tab px-4 py-2 rounded-lg text-sm font-semibold transition bg-charcoal text-sand">
+        1. SEWB 7-Domain Wheel
+      </button>
+      <button onclick="setStep(2)" id="tab-2" class="step-tab px-4 py-2 rounded-lg text-sm font-semibold transition bg-sandDark text-charcoal hover:bg-ochreLight">
+        2. K10 Yarning Check-In
+      </button>
+      <button onclick="setStep(3)" id="tab-3" class="step-tab px-4 py-2 rounded-lg text-sm font-semibold transition bg-sandDark text-charcoal hover:bg-ochreLight">
+        3. Risk &amp; Protective Balance
+      </button>
+      <button onclick="setStep(4)" id="tab-4" class="step-tab px-4 py-2 rounded-lg text-sm font-semibold transition bg-sandDark text-charcoal hover:bg-ochreLight">
+        4. Cultural Safety &amp; Means Plan
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-8">
+
+    <!-- STEP 1: SEWB 7 DOMAINS -->
+    <section id="step-1" class="step-section space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-amber-900/10">
+        <div class="flex flex-col lg:flex-row gap-8 items-center">
+          <div class="flex-1 space-y-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-eucalyptus">Step 1 of 4 • Holistic Strengths &amp; Context</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-charcoal">How are your 7 SEWB Domains feeling today?</h2>
+            <p class="text-earth text-sm sm:text-base leading-relaxed">
+              In Aboriginal and Torres Strait Islander health, wellbeing is more than just the absence of illness—it is the connection between <strong>Body, Mind &amp; Emotions, Family &amp; Kinship, Community, Culture, Country,</strong> and <strong>Spirit &amp; Ancestors</strong> (Gee et al., 2014). Select how each area feels right now.
+            </p>
+
+            <div id="sewb-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"></div>
+          </div>
+
+          <!-- Interactive SVG SEWB Concentric Wheel -->
+          <div class="w-full lg:w-80 flex flex-col items-center bg-sand rounded-2xl p-5 border border-amber-900/10">
+            <h3 class="text-sm font-bold text-charcoal mb-2">Your SEWB Balance Wheel</h3>
+            <svg id="sewb-wheel" viewBox="0 0 260 260" class="w-60 h-60"></svg>
+            <div class="flex items-center gap-4 text-xs mt-3 text-earth">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-eucalyptus inline-block"></span> Strong</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-ochre inline-block"></span> Steady</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-terracotta inline-block"></span> Needs Care</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <button onclick="setStep(2)" class="bg-eucalyptus hover:bg-emerald-800 text-white font-semibold px-6 py-3 rounded-xl transition shadow-sm">
+            Continue to K10 Check-In &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: CULTURALLY ADAPTED K10 -->
+    <section id="step-2" class="step-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-amber-900/10 space-y-6">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-ochre">Step 2 of 4 • Kessler-10 (K10) Reflection</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-charcoal">Over the past 4 weeks, how often have you felt...</h2>
+          <p class="text-earth text-sm sm:text-base">
+            Each standard K10 question includes a culturally grounded yarning note to reflect how stress, grief, or disconnection can sit in the body and spirit.
+          </p>
+        </div>
+
+        <div id="k10-questions" class="space-y-4"></div>
+
+        <!-- Live Score Box -->
+        <div id="k10-result-banner" class="rounded-2xl p-5 bg-sandDark border border-amber-900/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs uppercase font-bold tracking-wider text-earth">Current K10 Score</div>
+            <div class="text-2xl font-display font-bold text-charcoal mt-0.5">
+              <span id="k10-score-val">10</span> / 50 — <span id="k10-tier-label" class="text-eucalyptus">Low Distress</span>
+            </div>
+            <p id="k10-tier-desc" class="text-sm text-earth mt-1">
+              Answer all 10 questions above for a complete reflection.
+            </p>
+          </div>
+          <div class="flex gap-3">
+            <button onclick="setStep(1)" class="px-4 py-2.5 rounded-xl border border-stone-300 text-sm font-semibold hover:bg-sand transition">
+              &larr; Back
+            </button>
+            <button onclick="setStep(3)" class="bg-eucalyptus hover:bg-emerald-800 text-white font-semibold px-6 py-2.5 rounded-xl transition shadow-sm">
+              View Holistic Balance &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: RISK & PROTECTIVE FACTORS -->
+    <section id="step-3" class="step-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-amber-900/10 space-y-6">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Step 3 of 4 • ATSISPEP Risk &amp; Protective Formulation</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-charcoal">Weighing Protective Anchors &amp; Current Stressors</h2>
+          <p class="text-earth text-sm sm:text-base">
+            Guided by the Aboriginal and Torres Strait Islander Suicide Prevention Evaluation Project (ATSISPEP), understanding both <strong>protective strengths</strong> and <strong>acute stressors/risks</strong> helps shape a safety plan that actually works.
+          </p>
+        </div>
+
+        <!-- Visual Balance Bar -->
+        <div class="bg-sand rounded-2xl p-5 border border-amber-900/10 space-y-3">
+          <div class="flex justify-between text-sm font-bold">
+            <span class="text-eucalyptus">Protective Anchors (<span id="prot-count">0</span>)</span>
+            <span class="text-terracotta">Current Stressors &amp; Risk Signals (<span id="risk-count">0</span>)</span>
+          </div>
+          <div class="w-full h-4 bg-stone-200 rounded-full overflow-hidden flex">
+            <div id="bar-prot" class="bg-eucalyptus h-full transition-all duration-300" style="width: 50%"></div>
+            <div id="bar-risk" class="bg-terracotta h-full transition-all duration-300" style="width: 50%"></div>
+          </div>
+          <p id="balance-summary" class="text-xs sm:text-sm text-earth"></p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Protective Factors -->
+          <div class="rounded-2xl p-5 bg-eucalyptusLight/50 border border-eucalyptus/20 space-y-3">
+            <h3 class="text-lg font-bold text-eucalyptus">Cultural &amp; Personal Protective Factors</h3>
+            <p class="text-xs text-earth">Tick what helps keep you grounded, connected, and safe:</p>
+            <div id="protective-list" class="space-y-2 text-sm"></div>
+          </div>
+
+          <!-- Risk Factors & Warning Indicators -->
+          <div class="rounded-2xl p-5 bg-terracottaLight/50 border border-terracotta/20 space-y-3">
+            <h3 class="text-lg font-bold text-terracotta">Current Stressors &amp; Risk Factors</h3>
+            <p class="text-xs text-earth">Tick any heavy loads you are carrying right now:</p>
+            <div id="risk-list" class="space-y-2 text-sm"></div>
+          </div>
+        </div>
+
+        <!-- Immediate Safety Check -->
+        <div class="rounded-2xl p-5 bg-amber-50 border border-amber-300 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-charcoal">Right now, are you having thoughts of hurting yourself or ending your life?</h3>
+              <p class="text-xs text-earth">Your honesty helps highlight immediate safety actions and lethal means mitigation steps.</p>
+            </div>
+            <select id="acute-risk-select" onchange="updateBalance()" class="rounded-xl border border-amber-400 bg-white px-3 py-2 text-sm font-semibold text-charcoal">
+              <option value="none">No — I feel safe right now</option>
+              <option value="passive">Some heavy thoughts, no plan</option>
+              <option value="active">Yes — having strong thoughts / urges</option>
+            </select>
+          </div>
+          <div id="acute-alert" class="hidden p-4 rounded-xl bg-terracotta text-white text-sm space-y-2">
+            <p class="font-bold">You don’t have to carry this alone. Please yarn with someone who understands right now:</p>
+            <div class="flex flex-wrap gap-2">
+              <a href="tel:139276" class="bg-white text-terracotta font-bold px-3 py-1.5 rounded-lg">Call 13YARN (13 92 76)</a>
+              <a href="tel:131114" class="bg-charcoal text-white font-bold px-3 py-1.5 rounded-lg">Call Lifeline (13 11 14)</a>
+              <a href="tel:000" class="bg-amber-300 text-charcoal font-bold px-3 py-1.5 rounded-lg">Call 000</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between">
+          <button onclick="setStep(2)" class="px-4 py-2.5 rounded-xl border border-stone-300 text-sm font-semibold hover:bg-sand transition">
+            &larr; Back
+          </button>
+          <button onclick="setStep(4)" class="bg-eucalyptus hover:bg-emerald-800 text-white font-semibold px-6 py-3 rounded-xl transition shadow-sm">
+            Build Cultural Safety &amp; Means Plan &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: SAFETY PLAN & MEANS MITIGATION -->
+    <section id="step-4" class="step-section hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-amber-900/10 space-y-6 print-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-amber-900/10 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-eucalyptus">Step 4 of 4 • Stanley-Brown &amp; Cultural SEWB Safety Plan</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-charcoal">My Cultural Safety &amp; Keeping-Safe Plan</h2>
+            <p class="text-earth text-sm mt-1">
+              Tap quick suggestions or write your own words. Saved automatically in your browser.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button onclick="copySafetyPlan()" class="px-4 py-2 rounded-xl bg-sandDark hover:bg-ochreLight text-charcoal text-sm font-semibold transition">
+              Copy Plan
+            </button>
+            <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-charcoal hover:bg-stone-800 text-sand text-sm font-semibold transition">
+              Print / Save PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. Early Warning Signs -->
+        <div class="space-y-2">
+          <label class="block font-display font-bold text-lg text-charcoal">
+            1. Early Warning Signs (Body, Spirit &amp; Thoughts)
+          </label>
+          <p class="text-xs text-earth">What tells me my spirit is getting heavy or a crisis might be building?</p>
+          <div class="flex flex-wrap gap-1.5 no-print" id="chips-warnings"></div>
+          <textarea id="plan-warnings" rows="2" oninput="savePlan()" placeholder="e.g., Pulling away from family, not sleeping, heavy feeling in chest, anger rising..." class="w-full rounded-xl border border-stone-300 p-3 text-sm focus:ring-2 focus:ring-eucalyptus focus:outline-none"></textarea>
+        </div>
+
+        <!-- 2. Internal & Cultural Grounding -->
+        <div class="space-y-2">
+          <label class="block font-display font-bold text-lg text-charcoal">
+            2. Grounding on Country, Culture &amp; Spirit (Things I Can Do Myself)
+          </label>
+          <p class="text-xs text-earth">Ways to steady myself without needing anyone else right away:</p>
+          <div class="flex flex-wrap gap-1.5 no-print" id="chips-grounding"></div>
+          <textarea id="plan-grounding" rows="2" oninput="savePlan()" placeholder="e.g., Walking barefoot on Country, sitting by water/creek, listening to music, breathing slowly, smoking/cleansing..." class="w-full rounded-xl border border-stone-300 p-3 text-sm focus:ring-2 focus:ring-eucalyptus focus:outline-none"></textarea>
+        </div>
+
+        <!-- 3. Safe Places & Community Spaces -->
+        <div class="space-y-2">
+          <label class="block font-display font-bold text-lg text-charcoal">
+            3. Safe People, Elders &amp; Yarning Places That Lift My Spirit
+          </label>
+          <textarea id="plan-places" rows="2" oninput="savePlan()" placeholder="e.g., Aunty's kitchen table, local Aboriginal Community Controlled Health Organisation (ACCHO), men's/women's yarning group, favourite fishing spot..." class="w-full rounded-xl border border-stone-300 p-3 text-sm focus:ring-2 focus:ring-eucalyptus focus:outline-none"></textarea>
+        </div>
+
+        <!-- 4. Kinship & Trusted People to Yarn With -->
+        <div class="space-y-2">
+          <label class="block font-display font-bold text-lg text-charcoal">
+            4. Family, Kin &amp; Mob I Can Reach Out To When Things Get Heavy
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="kin-1" type="text" oninput="savePlan()" placeholder="Name &amp; Phone #1 (e.g., Cousin / Aunty / Mate)" class="rounded-xl border border-stone-300 p-3 text-sm" />
+            <input id="kin-2" type="text" oninput="savePlan()" placeholder="Name &amp; Phone #2 (e.g., Elder / Partner / Sibling)" class="rounded-xl border border-stone-300 p-3 text-sm" />
+          </div>
+        </div>
+
+        <!-- 5. ACCHO & Culturally Safe Services -->
+        <div class="space-y-2">
+          <label class="block font-display font-bold text-lg text-charcoal">
+            5. Culturally Safe Professionals &amp; 24/7 Helplines
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="service-local" type="text" oninput="savePlan()" placeholder="Local ACCHO / SEWB Worker / GP Name &amp; Phone" class="rounded-xl border border-stone-300 p-3 text-sm" />
+            <div class="rounded-xl bg-sand p-3 text-xs text-charcoal border border-amber-900/10">
+              <strong>24/7 Free Yarn Lines:</strong><br/>
+              • <strong>13YARN:</strong> 13 92 76 (Aboriginal &amp; Torres Strait Islander Crisis Supporters)<br/>
+              • <strong>Brother to Brother:</strong> 1800 435 799 • <strong>Lifeline:</strong> 13 11 14
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. CURRENT SUICIDE PLAN & LETHAL MEANS MITIGATION -->
+        <div class="rounded-2xl p-5 bg-terracottaLight/60 border-2 border-terracotta/40 space-y-3">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-terracotta text-white flex items-center justify-center font-bold shrink-0">6</div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-charcoal">
+                Making My Space Safe (Lethal Means Safety &amp; Plan Mitigation)
+              </h3>
+              <p class="text-xs sm:text-sm text-earth">
+                Creating time and distance between a moment of pain and dangerous items saves lives. Tick the steps you will take today—ideally with a trusted family member or SEWB worker:
+              </p>
+            </div>
+          </div>
+
+          <div id="means-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm pt-1"></div>
+
+          <textarea id="plan-means-notes" rows="2" oninput="savePlan()" placeholder="Who is helping me secure or remove unsafe items today, and where will they be kept safely?" class="w-full rounded-xl border border-terracotta/30 bg-white p-3 text-sm focus:ring-2 focus:ring-terracotta focus:outline-none"></textarea>
+        </div>
+
+        <!-- 7. What Keeps Me Going -->
+        <div class="space-y-2">
+          <label class="block font-display font-bold text-lg text-charcoal">
+            7. What Matters Most to Me (Reasons for Living &amp; Future Hopes)
+          </label>
+          <textarea id="plan-reasons" rows="2" oninput="savePlan()" placeholder="e.g., My kids, nieces &amp; nephews, looking after Elders, caring for Country, seeing my mob thrive..." class="w-full rounded-xl border border-stone-300 p-3 text-sm focus:ring-2 focus:ring-eucalyptus focus:outline-none"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-amber-900/10 no-print">
+          <button onclick="resetAll()" class="text-xs font-semibold text-terracotta hover:underline">
+            Clear All Saved Data on This Device
+          </button>
+          <div class="flex gap-3">
+            <button onclick="setStep(3)" class="px-4 py-2.5 rounded-xl border border-stone-300 text-sm font-semibold hover:bg-sand transition">
+              &larr; Back
+            </button>
+            <button onclick="window.print()" class="bg-eucalyptus hover:bg-emerald-800 text-white font-semibold px-6 py-2.5 rounded-xl transition shadow-sm">
+              Print / Export Safety Plan
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-sandDark border-t border-amber-900/10 py-6 px-4 text-center text-xs text-earth">
+    <p class="max-w-3xl mx-auto">
+      <strong>Privacy &amp; Clinical Note:</strong> This tool stores all responses locally in your browser only—no data is sent to any server. Adapted around the Gee et al. (2014) Social and Emotional Wellbeing (SEWB) framework, the Kessler Psychological Distress Scale (K10), ATSISPEP protective/risk guidance, and Stanley-Brown Safety Planning.
+    </p>
+  </footer>
+
+  <script>
+    const SEWB_DOMAINS = [
+      { id: 'body', name: 'Body', desc: 'Physical health, sleep, energy, tucker & movement' },
+      { id: 'mind', name: 'Mind & Emotions', desc: 'Thoughts, worries, grief, healing & coping' },
+      { id: 'family', name: 'Family & Kinship', desc: 'Connections with immediate & extended mob' },
+      { id: 'community', name: 'Community', desc: 'Belonging, yarning circles, local support' },
+      { id: 'culture', name: 'Culture', desc: 'Language, lore, art, identity & cultural pride' },
+      { id: 'country', name: 'Country', desc: 'Connection to land, waters, sky & home place' },
+      { id: 'spirit', name: 'Spirit & Ancestors', desc: 'Inner peace, Dreaming, ancestral strength' }
+    ];
+
+    const K10_ITEMS = [
+      { q: '1. About how often did you feel tired out for no good reason?', note: 'Carrying heavy spiritual, emotional, or family load in your body.' },
+      { q: '2. About how often did you feel nervous?', note: 'Feeling on edge, unsettled, or uneasy inside.' },
+      { q: '3. About how often did you feel so nervous that nothing could calm you down?', note: 'When worrying thoughts won’t settle even when trying to rest.' },
+      { q: '4. About how often did you feel hopeless?', note: 'Feeling like things won’t get better or losing sight of the path ahead.' },
+      { q: '5. About how often did you feel restless or fidgety?', note: 'Unable to sit still or feel settled in yourself.' },
+      { q: '6. About how often did you feel so restless you could not sit still?', note: 'Strong inner restlessness making it hard to yarn or sleep.' },
+      { q: '7. About how often did you feel depressed?', note: 'Feeling heavy-hearted, flat, or weighed down by sadness.' },
+      { q: '8. About how often did you feel that everything was an effort?', note: 'Even everyday tasks feeling exhausting to get through.' },
+      { q: '9. About how often did you feel so sad that nothing could cheer you up?', note: 'Deep sorrow or sorry business feeling overwhelming.' },
+      { q: '10. About how often did you feel worthless?', note: 'Forgetting your value and place in family, community, and Country.' }
+    ];
+
+    const K10_OPTIONS = [
+      { label: 'None of the time', val: 1 },
+      { label: 'A little of the time', val: 2 },
+      { label: 'Some of the time', val: 3 },
+      { label: 'Most of the time', val: 4 },
+      { label: 'All of the time', val: 5 }
+    ];
+
+    const PROTECTIVE_FACTORS = [
+      'Strong connection to family, kids, or Elders',
+      'Time on Country, bush, beach, or river',
+      'Cultural identity, language, art, or music',
+      'Supportive Aboriginal Community Controlled Health Service (ACCHO)',
+      'Trusted mate, cousin, or mentor to yarn with',
+      'Spiritual strength & connection to Ancestors',
+      'Responsibility & care for younger ones or pets'
+    ];
+
+    const RISK_FACTORS = [
+      'Sorry business, grief, or recent loss',
+      'Feeling disconnected from Country, culture, or mob',
+      'Racism, discrimination, or systemic stress',
+      'Housing, money, legal, or employment pressure',
+      'Alcohol or other substances increasing distress',
+      'Relationship conflict or isolation from family',
+      'Trouble sleeping or physical pain'
+    ];
+
+    const MEANS_ITEMS = [
+      'Lock away or remove sharp objects / tools from my room',
+      'Give extra prescription or over-the-counter medicines to a trusted person',
+      'Ensure firearms, ammunition, or weapons are locked off-site',
+      'Remove ropes, cords, or belts from easy reach',
+      'Avoid alcohol and substances when feeling low or triggered',
+      'Ask a family member or mate to stay with me tonight'
+    ];
+
+    const WARNING_CHIPS = ['Pulling away from mob', 'Not sleeping', 'Heavy chest / teary', 'Short temper', 'Drinking more', 'Overthinking at night'];
+    const GROUNDING_CHIPS = ['Walk barefoot on Country', 'Sit by water / creek', 'Listen to music', 'Deep breathing', 'Drink cold water / cuppa', 'Smoking / cleansing'];
+
+    let state = JSON.parse(localStorage.getItem('sewb_k10_state') || 'null') || {
+      sewb: { body: 'steady', mind: 'steady', family: 'strong', community: 'steady', culture: 'strong', country: 'strong', spirit: 'steady' },
+      k10: Array(10).fill(1),
+      protective: [],
+      risks: [],
+      means: [],
+      acute: 'none',
+      plan: { warnings: '', grounding: '', places: '', kin1: '', kin2: '', serviceLocal: '', meansNotes: '', reasons: '' }
+    };
+
+    function persist() {
+      localStorage.setItem('sewb_k10_state', JSON.stringify(state));
+    }
+
+    function setStep(step) {
+      document.querySelectorAll('.step-section').forEach((el, idx) => {
+        el.classList.toggle('hidden', idx + 1 !== step);
+      });
+      document.querySelectorAll('.step-tab').forEach((btn, idx) => {
+        if (idx + 1 === step) {
+          btn.className = 'step-tab px-4 py-2 rounded-lg text-sm font-semibold transition bg-charcoal text-sand';
+        } else {
+          btn.className = 'step-tab px-4 py-2 rounded-lg text-sm font-semibold transition bg-sandDark text-charcoal hover:bg-ochreLight';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSEWB() {
+      const container = document.getElementById('sewb-cards');
+      container.innerHTML = SEWB_DOMAINS.map(d => {
+        const cur = state.sewb[d.id] || 'steady';
+        return `
+          <div class="p-3.5 rounded-xl bg-sand border border-amber-900/10 flex flex-col justify-between gap-2">
+            <div>
+              <div class="font-bold text-sm text-charcoal">${d.name}</div>
+              <div class="text-xs text-earth">${d.desc}</div>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 pt-1">
+              ${['strong', 'steady', 'care'].map(lvl => {
+                const labels = { strong: 'Strong', steady: 'Steady', care: 'Needs Care' };
+                const activeStyles = {
+                  strong: 'bg-eucalyptus text-white border-eucalyptus',
+                  steady: 'bg-ochre text-white border-ochre',
+                  care: 'bg-terracotta text-white border-terracotta'
+                };
+                const isSelected = cur === lvl;
+                return `<button onclick="setSEWBDomain('${d.id}', '${lvl}')" class="text-xs font-semibold py-1.5 px-2 rounded-lg border transition ${isSelected ? activeStyles[lvl] : 'bg-white text-charcoal border-stone-300 hover:bg-sandDark'}">${labels[lvl]}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+      renderWheel();
+    }
+
+    function setSEWBDomain(id, lvl) {
+      state.sewb[id] = lvl;
+      persist();
+      renderSEWB();
+      updateBalance();
+    }
+
+    function renderWheel() {
+      const svg = document.getElementById('sewb-wheel');
+      const cx = 130, cy = 130;
+      const colorMap = { strong: '#3A6B5C', steady: '#C87D32', care: '#B54A2C' };
+      const radiusMap = { strong: 98, steady: 70, care: 44 };
+      let html = `
+        <circle cx="${cx}" cy="${cy}" r="102" fill="none" stroke="#E5D8C5" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <circle cx="${cx}" cy="${cy}" r="70" fill="none" stroke="#E5D8C5" stroke-width="1"/>
+        <circle cx="${cx}" cy="${cy}" r="42" fill="none" stroke="#E5D8C5" stroke-width="1"/>
+      `;
+      const n = SEWB_DOMAINS.length;
+      SEWB_DOMAINS.forEach((d, i) => {
+        const angle = (i * 2 * Math.PI / n) - Math.PI / 2;
+        const st = state.sewb[d.id] || 'steady';
+        const r = radiusMap[st];
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        const lx = cx + 114 * Math.cos(angle);
+        const ly = cy + 114 * Math.sin(angle);
+        html += `
+          <line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${colorMap[st]}" stroke-width="3" />
+          <circle cx="${x}" cy="${y}" r="8" fill="${colorMap[st]}" stroke="#FAF5EE" stroke-width="2" />
+          <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="8.5" font-weight="700" fill="#241F1C">${d.name.split(' ')[0]}</text>
+        `;
+      });
+      html += `<circle cx="${cx}" cy="${cy}" r="14" fill="#241F1C"/><circle cx="${cx}" cy="${cy}" r="5" fill="#FAF5EE"/>`;
+      svg.innerHTML = html;
+    }
+
+    function renderK10() {
+      const container = document.getElementById('k10-questions');
+      container.innerHTML = K10_ITEMS.map((item, idx) => `
+        <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2.5">
+          <div>
+            <div class="font-bold text-sm sm:text-base text-charcoal">${item.q}</div>
+            <div class="text-xs text-eucalyptus font-medium mt-0.5">Yarning note: ${item.note}</div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            ${K10_OPTIONS.map(opt => {
+              const selected = state.k10[idx] === opt.val;
+              return `<button onclick="setK10(${idx}, ${opt.val})" class="text-xs font-semibold py-2 px-2.5 rounded-lg border text-center transition ${selected ? 'bg-charcoal text-sand border-charcoal' : 'bg-white text-charcoal border-stone-300 hover:bg-ochreLight'}">${opt.label}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+      updateK10Score();
+    }
+
+    function setK10(idx, val) {
+      state.k10[idx] = val;
+      persist();
+      renderK10();
+      updateBalance();
+    }
+
+    function getK10Score() {
+      return state.k10.reduce((a, b) => a + b, 0);
+    }
+
+    function updateK10Score() {
+      const score = getK10Score();
+      document.getElementById('k10-score-val').textContent = score;
+      const tierEl = document.getElementById('k10-tier-label');
+      const descEl = document.getElementById('k10-tier-desc');
+      if (score <= 15) {
+        tierEl.textContent = 'Low Distress (10–15)';
+        tierEl.className = 'text-eucalyptus';
+        descEl.textContent = 'Your spirit and mind are showing low distress right now. Keep nurturing your cultural and family anchors.';
+      } else if (score <= 21) {
+        tierEl.textContent = 'Moderate Distress (16–21)';
+        tierEl.className = 'text-ochre';
+        descEl.textContent = 'You are carrying some moderate stress. Yarning with trusted mob and leaning on your SEWB strengths can help lighten the load.';
+      } else if (score <= 29) {
+        tierEl.textContent = 'High Distress (22–29)';
+        tierEl.className = 'text-terracotta';
+        descEl.textContent = 'You are carrying a heavy emotional load. Connecting with your local ACCHO, SEWB worker, or 13YARN (13 92 76) is strongly recommended.';
+      } else {
+        tierEl.textContent = 'Very High Distress (30–50)';
+        tierEl.className = 'text-terracotta font-extrabold';
+        descEl.textContent = 'Things are feeling very heavy right now. Please reach out to 13YARN (13 92 76), Lifeline (13 11 14), or a trusted family member today.';
+      }
+    }
+
+    function renderChecklists() {
+      document.getElementById('protective-list').innerHTML = PROTECTIVE_FACTORS.map((item, i) => `
+        <label class="flex items-start gap-2.5 p-2 rounded-lg bg-white/80 cursor-pointer hover:bg-white">
+          <input type="checkbox" ${state.protective.includes(i) ? 'checked' : ''} onchange="toggleArr('protective', ${i})" class="mt-0.5 accent-eucalyptus w-4 h-4">
+          <span class="text-charcoal">${item}</span>
+        </label>
+      `).join('');
+
+      document.getElementById('risk-list').innerHTML = RISK_FACTORS.map((item, i) => `
+        <label class="flex items-start gap-2.5 p-2 rounded-lg bg-white/80 cursor-pointer hover:bg-white">
+          <input type="checkbox" ${state.risks.includes(i) ? 'checked' : ''} onchange="toggleArr('risks', ${i})" class="mt-0.5 accent-terracotta w-4 h-4">
+          <span class="text-charcoal">${item}</span>
+        </label>
+      `).join('');
+
+      document.getElementById('means-checklist').innerHTML = MEANS_ITEMS.map((item, i) => `
+        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-terracotta/20 cursor-pointer">
+          <input type="checkbox" ${state.means.includes(i) ? 'checked' : ''} onchange="toggleArr('means', ${i})" class="mt-0.5 accent-terracotta w-4 h-4">
+          <span class="text-charcoal font-medium">${item}</span>
+        </label>
+      `).join('');
+
+      document.getElementById('chips-warnings').innerHTML = WARNING_CHIPS.map(c =>
+        `<button type="button" onclick="appendChip('plan-warnings', '${c}')" class="text-xs bg-sandDark hover:bg-ochreLight text-charcoal px-2.5 py-1 rounded-full transition">+ ${c}</button>`
+      ).join('');
+
+      document.getElementById('chips-grounding').innerHTML = GROUNDING_CHIPS.map(c =>
+        `<button type="button" onclick="appendChip('plan-grounding', '${c}')" class="text-xs bg-eucalyptusLight hover:bg-emerald-200 text-charcoal px-2.5 py-1 rounded-full transition">+ ${c}</button>`
+      ).join('');
+    }
+
+    function toggleArr(key, idx) {
+      const arr = state[key];
+      const pos = arr.indexOf(idx);
+      if (pos === -1) arr.push(idx);
+      else arr.splice(pos, 1);
+      persist();
+      updateBalance();
+    }
+
+    function appendChip(fieldId, text) {
+      const el = document.getElementById(fieldId);
+      el.value = el.value ? `${el.value}, ${text}` : text;
+      savePlan();
+    }
+
+    function updateBalance() {
+      const strongDomains = Object.values(state.sewb).filter(v => v === 'strong').length;
+      const careDomains = Object.values(state.sewb).filter(v => v === 'care').length;
+      const protTotal = state.protective.length + strongDomains;
+      const riskTotal = state.risks.length + careDomains + (getK10Score() >= 22 ? 2 : 0);
+
+      document.getElementById('prot-count').textContent = protTotal;
+      document.getElementById('risk-count').textContent = riskTotal;
+
+      const sum = protTotal + riskTotal || 1;
+      const protPct = Math.round((protTotal / sum) * 100);
+      document.getElementById('bar-prot').style.width = `${protPct}%`;
+      document.getElementById('bar-risk').style.width = `${100 - protPct}%`;
+
+      const acute = document.getElementById('acute-risk-select').value;
+      state.acute = acute;
+      persist();
+      document.getElementById('acute-alert').classList.toggle('hidden', acute === 'none');
+
+      document.getElementById('balance-summary').textContent =
+        `Includes ${strongDomains} "Strong" SEWB domains + ${state.protective.length} protective factors vs. ${careDomains} "Needs Care" domains + ${state.risks.length} stressors (K10: ${getK10Score()}/50).`;
+    }
+
+    function loadPlanFields() {
+      document.getElementById('acute-risk-select').value = state.acute || 'none';
+      document.getElementById('plan-warnings').value = state.plan.warnings || '';
+      document.getElementById('plan-grounding').value = state.plan.grounding || '';
+      document.getElementById('plan-places').value = state.plan.places || '';
+      document.getElementById('kin-1').value = state.plan.kin1 || '';
+      document.getElementById('kin-2').value = state.plan.kin2 || '';
+      document.getElementById('service-local').value = state.plan.serviceLocal || '';
+      document.getElementById('plan-means-notes').value = state.plan.meansNotes || '';
+      document.getElementById('plan-reasons').value = state.plan.reasons || '';
+    }
+
+    function savePlan() {
+      state.plan = {
+        warnings: document.getElementById('plan-warnings').value,
+        grounding: document.getElementById('plan-grounding').value,
+        places: document.getElementById('plan-places').value,
+        kin1: document.getElementById('kin-1').value,
+        kin2: document.getElementById('kin-2').value,
+        serviceLocal: document.getElementById('service-local').value,
+        meansNotes: document.getElementById('plan-means-notes').value,
+        reasons: document.getElementById('plan-reasons').value
+      };
+      persist();
+    }
+
+    function copySafetyPlan() {
+      const checkedMeans = state.means.map(i => `- [x] ${MEANS_ITEMS[i]}`).join('\n');
+      const text = `SEWB YARNING CHECK-IN & CULTURAL SAFETY PLAN
+K10 Score: ${getK10Score()}/50
+
+1. EARLY WARNING SIGNS:
+${state.plan.warnings || '(Not entered)'}
+
+2. GROUNDING ON COUNTRY, CULTURE & SPIRIT:
+${state.plan.grounding || '(Not entered)'}
+
+3. SAFE PLACES & COMMUNITY SPACES:
+${state.plan.places || '(Not entered)'}
+
+4. FAMILY, KIN & MOB TO REACH OUT TO:
+- ${state.plan.kin1 || '(Not entered)'}
+- ${state.plan.kin2 || '(Not entered)'}
+
+5. CULTURALLY SAFE SERVICES & 24/7 HELPLINES:
+- Local ACCHO/Worker: ${state.plan.serviceLocal || '(Not entered)'}
+- 13YARN: 13 92 76 | Brother to Brother: 1800 435 799 | Lifeline: 13 11 14 | Emergency: 000
+
+6. MAKING MY SPACE SAFE (LETHAL MEANS MITIGATION):
+${checkedMeans || '- (No items ticked yet)'}
+Notes: ${state.plan.meansNotes || '(None)'}
+
+7. REASONS FOR LIVING & WHAT MATTERS MOST:
+${state.plan.reasons || '(Not entered)'}`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Your Cultural Safety Plan has been copied to your clipboard.');
+      });
+    }
+
+    function resetAll() {
+      if (confirm('Clear all saved responses and safety plan entries from this browser?')) {
+        localStorage.removeItem('sewb_k10_state');
+        location.reload();
+      }
+    }
+
+    // Initialize
+    renderSEWB();
+    renderK10();
+    renderChecklists();
+    loadPlanFields();
+    updateBalance();
+  </script>
+</body>
+</html>

@@ -406,70 +406,97 @@
     <!-- Main Content -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7 lg:py-8 space-y-6 sm:space-y-8">
 
-      <!-- STEP 1: SEWB 7 DOMAINS -->
+      <!-- STEP 1: SEWB 7 DOMAINS (LARGE METAPHOR SCENE ON TOP + 7 DOMAINS BELOW + NEEDS-CARE SUGGESTED ACTIVITIES) -->
       <section id="step-1" class="step-section space-y-6">
-        <div class="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-amber-900/10">
-          <div class="flex flex-col lg:flex-row gap-6 lg:gap-8 items-stretch lg:items-start">
-            <div class="flex-1 space-y-3 w-full">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-eucalyptus">Step 1 of 4 • Holistic SEWB</span>
-                <button type="button" onclick="speakStep1Intro()" class="no-print text-xs font-bold bg-ochreLight hover:bg-ochre hover:text-white text-charcoal px-3 py-1.5 rounded-full transition">
-                  🔊 Yarn This Out Loud
+        <div class="bg-white rounded-2xl p-4 sm:p-7 lg:p-8 shadow-sm border border-amber-900/10 space-y-6">
+          <!-- Step 1 Header -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-eucalyptus">Step 1 of 4 • Holistic SEWB</span>
+              <button type="button" onclick="speakStep1Intro()" class="no-print min-h-[38px] text-xs font-bold bg-ochreLight hover:bg-ochre hover:text-white text-charcoal px-3.5 py-1.5 rounded-full transition">
+                🔊 Yarn This Out Loud
+              </button>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-charcoal">
+              <span class="standard-text">How are your 7 SEWB Domains feeling today?</span>
+              <span class="easy-text">How your 7 life circles goin’ today, eh?</span>
+            </h2>
+            <p class="text-earth text-sm sm:text-base leading-relaxed">
+              <span class="standard-text">Wellbeing connects <strong>Body, Mind &amp; Emotions, Family &amp; Kinship, Community, Culture, Country,</strong> and <strong>Spirit &amp; Ancestors</strong> (Gee et al., 2014). Watch your picture change as you tap each domain below.</span>
+              <span class="easy-text">Look at your picture below. Tap <strong>👍 Strong</strong>, <strong>🙂 Okay</strong>, or <strong>❤️‍🩹 Needs Care</strong> under it to see it change and get helpful activity ideas.</span>
+            </p>
+          </div>
+
+          <!-- LARGE INTERACTIVE METAPHOR VISUAL (Full-width featured canvas on top) -->
+          <div class="w-full max-w-4xl mx-auto flex flex-col items-center bg-sand rounded-2xl p-4 sm:p-6 border border-amber-900/15 shadow-xs space-y-3.5">
+            <div class="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div>
+                <h3 class="text-base sm:text-lg font-display font-bold text-charcoal">Your Living SEWB Picture</h3>
+                <p class="text-xs text-earth">Switch between Spirit Tree, Bush Garden, or 4WD Country Trip:</p>
+              </div>
+              <div class="flex items-center gap-2 no-print">
+                <button type="button" onclick="speakMetaphorSummary()" class="min-h-[38px] text-xs font-bold bg-white border border-stone-300 px-3 py-1.5 rounded-xl hover:bg-ochreLight transition">
+                  🔊 Yarn Picture
                 </button>
               </div>
-              <h2 class="text-2xl sm:text-3xl font-bold text-charcoal">
-                <span class="standard-text">How are your 7 SEWB Domains feeling today?</span>
-                <span class="easy-text">How your 7 life circles goin’ today, eh?</span>
-              </h2>
-              <p class="text-earth text-sm sm:text-base leading-relaxed">
-                <span class="standard-text">Wellbeing connects <strong>Body, Mind &amp; Emotions, Family &amp; Kinship, Community, Culture, Country,</strong> and <strong>Spirit &amp; Ancestors</strong> (Gee et al., 2014). Tap how each area feels right now.</span>
-                <span class="easy-text">Tap a button for each picture below: <strong>👍 Strong</strong>, <strong>🙂 Steady / Okay</strong>, or <strong>❤️‍🩹 Needs Care</strong>.</span>
-              </p>
-
-              <div id="sewb-cards" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2"></div>
             </div>
 
-            <!-- Interactive Visual SEWB Metaphor Wheel (Tree of Life / Bush Garden / 4WD Country Trip) -->
-            <div class="w-full lg:w-[370px] xl:w-[410px] shrink-0 lg:sticky lg:top-20 flex flex-col items-center bg-sand rounded-2xl p-4 sm:p-5 border border-amber-900/15 shadow-xs space-y-3">
-              <div class="w-full flex flex-col items-center gap-2">
-                <div class="flex items-center justify-between w-full">
-                  <h3 class="text-sm sm:text-base font-display font-bold text-charcoal">Your Living SEWB Picture</h3>
-                  <button type="button" onclick="speakMetaphorSummary()" class="no-print text-[11px] font-bold bg-white border border-stone-300 px-2.5 py-1 rounded-lg hover:bg-ochreLight">🔊 Yarn Picture</button>
-                </div>
-                <!-- Metaphor Switcher Pills -->
-                <div class="grid grid-cols-3 gap-1.5 w-full bg-sandDark p-1 rounded-xl border border-amber-900/10 no-print">
-                  <button type="button" id="meta-btn-tree" onclick="setWheelMetaphor('tree')" class="min-h-[38px] rounded-lg text-xs font-bold transition bg-eucalyptus text-white shadow-xs">
-                    🌳 Spirit Tree
-                  </button>
-                  <button type="button" id="meta-btn-garden" onclick="setWheelMetaphor('garden')" class="min-h-[38px] rounded-lg text-xs font-bold transition text-charcoal hover:bg-white/70">
-                    🌺 Bush Garden
-                  </button>
-                  <button type="button" id="meta-btn-car" onclick="setWheelMetaphor('car')" class="min-h-[38px] rounded-lg text-xs font-bold transition text-charcoal hover:bg-white/70">
-                    🚙 4WD Trip
-                  </button>
-                </div>
-              </div>
+            <!-- Metaphor Switcher Pills -->
+            <div class="grid grid-cols-3 gap-2 w-full bg-sandDark p-1.5 rounded-xl border border-amber-900/10 no-print">
+              <button type="button" id="meta-btn-tree" onclick="setWheelMetaphor('tree')" class="min-h-[42px] rounded-lg text-xs sm:text-sm font-bold transition bg-eucalyptus text-white shadow-xs">
+                🌳 Spirit Tree
+              </button>
+              <button type="button" id="meta-btn-garden" onclick="setWheelMetaphor('garden')" class="min-h-[42px] rounded-lg text-xs sm:text-sm font-bold transition text-charcoal hover:bg-white/70">
+                🌺 Bush Garden
+              </button>
+              <button type="button" id="meta-btn-car" onclick="setWheelMetaphor('car')" class="min-h-[42px] rounded-lg text-xs sm:text-sm font-bold transition text-charcoal hover:bg-white/70">
+                🚙 4WD Trip
+              </button>
+            </div>
 
-              <!-- Rich Illustrated SVG Scene -->
-              <div class="w-full bg-white rounded-2xl border border-amber-900/10 p-2 shadow-inner overflow-hidden">
-                <svg id="sewb-wheel" viewBox="0 0 340 310" class="w-full h-auto max-h-[310px]"></svg>
-              </div>
+            <!-- Enlarged Illustrated SVG Scene -->
+            <div class="w-full bg-white rounded-2xl border border-amber-900/10 p-2 sm:p-3 shadow-inner overflow-hidden">
+              <svg id="sewb-wheel" viewBox="0 0 340 310" class="w-full h-auto max-h-[360px] sm:max-h-[430px] lg:max-h-[470px] mx-auto"></svg>
+            </div>
 
-              <!-- Dynamic Metaphor Readout Caption -->
-              <p id="metaphor-caption" class="text-xs text-center text-earth leading-relaxed px-1"></p>
+            <!-- Dynamic Metaphor Readout Caption -->
+            <p id="metaphor-caption" class="text-xs sm:text-sm text-center text-earth leading-relaxed px-2 max-w-2xl"></p>
 
-              <!-- Visual Legend -->
-              <div class="flex flex-wrap items-center justify-center gap-3 text-xs pt-1 border-t border-amber-900/10 w-full text-earth font-semibold">
-                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-eucalyptus inline-block"></span> 👍 Thriving / Strong</span>
-                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-ochre inline-block"></span> 🙂 Steady / Cruising</span>
-                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-terracotta inline-block"></span> ❤️‍🩹 Needs Water / Tune-Up</span>
-              </div>
+            <!-- Visual Legend -->
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs pt-2 border-t border-amber-900/10 w-full text-earth font-semibold">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-eucalyptus inline-block"></span> 👍 Thriving / Strong</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-ochre inline-block"></span> 🙂 Steady / Cruising</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-terracotta inline-block"></span> ❤️‍🩹 Needs Care / Water / Tune-Up</span>
             </div>
           </div>
 
-          <div class="mt-6 flex justify-end">
-            <button onclick="setStep(2)" class="w-full sm:w-auto bg-eucalyptus hover:bg-emerald-800 text-white font-bold px-6 py-3.5 rounded-xl transition shadow-sm text-base">
-              Next: Feelings Check-In &rarr;
+          <!-- 7 SEWB DOMAINS GRID DIRECTLY UNDERNEATH THE METAPHOR VISUAL -->
+          <div class="space-y-3 pt-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg sm:text-xl font-display font-bold text-charcoal">Tap Each of Your 7 SEWB Circles Below:</h3>
+              <span class="text-xs font-semibold text-earth">Updates picture above live</span>
+            </div>
+            <div id="sewb-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+          </div>
+
+          <!-- SUGGESTED ACTIVITIES FOR ANY DOMAIN MARKED "NEEDS CARE" -->
+          <div id="needs-care-activities-panel" class="hidden rounded-2xl p-5 bg-terracottaLight/55 border-2 border-terracotta/35 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-terracotta">❤️‍🩹 Gentle Care &amp; Grounding Ideas</div>
+                <h3 class="text-lg sm:text-xl font-display font-bold text-charcoal">Suggested Activities for Your Circles Needing Care</h3>
+                <p class="text-xs sm:text-sm text-earth">Tap <strong>+ Add to My Plan</strong> on any activity that feels right for you today—it will save straight into your Keeping-Safe Plan.</p>
+              </div>
+              <button type="button" onclick="speakNeedsCareActivities()" class="no-print shrink-0 min-h-[38px] text-xs font-bold bg-white border border-terracotta/30 px-3 py-1.5 rounded-xl hover:bg-ochreLight">
+                🔊 Read Ideas Out Loud
+              </button>
+            </div>
+            <div id="needs-care-activities-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <div class="pt-2 flex justify-end">
+            <button onclick="setStep(2)" class="min-h-[46px] w-full sm:w-auto bg-eucalyptus hover:bg-emerald-800 text-white font-bold px-6 py-3.5 rounded-xl transition shadow-sm text-base">
+              Next: Feelings Check-In (K10) &rarr;
             </button>
           </div>
         </div>
@@ -497,29 +524,17 @@
 
           <div id="k10-questions" class="space-y-4"></div>
 
-          <!-- Live Score Box -->
-          <div id="k10-result-banner" class="rounded-2xl p-5 bg-sandDark border border-amber-900/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div class="text-xs uppercase font-bold tracking-wider text-earth">Current K10 Score</div>
-              <div class="text-2xl font-display font-bold text-charcoal mt-0.5">
-                <span id="k10-score-val">10</span> / 50 — <span id="k10-tier-label" class="text-eucalyptus">Low Distress</span>
-              </div>
-              <p id="k10-tier-desc" class="text-sm text-earth mt-1">
-                Answer all 10 questions above for a complete reflection.
-              </p>
-              <div id="k10-high-email-box" class="hidden mt-3 p-3 rounded-xl bg-terracottaLight border border-terracotta/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span class="text-xs font-bold text-terracotta">🚩 High K10 Distress Score Flagged (≥ 22). Notify designated worker/service:</span>
-                <button type="button" onclick="triggerHighResultEmailFlag()" class="min-h-[38px] shrink-0 bg-terracotta hover:bg-red-800 text-white font-bold px-3.5 py-1.5 rounded-lg text-xs transition">
-                  📧 Email Flagged Result
-                </button>
-              </div>
+          <!-- Step 2 Navigation Bar (K10 Score is revealed alongside Protective Strengths in Step 3) -->
+          <div class="rounded-2xl p-4 sm:p-5 bg-sandDark border border-amber-900/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="text-xs sm:text-sm text-earth">
+              <strong class="text-charcoal">Thank you for yarning honestly.</strong> Next, we will look at your protective strengths, photos, and heavy loads together with your K10 reflection.
             </div>
-            <div class="flex gap-3">
-              <button onclick="setStep(1)" class="px-4 py-3 rounded-xl border border-stone-300 text-sm font-bold hover:bg-sand transition">
+            <div class="flex gap-3 shrink-0">
+              <button onclick="setStep(1)" class="min-h-[44px] px-4 py-2.5 rounded-xl border border-stone-300 text-sm font-bold hover:bg-sand transition">
                 &larr; Back
               </button>
-              <button onclick="setStep(3)" class="bg-eucalyptus hover:bg-emerald-800 text-white font-bold px-6 py-3 rounded-xl transition shadow-sm">
-                Next: Strengths &amp; Photos &rarr;
+              <button onclick="setStep(3)" class="min-h-[44px] bg-eucalyptus hover:bg-emerald-800 text-white font-bold px-6 py-2.5 rounded-xl transition shadow-sm">
+                Next: Strengths, Photos &amp; K10 &rarr;
               </button>
             </div>
           </div>
@@ -594,6 +609,35 @@
               <h3 class="text-lg font-bold text-terracotta">🌧️ Heavy Loads &amp; Stressors Right Now</h3>
               <p class="text-xs text-earth">Tap any worries or tough things you are carrying:</p>
               <div id="risk-list" class="grid grid-cols-1 gap-2 text-sm"></div>
+            </div>
+          </div>
+
+          <!-- K10 DISTRESS SCORE & REFLECTION (Positioned under Protective Factors & Heavy Loads) -->
+          <div id="k10-result-banner" class="rounded-2xl p-5 bg-sandDark border border-amber-900/15 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-xs uppercase font-bold tracking-wider text-earth">Kessler-10 (K10) Feelings Reflection Score</div>
+                <div class="text-2xl font-display font-bold text-charcoal mt-0.5">
+                  <span id="k10-score-val">10</span> / 50 — <span id="k10-tier-label" class="text-eucalyptus">Low Distress</span>
+                </div>
+                <p id="k10-tier-desc" class="text-sm text-earth mt-1">
+                  Viewed alongside your cultural &amp; personal protective anchors above.
+                </p>
+              </div>
+              <button type="button" onclick="setStep(2)" class="no-print self-start sm:self-center min-h-[38px] text-xs font-bold bg-white border border-stone-300 px-3.5 py-2 rounded-xl hover:bg-sand transition">
+                ✏️ Review K10 Answers
+              </button>
+            </div>
+            <div id="k10-high-email-box" class="hidden p-3.5 rounded-xl bg-terracottaLight border border-terracotta/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <span class="text-xs font-bold text-terracotta">🚩 High K10 Distress Score Flagged (≥ 22). Notify Nominated Safe Adult or designated service:</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="smsSafeAdultFlag()" class="min-h-[38px] bg-amber-300 hover:bg-amber-200 text-charcoal font-bold px-3 py-1.5 rounded-lg text-xs transition">
+                  💬 Text Safe Adult
+                </button>
+                <button type="button" onclick="triggerHighResultEmailFlag()" class="min-h-[38px] bg-terracotta hover:bg-red-800 text-white font-bold px-3.5 py-1.5 rounded-lg text-xs transition">
+                  📧 Email Flagged Result
+                </button>
+              </div>
             </div>
           </div>
 
@@ -762,19 +806,42 @@
             </div>
           </div>
 
-          <!-- 5. ACCHO & Culturally Safe Services -->
-          <div class="space-y-2">
-            <label class="block font-display font-bold text-lg text-charcoal">
-              5. 🏥 Culturally Safe Professionals &amp; 24/7 Free Yarn / Text Lines
-            </label>
+          <!-- 5. ACCHO, Local Community Resources & Culturally Safe Services -->
+          <div class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <label class="block font-display font-bold text-lg text-charcoal">
+                5. 🏥 Local Community Resources, ACCHOs &amp; 24/7 Free Yarn Lines
+              </label>
+              <span class="text-xs font-semibold text-eucalyptus">Tap any local service to add to your plan</span>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <input id="service-local" type="text" oninput="savePlan()" placeholder="Local ACCHO / School Counsellor / SEWB Worker Name &amp; Phone" class="rounded-xl border border-stone-300 p-3 text-sm" />
               <div class="rounded-xl bg-sand p-3 text-xs text-charcoal border border-amber-900/10 space-y-1">
                 <div><strong>24/7 Free Yarn &amp; Text Lines:</strong></div>
                 <div>• <strong>13YARN:</strong> 13 92 76 (Aboriginal &amp; Torres Strait Islander Crisis Supporters)</div>
-                <div>• <strong>Kids Helpline (Ages 5–25):</strong> 1800 55 1800 or kidshelpline.com.au</div>
+                <div>• <strong>Kids Helpline (Ages 5–25):</strong> 1800 55 1800 • <strong>Brother to Brother:</strong> 1800 435 799</div>
                 <div>• <strong>Lifeline Text:</strong> 0477 13 11 14 • <strong>Call:</strong> 13 11 14 • <strong>Emergency:</strong> 000</div>
               </div>
+            </div>
+
+            <!-- Interactive Local Queensland & National Aboriginal & Torres Strait Islander Resource Finder -->
+            <div class="rounded-2xl p-4 bg-eucalyptusLight/40 border border-eucalyptus/25 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-eucalyptus">📍 Local &amp; Regional Support Services (QLD / FNQ / National)</div>
+                  <p class="text-xs text-earth">Filter by region to call directly or add a local Aboriginal Community Controlled Health Service / youth support to your plan:</p>
+                </div>
+                <select id="local-region-filter" onchange="renderLocalResources()" class="min-h-[38px] rounded-xl border border-eucalyptus/30 bg-white px-3 py-1.5 text-xs font-bold text-charcoal">
+                  <option value="all">🌏 All Regions (QLD &amp; National)</option>
+                  <option value="fnq">🌴 Far North QLD (Cairns, Yarrabah, Tablelands)</option>
+                  <option value="cape_tsi">🏝️ Cape York &amp; Torres Strait</option>
+                  <option value="nq">☀️ North QLD (Townsville, Palm Island, Mount Isa)</option>
+                  <option value="seq">🏙️ South East QLD (Brisbane, Ipswich, Logan, Gold Coast)</option>
+                  <option value="national">📞 National 24/7 Aboriginal &amp; Youth Lines</option>
+                </select>
+              </div>
+              <div id="local-resources-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
             </div>
           </div>
 
@@ -1294,6 +1361,7 @@
       updateFnqButtonUI();
       applyVisualModeUI();
       renderPhotos();
+      renderLocalResources();
       loadPlanFields();
       updateBalance();
       startIdleMonitor();
@@ -1573,6 +1641,255 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+
+    const DOMAIN_CARE_ACTIVITIES = {
+      body: [
+        { emoji: '💧', title: 'Drink a big glass of cold water & eat some good tucker', target: 'plan-grounding' },
+        { emoji: '🚶🏽', title: 'Go for a slow walk outside or stretch your body in fresh air', target: 'plan-grounding' },
+        { emoji: '😴', title: 'Rest early tonight without phone screens for 30 minutes', target: 'plan-grounding' },
+        { emoji: '🏥', title: 'Book a yarn/check-up with your local ACCHO health worker', target: 'plan-places' }
+      ],
+      mind: [
+        { emoji: '🫁', title: '5 slow deep breaths: breathe in for 4, hold 2, breathe out for 6', target: 'plan-grounding' },
+        { emoji: '🎧', title: 'Put on your favourite calming music or podcasts with headphones', target: 'plan-grounding' },
+        { emoji: '🗣️', title: 'Share one heavy worry with a trusted person instead of holding it alone', target: 'plan-grounding' },
+        { emoji: '🧊', title: 'Splash cold water on your face or hold a cold drink to reset strong feelings', target: 'plan-grounding' }
+      ],
+      family: [
+        { emoji: '☕', title: 'Have a cuppa and yarn with Aunty, Uncle, Nan, or a trusted cousin', target: 'plan-places' },
+        { emoji: '📱', title: 'Send a quick message or voice note to a family member who lifts you up', target: 'plan-grounding' },
+        { emoji: '🏡', title: 'Spend time at a safe family home or sit together with younger kids/pets', target: 'plan-places' }
+      ],
+      community: [
+        { emoji: '🏀', title: 'Head down to the youth centre, PCYC, footy training, or community BBQ', target: 'plan-places' },
+        { emoji: '🤝', title: 'Join a local Men’s/Women’s or Youth Yarning Circle', target: 'plan-places' },
+        { emoji: '📞', title: 'Call 13YARN (13 92 76) to yarn with an Aboriginal or Torres Strait Islander supporter', target: 'plan-grounding' }
+      ],
+      culture: [
+        { emoji: '🎨', title: 'Do some painting, weaving, carving, music, or creative art', target: 'plan-grounding' },
+        { emoji: '🪃', title: 'Listen to Elders’ stories, language words, or cultural songs', target: 'plan-grounding' },
+        { emoji: '🏛️', title: 'Visit your local Indigenous Knowledge Centre or cultural art space', target: 'plan-places' }
+      ],
+      country: [
+        { emoji: '🦶🏽', title: 'Take your shoes off and stand barefoot on red earth, grass, or sand', target: 'plan-grounding' },
+        { emoji: '🌊', title: 'Sit quietly by the creek, river, beach, reef, or under a big shade tree', target: 'plan-places' },
+        { emoji: '🌅', title: 'Watch the sunrise or sunset and take 5 quiet minutes on Country', target: 'plan-grounding' }
+      ],
+      spirit: [
+        { emoji: '✨', title: 'Sit quietly and remember your Old People & Ancestors watching over you', target: 'plan-grounding' },
+        { emoji: '🌿', title: 'Have a cleansing/smoking moment or quiet prayer/reflection time', target: 'plan-grounding' },
+        { emoji: '🕯️', title: 'Light a candle or sit peacefully in a calm space to steady your spirit', target: 'plan-places' }
+      ]
+    };
+
+    const LOCAL_RESOURCES = [
+      {
+        region: 'fnq',
+        name: 'Wuchopperen Health Service (Cairns & Edmonton)',
+        type: 'ACCHO • Social & Emotional Wellbeing (SEWB) & Youth',
+        phone: '07 4080 1000',
+        note: 'Culturally safe primary health, SEWB counselling & family support in Cairns.'
+      },
+      {
+        region: 'fnq',
+        name: 'Gurriny Yealamucka Health Services (Yarrabah)',
+        type: 'ACCHO • Yarrabah Wellbeing & Family Support',
+        phone: '07 4226 4100',
+        note: 'Community-controlled health and SEWB support for Yarrabah mob.'
+      },
+      {
+        region: 'fnq',
+        name: 'Mulungu Aboriginal Corporation Primary Health (Mareeba)',
+        type: 'ACCHO • Tablelands SEWB & Youth',
+        phone: '07 4086 9200',
+        note: 'Holistic wellbeing, youth programs & counselling on the Atherton Tablelands.'
+      },
+      {
+        region: 'cape_tsi',
+        name: 'Apunipima Cape York Health Council',
+        type: 'ACCHO • Cape York Communities SEWB',
+        phone: '07 4037 7100',
+        note: 'Visiting and community-based SEWB & mental health teams across Cape York.'
+      },
+      {
+        region: 'cape_tsi',
+        name: 'Torres and Cape Hospital & Health Service — Mental Health & ATODS',
+        type: '24/7 Regional Crisis & Wellbeing Line',
+        phone: '1300 642 255',
+        note: '24/7 confidential mental health & wellbeing support for Torres Strait & Cape York.'
+      },
+      {
+        region: 'nq',
+        name: 'Townsville Aboriginal & Islander Health Services (TAIHS)',
+        type: 'ACCHO • SEWB, Youth & Family Wellbeing',
+        phone: '07 4759 4000',
+        note: 'Culturally safe doctors, SEWB workers, youth hub & family support in Townsville.'
+      },
+      {
+        region: 'nq',
+        name: 'Gidgee Healing (Mount Isa & North West QLD)',
+        type: 'ACCHO • North West & Gulf SEWB',
+        phone: '07 4749 5533',
+        note: 'Aboriginal community-controlled health & wellbeing services across North West QLD.'
+      },
+      {
+        region: 'seq',
+        name: 'Institute for Urban Indigenous Health (IUIH) / Deadly Choices (SEQ)',
+        type: 'ACCHO Network • Brisbane, Logan, Ipswich, Moreton Bay & Gold Coast',
+        phone: '07 3828 3600',
+        note: 'Connects mob across South East QLD to local community-controlled clinics & SEWB teams.'
+      },
+      {
+        region: 'seq',
+        name: 'ATSICHS Brisbane — Social & Emotional Wellbeing',
+        type: 'ACCHO • Greater Brisbane SEWB & Youth',
+        phone: '07 3240 8900',
+        note: 'Culturally grounded counselling, youth support & family wellbeing in Brisbane.'
+      },
+      {
+        region: 'national',
+        name: '13YARN — National Aboriginal & Torres Strait Islander Crisis Line',
+        type: '24/7 Free & Confidential Yarn',
+        phone: '13 92 76',
+        note: 'Run by Aboriginal and Torres Strait Islander Crisis Supporters, 24/7.'
+      },
+      {
+        region: 'national',
+        name: 'Kids Helpline (Ages 5–25)',
+        type: '24/7 Free Phone & WebChat Counselling',
+        phone: '1800 55 1800',
+        note: 'Free, private 24/7 support for young people across Australia.'
+      },
+      {
+        region: 'national',
+        name: 'Brother to Brother (24/7 Aboriginal Men’s Crisis Line)',
+        type: '24/7 Men’s Yarning & Crisis Support',
+        phone: '1800 435 799',
+        note: 'Staffed by Aboriginal men with lived experience to support brothers 24/7.'
+      },
+      {
+        region: 'national',
+        name: '1300 MH CALL (Queensland 24/7 Mental Health Access)',
+        type: '24/7 QLD Public Mental Health Triage',
+        phone: '1300 642 255',
+        note: '24/7 confidential link to local Queensland Health mental health teams.'
+      }
+    ];
+
+    function renderNeedsCareActivities() {
+      const panel = document.getElementById('needs-care-activities-panel');
+      const list = document.getElementById('needs-care-activities-list');
+      if (!panel || !list) return;
+
+      const careDomains = SEWB_DOMAINS.filter(d => (state.sewb[d.id] || 'steady') === 'care');
+      if (!careDomains.length) {
+        panel.classList.add('hidden');
+        return;
+      }
+
+      panel.classList.remove('hidden');
+      list.innerHTML = careDomains.map(d => {
+        const acts = DOMAIN_CARE_ACTIVITIES[d.id] || [];
+        return `
+          <div class="bg-white rounded-xl p-3.5 border border-terracotta/25 shadow-2xs space-y-2.5">
+            <div class="flex items-center justify-between border-b border-stone-200 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">${d.emoji}</span>
+                <div>
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-terracotta">Needs Care</div>
+                  <div class="font-bold text-sm text-charcoal">${d.name}</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold bg-terracottaLight text-terracotta px-2 py-0.5 rounded-full">Suggested Ideas</span>
+            </div>
+            <div class="space-y-1.5">
+              ${acts.map(a => `
+                <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-sand/80 border border-amber-900/10 text-xs">
+                  <div class="flex items-start gap-2 text-charcoal font-medium">
+                    <span class="text-base shrink-0">${a.emoji}</span>
+                    <span>${a.title}</span>
+                  </div>
+                  <button type="button" onclick="addSuggestedActivityToPlan('${a.target}', '${a.title.replace(/'/g, "\'")}', this)" class="no-print shrink-0 min-h-[32px] bg-eucalyptus hover:bg-emerald-800 text-white font-bold px-2.5 py-1 rounded-lg text-[11px] transition">
+                    + Add to Plan
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addSuggestedActivityToPlan(targetId, text, btnEl) {
+      const el = document.getElementById(targetId);
+      if (el) {
+        if (!el.value.includes(text)) {
+          el.value = el.value ? `${el.value}, ${text}` : text;
+          savePlan();
+        }
+      }
+      if (btnEl) {
+        btnEl.textContent = '✅ Added';
+        btnEl.className = 'no-print shrink-0 min-h-[32px] bg-charcoal text-sand font-bold px-2.5 py-1 rounded-lg text-[11px]';
+      }
+    }
+
+    function speakNeedsCareActivities() {
+      const careDomains = SEWB_DOMAINS.filter(d => (state.sewb[d.id] || 'steady') === 'care');
+      if (!careDomains.length) return;
+      const lines = careDomains.map(d => {
+        const firstTwo = (DOMAIN_CARE_ACTIVITIES[d.id] || []).slice(0, 2).map(a => a.title).join(', or ');
+        return `For ${d.easyName}: try ${firstTwo}.`;
+      }).join(' ');
+      speakFnq(
+        `Here are gentle ideas for the circles needing care. ${lines}`,
+        `Here some good gentle ideas for the circles needin care right now, eh. ${lines}`
+      );
+    }
+
+    function renderLocalResources() {
+      const grid = document.getElementById('local-resources-grid');
+      if (!grid) return;
+      const filter = document.getElementById('local-region-filter')?.value || 'all';
+      const filtered = filter === 'all' ? LOCAL_RESOURCES : LOCAL_RESOURCES.filter(r => r.region === filter);
+
+      grid.innerHTML = filtered.map(r => {
+        const dialNum = r.phone.replace(/\s+/g, '');
+        const planEntry = `${r.name} (${r.phone})`;
+        return `
+          <div class="bg-white rounded-xl p-3 border border-eucalyptus/20 shadow-2xs flex flex-col justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-bold text-eucalyptus">${r.type}</div>
+              <div class="font-bold text-xs sm:text-sm text-charcoal mt-0.5">${r.name}</div>
+              <p class="text-[11px] text-earth mt-0.5">${r.note}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <a href="tel:${dialNum}" class="min-h-[34px] inline-flex items-center bg-eucalyptus hover:bg-emerald-800 text-white font-bold px-2.5 py-1 rounded-lg text-xs transition">
+                📞 ${r.phone}
+              </a>
+              <button type="button" onclick="useLocalServiceOnPlan('${planEntry.replace(/'/g, "\'")}', this)" class="min-h-[34px] bg-sandDark hover:bg-ochreLight text-charcoal font-bold px-2.5 py-1 rounded-lg text-xs transition">
+                + Add to My Plan
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function useLocalServiceOnPlan(serviceStr, btnEl) {
+      const input = document.getElementById('service-local');
+      if (input) {
+        if (!input.value.includes(serviceStr)) {
+          input.value = input.value ? `${input.value} | ${serviceStr}` : serviceStr;
+          savePlan();
+        }
+      }
+      if (btnEl) {
+        btnEl.textContent = '✅ Added to Plan';
+        btnEl.className = 'min-h-[34px] bg-charcoal text-sand font-bold px-2.5 py-1 rounded-lg text-xs';
+      }
+    }
+
     function renderSEWB() {
       const container = document.getElementById('sewb-cards');
       const isEasy = !!state.visualMode;
@@ -1592,6 +1909,11 @@
               </div>
               <button type="button" onclick="speakFnq('${(title + '. ' + subtitle).replace(/'/g, "\'")}', '${d.fnqSpeech.replace(/'/g, "\'")}')" class="no-print text-xs bg-white border border-stone-300 px-2 py-1 rounded-lg hover:bg-ochreLight" title="Listen in FNQ Australian Voice">🔊</button>
             </div>
+            ${cur === 'care' && DOMAIN_CARE_ACTIVITIES[d.id] ? `
+              <div class="text-[11px] bg-terracottaLight/70 text-charcoal px-2.5 py-1.5 rounded-lg border border-terracotta/25">
+                <strong>💡 Try:</strong> ${DOMAIN_CARE_ACTIVITIES[d.id][0].emoji} ${DOMAIN_CARE_ACTIVITIES[d.id][0].title}
+              </div>
+            ` : ''}
             <div class="grid grid-cols-3 gap-1.5 pt-1">
               ${['strong', 'steady', 'care'].map(lvl => {
                 const labels = {
@@ -1612,6 +1934,7 @@
         `;
       }).join('');
       renderWheel();
+      renderNeedsCareActivities();
     }
 
     function setSEWBDomain(id, lvl) {
@@ -1626,6 +1949,7 @@
       persist();
       updateMetaphorButtons();
       renderWheel();
+      renderNeedsCareActivities();
     }
 
     function updateMetaphorButtons() {

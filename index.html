@@ -157,8 +157,17 @@
               <input id="create-passphrase" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter') initializeNewVault()" placeholder="e.g., 4-digit PIN or word..." class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-eucalyptus focus:outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-earth mb-1">High-Result Flag Email (Optional)</label>
+              <label class="block text-xs font-bold text-earth mb-1">Service / Clinic Flag Email (Optional)</label>
               <input id="create-alert-email" type="email" placeholder="e.g., sewb-worker@clinic.org.au" class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-eucalyptus focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-ochreLight/55 border border-ochre/30 space-y-2">
+            <div class="text-xs font-bold text-charcoal">🤝 Nominate a Safe Adult (Optional — Notified if High Distress or Suicide Thoughts Are Flagged)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="create-safe-adult-name" type="text" placeholder="Safe Adult Name (e.g., Aunty / Mum)" class="rounded-lg border border-stone-300 bg-white px-2.5 py-2 text-xs font-semibold" />
+              <input id="create-safe-adult-phone" type="tel" placeholder="Mobile Phone (for Call/SMS)" class="rounded-lg border border-stone-300 bg-white px-2.5 py-2 text-xs font-semibold" />
+              <input id="create-safe-adult-email" type="email" placeholder="Safe Adult Email (Optional)" class="rounded-lg border border-stone-300 bg-white px-2.5 py-2 text-xs font-semibold" />
             </div>
           </div>
 
@@ -263,29 +272,45 @@
       </div>
     </div>
 
-    <!-- HIGH-RESULT CLINICAL / SEWB ESCALATION FLAG BANNER (Auto-appears when K10 >= 22, Acute Risk != none, or >= 3 SEWB Care domains) -->
+    <!-- HIGH-RESULT & SUICIDE THOUGHTS FLAG BANNER WITH NOMINATED SAFE ADULT ESCALATION -->
     <div id="high-result-flag-banner" class="hidden bg-terracotta text-white py-3 px-3 sm:px-6 shadow-md no-print border-b-2 border-red-950">
-      <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="flex items-start sm:items-center gap-2.5">
-          <span class="text-2xl shrink-0 animate-bounce">🚩</span>
-          <div class="text-xs sm:text-sm">
-            <div class="font-extrabold uppercase tracking-wide flex flex-wrap items-center gap-2">
-              <span>High Result Flagged — Priority Support Recommended</span>
-              <span id="high-flag-reasons-pill" class="bg-black/25 text-amber-200 text-[11px] px-2 py-0.5 rounded-full font-bold"></span>
+      <div class="max-w-6xl mx-auto space-y-2.5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+          <div class="flex items-start sm:items-center gap-2.5">
+            <span class="text-2xl shrink-0 animate-bounce">🚩</span>
+            <div class="text-xs sm:text-sm">
+              <div class="font-extrabold uppercase tracking-wide flex flex-wrap items-center gap-2">
+                <span id="high-flag-headline">High Result / Safety Flagged — Safe Adult Support</span>
+                <span id="high-flag-reasons-pill" class="bg-black/30 text-amber-200 text-[11px] px-2.5 py-0.5 rounded-full font-bold"></span>
+              </div>
+              <p id="high-flag-safe-adult-status" class="text-red-100 text-xs mt-0.5">
+                Reach out to your nominated Safe Adult or designated support email right away (with your APP 6 consent).
+              </p>
             </div>
-            <p class="text-red-100 text-xs mt-0.5">
-              With your consent (APP 6), send a flagged summary directly to your designated SEWB worker, clinic, or support email.
-            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+            <button type="button" id="banner-call-safe-adult-btn" onclick="callSafeAdult()" class="min-h-[38px] bg-eucalyptus hover:bg-emerald-800 text-white font-extrabold px-3 py-1.5 rounded-xl text-xs transition shadow-sm inline-flex items-center gap-1.5">
+              <span>📞</span> <span id="banner-call-safe-adult-label">Call Safe Adult</span>
+            </button>
+            <button type="button" id="banner-sms-safe-adult-btn" onclick="smsSafeAdultFlag()" class="min-h-[38px] bg-amber-300 hover:bg-amber-200 text-charcoal font-extrabold px-3 py-1.5 rounded-xl text-xs transition shadow-sm inline-flex items-center gap-1.5">
+              <span>💬</span> <span id="banner-sms-safe-adult-label">Text Safe Adult</span>
+            </button>
+            <button type="button" onclick="triggerHighResultEmailFlag()" class="min-h-[38px] bg-charcoal hover:bg-black text-amber-300 font-extrabold px-3 py-1.5 rounded-xl text-xs transition shadow-sm inline-flex items-center gap-1.5">
+              <span>📧</span> <span>Email Alert</span>
+            </button>
+            <button type="button" onclick="copyHighResultAlertSummary()" class="min-h-[38px] bg-white/15 hover:bg-white/25 text-white font-bold px-2.5 py-1.5 rounded-xl text-xs transition inline-flex items-center gap-1">
+              <span>📋</span> <span>Copy</span>
+            </button>
           </div>
         </div>
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-          <input id="banner-alert-email" type="email" oninput="syncAlertEmail(this.value)" placeholder="Designated alert email..." class="min-h-[38px] rounded-xl bg-white text-charcoal px-3 py-1.5 text-xs font-bold placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-300 sm:w-56" />
-          <button type="button" onclick="triggerHighResultEmailFlag()" class="min-h-[38px] bg-charcoal hover:bg-black text-amber-300 font-extrabold px-3.5 py-1.5 rounded-xl text-xs transition shadow-sm inline-flex items-center justify-center gap-1.5">
-            <span>📧</span> <span>Flag &amp; Email Alert</span>
-          </button>
-          <button type="button" onclick="copyHighResultAlertSummary()" class="min-h-[38px] bg-white/15 hover:bg-white/25 text-white font-bold px-3 py-1.5 rounded-xl text-xs transition inline-flex items-center justify-center gap-1">
-            <span>📋</span> <span>Copy Flag</span>
-          </button>
+
+        <!-- Inline Quick Safe-Adult & Alert Email Bar inside Banner -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 bg-black/20 p-2.5 rounded-xl">
+          <input id="banner-safe-adult-name" type="text" oninput="syncSafeAdultField('safeAdultName', this.value)" placeholder="Nominated Safe Adult Name..." class="min-h-[36px] rounded-lg bg-white text-charcoal px-2.5 py-1 text-xs font-bold placeholder:text-stone-400" />
+          <input id="banner-safe-adult-phone" type="tel" oninput="syncSafeAdultField('safeAdultPhone', this.value)" placeholder="Safe Adult Mobile (Call/SMS)..." class="min-h-[36px] rounded-lg bg-white text-charcoal px-2.5 py-1 text-xs font-bold placeholder:text-stone-400" />
+          <input id="banner-safe-adult-email" type="email" oninput="syncSafeAdultField('safeAdultEmail', this.value)" placeholder="Safe Adult Email..." class="min-h-[36px] rounded-lg bg-white text-charcoal px-2.5 py-1 text-xs font-bold placeholder:text-stone-400" />
+          <input id="banner-alert-email" type="email" oninput="syncAlertEmail(this.value)" placeholder="Clinic / SEWB Worker Email..." class="min-h-[36px] rounded-lg bg-white text-charcoal px-2.5 py-1 text-xs font-bold placeholder:text-stone-400" />
         </div>
       </div>
     </div>
@@ -572,26 +597,39 @@
             </div>
           </div>
 
-          <!-- Immediate Safety Check -->
-          <div class="rounded-2xl p-5 bg-amber-50 border border-amber-300 space-y-3">
+          <!-- Immediate Suicide / Self-Harm Thoughts Check + Nominated Safe Adult Flag -->
+          <div class="rounded-2xl p-5 bg-amber-50 border-2 border-amber-400 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 class="font-bold text-charcoal">Right now, are you having thoughts of hurting yourself or ending your life?</h3>
-                <p class="text-xs text-earth">Your honesty helps highlight immediate safety actions and lethal means mitigation steps.</p>
+                <h3 class="font-bold text-charcoal">Right now, are you having thoughts of suicide, hurting yourself, or ending your life?</h3>
+                <p class="text-xs text-earth">Selecting heavy or active thoughts flags your Nominated Safe Adult and unlocks immediate support actions.</p>
               </div>
-              <select id="acute-risk-select" onchange="updateBalance()" class="rounded-xl border border-amber-400 bg-white px-3 py-2.5 text-sm font-bold text-charcoal">
+              <select id="acute-risk-select" onchange="updateBalance()" class="min-h-[44px] rounded-xl border border-amber-400 bg-white px-3 py-2.5 text-sm font-bold text-charcoal">
                 <option value="none">🟢 No — I feel safe right now</option>
-                <option value="passive">🟡 Some heavy thoughts, no plan</option>
-                <option value="active">🔴 Yes — having strong thoughts / urges</option>
+                <option value="passive">🟡 Some thoughts of suicide / heavy pain, no plan</option>
+                <option value="active">🔴 Yes — having thoughts of suicide / strong urges</option>
               </select>
             </div>
-            <div id="acute-alert" class="hidden p-4 rounded-xl bg-terracotta text-white text-sm space-y-2">
-              <p class="font-bold">You don’t have to carry this alone, sis/bro. Yarn with someone who understands right now:</p>
+            <div id="acute-alert" class="hidden p-4 rounded-xl bg-terracotta text-white text-sm space-y-3">
+              <p class="font-bold">🚩 Flagged: You don’t have to carry thoughts of suicide alone, sis/bro. Connect with your Nominated Safe Adult or a 24/7 yarn line right now:</p>
+              <div class="bg-black/20 rounded-xl p-3 space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-200">🤝 Nominated Safe Adult Rapid Contact</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <input id="step3-safe-adult-name" type="text" oninput="syncSafeAdultField('safeAdultName', this.value)" placeholder="Safe Adult Name (e.g., Aunty / Mum)" class="min-h-[38px] rounded-lg bg-white text-charcoal px-2.5 py-1.5 text-xs font-bold" />
+                  <input id="step3-safe-adult-phone" type="tel" oninput="syncSafeAdultField('safeAdultPhone', this.value)" placeholder="Safe Adult Mobile #" class="min-h-[38px] rounded-lg bg-white text-charcoal px-2.5 py-1.5 text-xs font-bold" />
+                  <input id="step3-safe-adult-email" type="email" oninput="syncSafeAdultField('safeAdultEmail', this.value)" placeholder="Safe Adult Email" class="min-h-[38px] rounded-lg bg-white text-charcoal px-2.5 py-1.5 text-xs font-bold" />
+                </div>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" onclick="callSafeAdult()" class="min-h-[38px] bg-eucalyptus hover:bg-emerald-800 text-white font-extrabold px-3.5 py-1.5 rounded-lg text-xs">📞 Call Nominated Safe Adult</button>
+                  <button type="button" onclick="smsSafeAdultFlag()" class="min-h-[38px] bg-amber-300 hover:bg-amber-200 text-charcoal font-extrabold px-3.5 py-1.5 rounded-lg text-xs">💬 Text Safe Adult Now</button>
+                  <button type="button" onclick="triggerHighResultEmailFlag()" class="min-h-[38px] bg-charcoal hover:bg-black text-amber-300 font-extrabold px-3.5 py-1.5 rounded-lg text-xs">📧 Email Safe Adult &amp; Clinic</button>
+                </div>
+              </div>
               <div class="flex flex-wrap gap-2">
-                <a href="tel:139276" class="bg-white text-terracotta font-bold px-3 py-1.5 rounded-lg">📞 Call 13YARN (13 92 76)</a>
-                <a href="tel:1800551800" class="bg-sky-100 text-sky-900 font-bold px-3 py-1.5 rounded-lg">🧒 Kids Helpline (1800 55 1800)</a>
-                <a href="sms:0477131114" class="bg-charcoal text-white font-bold px-3 py-1.5 rounded-lg">💬 Text Lifeline (0477 13 11 14)</a>
-                <a href="tel:000" class="bg-amber-300 text-charcoal font-bold px-3 py-1.5 rounded-lg">🚨 Call 000</a>
+                <a href="tel:139276" class="min-h-[38px] inline-flex items-center bg-white text-terracotta font-bold px-3 py-1.5 rounded-lg">📞 Call 13YARN (13 92 76)</a>
+                <a href="tel:1800551800" class="min-h-[38px] inline-flex items-center bg-sky-100 text-sky-900 font-bold px-3 py-1.5 rounded-lg">🧒 Kids Helpline (1800 55 1800)</a>
+                <a href="sms:0477131114" class="min-h-[38px] inline-flex items-center bg-charcoal text-white font-bold px-3 py-1.5 rounded-lg">💬 Text Lifeline (0477 13 11 14)</a>
+                <a href="tel:000" class="min-h-[38px] inline-flex items-center bg-amber-300 text-charcoal font-bold px-3 py-1.5 rounded-lg">🚨 Call 000</a>
               </div>
             </div>
           </div>
@@ -631,23 +669,46 @@
             </div>
           </div>
 
-          <!-- Optional Plan Header Details (APP 2 Pseudonym / Data Minimisation + Flag Email) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-sand p-4 rounded-2xl border border-amber-900/10">
-            <div>
-              <label class="block text-xs font-bold text-earth mb-1">Preferred Name / Pseudonym (APP 2)</label>
-              <input id="plan-person-name" type="text" oninput="savePlan()" placeholder="e.g., Jarrah / First Name" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm" />
+          <!-- Plan Header & Nominated Safe Adult + High-Result Escalation Card -->
+          <div class="space-y-3 bg-sand p-4 rounded-2xl border border-amber-900/10">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-earth mb-1">Preferred Name / Pseudonym (APP 2)</label>
+                <input id="plan-person-name" type="text" oninput="savePlan()" placeholder="e.g., Jarrah / First Name" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-earth mb-1">Country / Mob / Community</label>
+                <input id="plan-mob-country" type="text" oninput="savePlan()" placeholder="e.g., Yidinji / Cairns / TSI" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-earth mb-1">Created With (Worker / Elder)</label>
+                <input id="plan-created-with" type="text" oninput="savePlan()" placeholder="e.g., SEWB Worker / Self" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-terracotta mb-1">🏥 Clinic / Service Flag Email</label>
+                <input id="plan-alert-email" type="email" oninput="syncAlertEmail(this.value)" placeholder="e.g., sewb@clinic.org.au" class="w-full rounded-xl border border-terracotta/40 bg-white px-3 py-2 text-sm font-semibold" />
+              </div>
             </div>
-            <div>
-              <label class="block text-xs font-bold text-earth mb-1">Country / Mob / Community</label>
-              <input id="plan-mob-country" type="text" oninput="savePlan()" placeholder="e.g., Yidinji / Cairns / TSI" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-earth mb-1">Created With (Worker / Elder)</label>
-              <input id="plan-created-with" type="text" oninput="savePlan()" placeholder="e.g., SEWB Worker / Self" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-terracotta mb-1">🚩 High-Result Flag Email</label>
-              <input id="plan-alert-email" type="email" oninput="syncAlertEmail(this.value)" placeholder="e.g., sewb@clinic.org.au" class="w-full rounded-xl border border-terracotta/40 bg-white px-3 py-2 text-sm font-semibold" />
+
+            <!-- Nominated Safe Adult Box -->
+            <div class="p-3.5 rounded-xl bg-ochreLight/55 border border-ochre/35 space-y-2.5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-charcoal">🤝 My Nominated Safe Adult (Auto-Flagged on High Distress or Suicide Thoughts)</div>
+                  <p class="text-[11px] text-earth">A trusted adult (Aunty, Uncle, Parent, Elder, or Adult Mentor) who can step in to keep you safe.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5 no-print">
+                  <button type="button" onclick="callSafeAdult()" class="min-h-[34px] bg-eucalyptus hover:bg-emerald-800 text-white font-bold px-2.5 py-1 rounded-lg text-xs">📞 Call</button>
+                  <button type="button" onclick="smsSafeAdultFlag()" class="min-h-[34px] bg-ochre hover:bg-amber-700 text-white font-bold px-2.5 py-1 rounded-lg text-xs">💬 Text Alert</button>
+                  <button type="button" onclick="triggerHighResultEmailFlag()" class="min-h-[34px] bg-terracotta hover:bg-red-800 text-white font-bold px-2.5 py-1 rounded-lg text-xs">📧 Email Flag</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <input id="plan-safe-adult-name" type="text" oninput="syncSafeAdultField('safeAdultName', this.value)" placeholder="Safe Adult Name (e.g., Aunty May)" class="rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold" />
+                <input id="plan-safe-adult-relation" type="text" oninput="syncSafeAdultField('safeAdultRelation', this.value)" placeholder="Relationship (e.g., Aunty / Mum / Elder)" class="rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm" />
+                <input id="plan-safe-adult-phone" type="tel" oninput="syncSafeAdultField('safeAdultPhone', this.value)" placeholder="Mobile Phone (for Call & SMS)" class="rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold" />
+                <input id="plan-safe-adult-email" type="email" oninput="syncSafeAdultField('safeAdultEmail', this.value)" placeholder="Safe Adult Email Address" class="rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold" />
+              </div>
             </div>
           </div>
 
@@ -1008,6 +1069,10 @@
           personName: '',
           mobCountry: '',
           createdWith: '',
+          safeAdultName: '',
+          safeAdultRelation: '',
+          safeAdultPhone: '',
+          safeAdultEmail: '',
           alertEmail: DEFAULT_ALERT_EMAIL,
           warnings: '',
           grounding: '',
@@ -1168,6 +1233,9 @@
     async function initializeNewVault() {
       const pass = document.getElementById('create-passphrase').value.trim();
       const initialAlertEmail = (document.getElementById('create-alert-email')?.value || '').trim() || DEFAULT_ALERT_EMAIL;
+      const initSafeName = (document.getElementById('create-safe-adult-name')?.value || '').trim();
+      const initSafePhone = (document.getElementById('create-safe-adult-phone')?.value || '').trim();
+      const initSafeEmail = (document.getElementById('create-safe-adult-email')?.value || '').trim();
       const kiosk = document.getElementById('opt-kiosk-mode').checked;
       const consent = document.getElementById('opt-consent-check').checked;
       const errEl = document.getElementById('create-error');
@@ -1186,6 +1254,9 @@
 
       state = getDefaultState();
       state.plan.alertEmail = initialAlertEmail;
+      state.plan.safeAdultName = initSafeName;
+      state.plan.safeAdultPhone = initSafePhone;
+      state.plan.safeAdultEmail = initSafeEmail;
       if (kiosk) {
         isEphemeralSession = true;
         activePassphrase = null;
@@ -1203,8 +1274,14 @@
 
     function startEphemeralNoPin() {
       const initialAlertEmail = (document.getElementById('create-alert-email')?.value || '').trim() || DEFAULT_ALERT_EMAIL;
+      const initSafeName = (document.getElementById('create-safe-adult-name')?.value || '').trim();
+      const initSafePhone = (document.getElementById('create-safe-adult-phone')?.value || '').trim();
+      const initSafeEmail = (document.getElementById('create-safe-adult-email')?.value || '').trim();
       state = getDefaultState();
       state.plan.alertEmail = initialAlertEmail;
+      state.plan.safeAdultName = initSafeName;
+      state.plan.safeAdultPhone = initSafePhone;
+      state.plan.safeAdultEmail = initSafeEmail;
       isEphemeralSession = true;
       activePassphrase = null;
       document.getElementById('security-mode-badge').textContent = '🕵️ Quick Anonymous Session (Not Saved to Disk)';
@@ -2090,28 +2167,51 @@
     }
 
 
-    /* HIGH-RESULT FLAGGING & SET EMAIL DISPATCH (APP 6 EXPLICIT CONSENT) */
+    /* HIGH-RESULT & SUICIDE THOUGHTS FLAGGING WITH NOMINATED SAFE ADULT (APP 6 EXPLICIT CONSENT) */
     function evaluateHighResultFlag() {
       const score = getK10Score();
       const careDomains = SEWB_DOMAINS.filter(d => (state.sewb[d.id] || 'steady') === 'care');
       const acute = state.acute || 'none';
       const reasons = [];
+      let isSuicideFlag = false;
+
+      if (acute === 'active') {
+        reasons.push('🚨 ACTIVE THOUGHTS OF SUICIDE / URGES');
+        isSuicideFlag = true;
+      } else if (acute === 'passive') {
+        reasons.push('⚠️ THOUGHTS OF SUICIDE / HEAVY PAIN');
+        isSuicideFlag = true;
+      }
 
       if (score >= 30) reasons.push(`K10 Very High Distress (${score}/50)`);
       else if (score >= 22) reasons.push(`K10 High Distress (${score}/50)`);
-
-      if (acute === 'active') reasons.push('Active Self-Harm / Suicide Thoughts');
-      else if (acute === 'passive') reasons.push('Passive Heavy Thoughts');
 
       if (careDomains.length >= 3) reasons.push(`${careDomains.length} SEWB Circles Need Care`);
 
       return {
         isHigh: reasons.length > 0,
+        isSuicideFlag,
         reasons,
         score,
         acute,
         careDomains
       };
+    }
+
+    function syncSafeAdultField(field, val) {
+      state.plan[field] = val;
+      const map = {
+        safeAdultName: ['banner-safe-adult-name', 'step3-safe-adult-name', 'plan-safe-adult-name'],
+        safeAdultPhone: ['banner-safe-adult-phone', 'step3-safe-adult-phone', 'plan-safe-adult-phone'],
+        safeAdultEmail: ['banner-safe-adult-email', 'step3-safe-adult-email', 'plan-safe-adult-email'],
+        safeAdultRelation: ['plan-safe-adult-relation']
+      };
+      (map[field] || []).forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.value !== val) el.value = val;
+      });
+      persist();
+      refreshHighResultFlagUI();
     }
 
     function syncAlertEmail(val) {
@@ -2126,12 +2226,66 @@
     function refreshHighResultFlagUI() {
       const status = evaluateHighResultFlag();
       const banner = document.getElementById('high-result-flag-banner');
+      const headline = document.getElementById('high-flag-headline');
       const pill = document.getElementById('high-flag-reasons-pill');
+      const safeStatus = document.getElementById('high-flag-safe-adult-status');
       const k10Box = document.getElementById('k10-high-email-box');
 
+      const saName = (state.plan.safeAdultName || '').trim();
+      const saPhone = (state.plan.safeAdultPhone || '').trim();
+      const saEmail = (state.plan.safeAdultEmail || '').trim();
+
       if (banner) banner.classList.toggle('hidden', !status.isHigh);
+      if (headline) {
+        headline.textContent = status.isSuicideFlag
+          ? '🚨 Thoughts of Suicide / Safety Flagged — Contact Nominated Safe Adult'
+          : '🚩 High Distress Result Flagged — Safe Adult & Support Alert';
+      }
       if (pill && status.isHigh) pill.textContent = status.reasons.join(' • ');
+      if (safeStatus) {
+        if (saName) {
+          const contactParts = [saPhone, saEmail].filter(Boolean).join(' • ');
+          safeStatus.innerHTML = `Nominated Safe Adult: <strong>${escapeHtml(saName)}</strong>${contactParts ? ` (${escapeHtml(contactParts)})` : ''}. Tap Call, Text, or Email below to connect immediately.`;
+        } else {
+          safeStatus.textContent = 'Enter your Nominated Safe Adult’s name, mobile, or email below so they can be notified right away.';
+        }
+      }
+
+      const callLabel = document.getElementById('banner-call-safe-adult-label');
+      const smsLabel = document.getElementById('banner-sms-safe-adult-label');
+      if (callLabel) callLabel.textContent = saName ? `Call ${saName}` : 'Call Safe Adult';
+      if (smsLabel) smsLabel.textContent = saName ? `Text ${saName}` : 'Text Safe Adult';
+
       if (k10Box) k10Box.classList.toggle('hidden', status.score < 22);
+    }
+
+    function ensureSafeAdultPhone() {
+      let phone = (state.plan.safeAdultPhone || '').trim();
+      if (!phone) {
+        const entered = prompt('Enter your Nominated Safe Adult’s mobile phone number:');
+        if (!entered || !entered.trim()) return null;
+        syncSafeAdultField('safeAdultPhone', entered.trim());
+        phone = entered.trim();
+      }
+      return phone.replace(/\s+/g, '');
+    }
+
+    function callSafeAdult() {
+      const phone = ensureSafeAdultPhone();
+      if (!phone) return;
+      window.location.href = `tel:${encodeURIComponent(phone)}`;
+    }
+
+    function smsSafeAdultFlag() {
+      const phone = ensureSafeAdultPhone();
+      if (!phone) return;
+      const status = evaluateHighResultFlag();
+      const person = (state.plan.personName || 'Me').trim();
+      const saName = (state.plan.safeAdultName || 'Safe Adult').trim();
+      const flagText = status.isSuicideFlag
+        ? `Hi ${saName}, it’s ${person}. My SEWB wellbeing check-in flagged thoughts of suicide / heavy pain (K10: ${status.score}/50) and I listed you as my Nominated Safe Adult. Can you please yarn with me or check in right now? (24/7 support: 13YARN 13 92 76)`
+        : `Hi ${saName}, it’s ${person}. My SEWB wellbeing check-in flagged high distress (K10: ${status.score}/50) and I listed you as my Nominated Safe Adult. Can we have a yarn when you’re free?`;
+      window.location.href = `sms:${encodeURIComponent(phone)}?body=${encodeURIComponent(flagText)}`;
     }
 
     function buildFlaggedAlertPayload() {
@@ -2142,16 +2296,21 @@
       const person = state.plan.personName || 'Anonymous / Pseudonym (APP 2)';
       const mob = state.plan.mobCountry || 'Not specified';
       const worker = state.plan.createdWith || 'Self-directed';
+      const saName = state.plan.safeAdultName || 'Not nominated yet';
+      const saRel = state.plan.safeAdultRelation ? ` (${state.plan.safeAdultRelation})` : '';
+      const saPhone = state.plan.safeAdultPhone || 'Not provided';
+      const saEmail = state.plan.safeAdultEmail || 'Not provided';
       const careNames = status.careDomains.map(d => d.name).join(', ') || 'None';
       const acuteMap = {
-        none: 'No immediate self-harm thoughts reported',
-        passive: 'FLAGGED: Passive heavy thoughts (no active plan)',
-        active: 'URGENT FLAG: Active thoughts/urges reported — immediate follow-up required'
+        none: 'No immediate thoughts of suicide/self-harm reported',
+        passive: 'FLAGGED: Thoughts of suicide / heavy pain (no active plan)',
+        active: 'URGENT SUICIDE FLAG: Active thoughts of suicide / strong urges — immediate Safe Adult & clinical follow-up needed'
       };
 
-      const subject = `[SEWB HIGH RESULT FLAG] ${person} — K10: ${status.score}/50 (${tier.label.split(' (')[0]})`;
+      const flagPrefix = status.isSuicideFlag ? '[URGENT SUICIDE & SEWB FLAG]' : '[SEWB HIGH RESULT FLAG]';
+      const subject = `${flagPrefix} ${person} — K10: ${status.score}/50 (${tier.label.split(' (')[0]})`;
       const body = [
-        'CONFIDENTIAL — PROTECTED HEALTH & WELLBEING ALERT (APP 11 / Qld IP Act 2009)',
+        'CONFIDENTIAL — PROTECTED HEALTH & SAFETY ALERT (APP 11 / Qld IP Act 2009)',
         'Sent with explicit user consent (APP 6) from SEWB Yarning Check-In (K10).',
         '------------------------------------------------------------',
         `Date / Time: ${timestamp}`,
@@ -2159,17 +2318,22 @@
         `Mob / Country / Community: ${mob}`,
         `Completed With: ${worker}`,
         '',
+        'NOMINATED SAFE ADULT:',
+        `• Name & Role: ${saName}${saRel}`,
+        `• Mobile Phone: ${saPhone}`,
+        `• Email: ${saEmail}`,
+        '',
         'FLAGGED INDICATORS:',
-        `• Triggers: ${status.reasons.length ? status.reasons.join(' | ') : 'Manual clinician/worker flag'}`,
+        `• Triggers: ${status.reasons.length ? status.reasons.join(' | ') : 'Manual Safe Adult / worker flag'}`,
         `• K10 Distress Score: ${status.score} / 50 — ${tier.label}`,
-        `• Immediate Safety Status: ${acuteMap[status.acute]}`,
+        `• Thoughts of Suicide / Safety Check: ${acuteMap[status.acute]}`,
         `• SEWB Circles Needing Care: ${careNames}`,
         '',
         'KEY SAFETY PLAN DETAILS:',
         `• Kin / Mob Contact 1: ${state.plan.kin1 || 'Not listed'}`,
         `• Kin / Mob Contact 2: ${state.plan.kin2 || 'Not listed'}`,
         `• Local ACCHO / Service: ${state.plan.serviceLocal || 'Not listed'}`,
-        `• Lethal Means Safety Notes: ${state.plan.meansNotes || 'Review Step 6 with client'}`,
+        `• Lethal Means Safety Notes: ${state.plan.meansNotes || 'Review Step 6 with Safe Adult / worker'}`,
         '------------------------------------------------------------',
         '24/7 Crisis Support: 13YARN (13 92 76) • Kids Helpline (1800 55 1800) • Lifeline (13 11 14) • Emergency (000)'
       ].join('\n');
@@ -2178,15 +2342,19 @@
     }
 
     function triggerHighResultEmailFlag() {
-      const targetEmail = (state.plan.alertEmail || document.getElementById('banner-alert-email')?.value || document.getElementById('plan-alert-email')?.value || '').trim();
-      if (!targetEmail) {
-        const entered = prompt('Enter the designated SEWB worker, clinic, or support email address to send this flagged alert to:');
+      const saEmail = (state.plan.safeAdultEmail || document.getElementById('banner-safe-adult-email')?.value || '').trim();
+      const clinicEmail = (state.plan.alertEmail || document.getElementById('banner-alert-email')?.value || document.getElementById('plan-alert-email')?.value || '').trim();
+      let recipients = [saEmail, clinicEmail].filter(Boolean);
+
+      if (!recipients.length) {
+        const entered = prompt('Enter the Nominated Safe Adult’s email or designated SEWB service email:');
         if (!entered || !entered.trim()) return;
-        syncAlertEmail(entered.trim());
+        syncSafeAdultField('safeAdultEmail', entered.trim());
+        recipients = [entered.trim()];
       }
-      const recipient = state.plan.alertEmail.trim();
+      const toField = Array.from(new Set(recipients)).join(',');
       const { subject, body } = buildFlaggedAlertPayload();
-      const mailtoUrl = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const mailtoUrl = `mailto:${encodeURIComponent(toField)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       window.location.href = mailtoUrl;
     }
 
@@ -2195,7 +2363,7 @@
       const fullText = `${subject}\n\n${body}`;
       try {
         await navigator.clipboard.writeText(fullText);
-        alert('Flagged alert summary copied to clipboard. You can paste it into your secure clinical email or message.');
+        alert('Flagged Safe Adult & clinical alert summary copied to clipboard.');
       } catch (e) {
         prompt('Copy this flagged alert summary:', fullText);
       }
@@ -2416,6 +2584,10 @@
       const savedEmail = state.plan.alertEmail || DEFAULT_ALERT_EMAIL || '';
       if (document.getElementById('plan-alert-email')) document.getElementById('plan-alert-email').value = savedEmail;
       if (document.getElementById('banner-alert-email')) document.getElementById('banner-alert-email').value = savedEmail;
+      syncSafeAdultField('safeAdultName', state.plan.safeAdultName || '');
+      syncSafeAdultField('safeAdultRelation', state.plan.safeAdultRelation || '');
+      syncSafeAdultField('safeAdultPhone', state.plan.safeAdultPhone || '');
+      syncSafeAdultField('safeAdultEmail', state.plan.safeAdultEmail || '');
       document.getElementById('plan-warnings').value = state.plan.warnings || '';
       document.getElementById('plan-grounding').value = state.plan.grounding || '';
       document.getElementById('plan-places').value = state.plan.places || '';
@@ -2431,6 +2603,10 @@
         personName: document.getElementById('plan-person-name').value,
         mobCountry: document.getElementById('plan-mob-country').value,
         createdWith: document.getElementById('plan-created-with').value,
+        safeAdultName: (document.getElementById('plan-safe-adult-name')?.value || document.getElementById('banner-safe-adult-name')?.value || state.plan.safeAdultName || '').trim(),
+        safeAdultRelation: (document.getElementById('plan-safe-adult-relation')?.value || state.plan.safeAdultRelation || '').trim(),
+        safeAdultPhone: (document.getElementById('plan-safe-adult-phone')?.value || document.getElementById('banner-safe-adult-phone')?.value || state.plan.safeAdultPhone || '').trim(),
+        safeAdultEmail: (document.getElementById('plan-safe-adult-email')?.value || document.getElementById('banner-safe-adult-email')?.value || state.plan.safeAdultEmail || '').trim(),
         alertEmail: (document.getElementById('plan-alert-email')?.value || document.getElementById('banner-alert-email')?.value || state.plan.alertEmail || '').trim(),
         warnings: document.getElementById('plan-warnings').value,
         grounding: document.getElementById('plan-grounding').value,
@@ -2596,11 +2772,12 @@
               <p class="text-xs sm:text-sm text-charcoal leading-relaxed">${escapeHtml(state.plan.places) || 'Trusted family member’s home, local ACCHO, or favourite place on Country.'}</p>
             </div>
 
-            <div class="doc-block rounded-xl p-3.5 bg-sand/70 border border-amber-900/15 space-y-1">
-              <div class="text-xs font-bold text-charcoal uppercase">Step 4 • Family, Kin &amp; Mob to Yarn With</div>
+            <div class="doc-block rounded-xl p-3.5 bg-ochreLight/45 border border-ochre/35 space-y-1">
+              <div class="text-xs font-bold text-terracotta uppercase">Step 4 • Nominated Safe Adult &amp; Kin to Yarn With</div>
               <ul class="text-xs sm:text-sm text-charcoal space-y-0.5">
-                <li>• <strong>Contact 1:</strong> ${escapeHtml(state.plan.kin1) || '____________________________'}</li>
-                <li>• <strong>Contact 2:</strong> ${escapeHtml(state.plan.kin2) || '____________________________'}</li>
+                <li>• <strong>🤝 Nominated Safe Adult:</strong> ${escapeHtml(state.plan.safeAdultName || '______________________')}${state.plan.safeAdultRelation ? ` (${escapeHtml(state.plan.safeAdultRelation)})` : ''} — ${escapeHtml(state.plan.safeAdultPhone || state.plan.safeAdultEmail || '__________________')}</li>
+                <li>• <strong>Kin / Mob 1:</strong> ${escapeHtml(state.plan.kin1) || '____________________________'}</li>
+                <li>• <strong>Kin / Mob 2:</strong> ${escapeHtml(state.plan.kin2) || '____________________________'}</li>
               </ul>
             </div>
           </div>

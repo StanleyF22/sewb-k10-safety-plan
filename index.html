@@ -845,26 +845,26 @@
             </div>
           </div>
 
-          <!-- 6. CURRENT SUICIDE PLAN & LETHAL MEANS MITIGATION -->
-          <div class="rounded-2xl p-5 bg-terracottaLight/60 border-2 border-terracotta/40 space-y-3">
+          <!-- 6. MAKING MY SURROUNDINGS SAFE (MINDFRAME & STANLEY-BROWN SAFE ENVIRONMENT STEP) -->
+          <div class="rounded-2xl p-5 bg-eucalyptusLight/45 border-2 border-eucalyptus/35 space-y-3">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
-                <div class="w-8 h-8 rounded-lg bg-terracotta text-white flex items-center justify-center font-bold shrink-0">6</div>
+                <div class="w-8 h-8 rounded-lg bg-eucalyptus text-white flex items-center justify-center font-bold shrink-0">6</div>
                 <div>
                   <h3 class="font-display font-bold text-lg text-charcoal">
-                    🔒 Making My Space Safe (Lethal Means Safety &amp; Plan Mitigation)
+                    🏡 Making My Surroundings Safe (Safe Space &amp; Support Plan)
                   </h3>
                   <p class="text-xs sm:text-sm text-earth">
-                    Putting time and distance between a moment of pain and dangerous items saves lives. Tap the steps you will take today—ideally with a trusted family member, Elder, or SEWB worker:
+                    Creating a calm, supportive environment—and letting your Nominated Safe Adult or family help look after things when times feel heavy—helps keep you safe. Tap the protective steps you agree to take together:
                   </p>
                 </div>
               </div>
-              <button type="button" onclick="speakFnq('Step 6. Making my space safe. Putting time and distance between heavy pain and dangerous things keeps you safe. Ask Aunty, Uncle, or a trusted worker to lock away sharp things, tablets, ropes, or grog tonight.')" class="no-print shrink-0 text-xs font-bold bg-white px-2.5 py-1 rounded-lg border border-terracotta/30">🔊 Listen</button>
+              <button type="button" onclick="speakFnq('Step 6. Making my surroundings safe. Creating a calm, safe space around you and asking your Safe Adult, Aunty, Uncle, or worker to look after medications or anything unsafe helps keep you protected tonight.')" class="no-print shrink-0 text-xs font-bold bg-white px-2.5 py-1 rounded-lg border border-eucalyptus/30">🔊 Listen</button>
             </div>
 
             <div id="means-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm pt-1"></div>
 
-            <textarea id="plan-means-notes" rows="2" oninput="savePlan()" placeholder="Who is helping me lock away or remove unsafe items today, and where will they be kept safely?" class="w-full rounded-xl border border-terracotta/30 bg-white p-3 text-sm focus:ring-2 focus:ring-terracotta focus:outline-none"></textarea>
+            <textarea id="plan-means-notes" rows="2" oninput="savePlan()" placeholder="How will my Nominated Safe Adult, family, or worker help keep my space calm and safe today?" class="w-full rounded-xl border border-eucalyptus/30 bg-white p-3 text-sm focus:ring-2 focus:ring-eucalyptus focus:outline-none"></textarea>
           </div>
 
           <!-- 7. What Keeps Me Going -->
@@ -1086,12 +1086,12 @@
     ];
 
     const MEANS_ITEMS = [
-      { emoji: '🔪', text: 'Lock away or remove sharp objects / tools from my room' },
-      { emoji: '💊', text: 'Give extra medicines / tablets to a trusted adult or family member' },
-      { emoji: '🔒', text: 'Ensure firearms, weapons, or lighters are locked off-site' },
-      { emoji: '🪢', text: 'Remove ropes, cords, or belts from easy reach' },
-      { emoji: '🚫', text: 'Stay away from grog and substances when feeling low or triggered' },
-      { emoji: '🛏️', text: 'Ask a family member, Elder, or mate to stay with me tonight' }
+      { emoji: '💊', text: 'Ask my Nominated Safe Adult or family to hold and manage medications for now' },
+      { emoji: '🏡', text: 'Ask a trusted adult to check my space and safely store away anything hazardous' },
+      { emoji: '🤝', text: 'Stay connected with my Safe Adult, family, or Elder so I am not alone tonight' },
+      { emoji: '🌿', text: 'Take a break from alcohol or substances while my spirit is feeling heavy' },
+      { emoji: '🌊', text: 'Spend time in a calm, supportive place (family home, community hub, or Country)' },
+      { emoji: '📞', text: 'Keep 13YARN (13 92 76) and my Safe Adult’s number saved on my phone home screen' }
     ];
 
     const WARNING_CHIPS = [
@@ -2657,7 +2657,7 @@
         `• Kin / Mob Contact 1: ${state.plan.kin1 || 'Not listed'}`,
         `• Kin / Mob Contact 2: ${state.plan.kin2 || 'Not listed'}`,
         `• Local ACCHO / Service: ${state.plan.serviceLocal || 'Not listed'}`,
-        `• Lethal Means Safety Notes: ${state.plan.meansNotes || 'Review Step 6 with Safe Adult / worker'}`,
+        `• Safe Surroundings & Support Notes: ${state.plan.meansNotes || 'Review Step 6 with Safe Adult / worker'}`,
         '------------------------------------------------------------',
         '24/7 Crisis Support: 13YARN (13 92 76) • Kids Helpline (1800 55 1800) • Lifeline (13 11 14) • Emergency (000)'
       ].join('\n');
@@ -3029,30 +3029,25 @@
           </div>
         </div>
 
-        <div class="doc-block grid grid-cols-1 md:grid-cols-12 gap-4 bg-sand/60 p-4 rounded-2xl border border-amber-900/15">
-          <div class="md:col-span-4 flex flex-col items-center justify-center bg-white rounded-xl p-3 border border-amber-900/10">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-earth mb-1">SEWB Visual Balance Picture</div>
-            <svg viewBox="0 0 340 310" class="w-48 h-44">${buildSEWBWheelMarkup()}</svg>
+        <!-- Centered Metaphor Visual with SEWB 7-Domain Score & Status Directly Underneath -->
+        <div class="doc-block bg-sand/60 p-4 sm:p-5 rounded-2xl border border-amber-900/15 space-y-4">
+          <div class="flex flex-col items-center justify-center bg-white rounded-xl p-4 border border-amber-900/10 max-w-xl mx-auto">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-earth mb-1.5 text-center">SEWB Visual Balance Picture</div>
+            <svg viewBox="0 0 340 310" class="w-64 sm:w-72 h-auto mx-auto">${buildSEWBWheelMarkup()}</svg>
           </div>
-          <div class="md:col-span-8 flex flex-col justify-between space-y-3">
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-eucalyptus mb-1.5">Holistic SEWB Domains (Gee et al. Framework)</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">${sewbListHtml}</div>
-            </div>
-            <div class="bg-white rounded-xl p-3 border border-amber-900/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-earth">Kessler-10 (K10) Psychological Distress Check-In</div>
-                <div class="text-sm font-bold text-charcoal mt-0.5">Score: ${score} / 50 — <span class="px-2 py-0.5 rounded-full text-xs ${k10Info.badgeClass}">${k10Info.label}</span></div>
-                <p class="text-xs text-earth mt-1">${k10Info.desc}</p>
-              </div>
-              <div class="shrink-0 text-right">
-                <div class="text-[10px] font-bold uppercase text-earth">Current Safety Check</div>
-                <span class="inline-block mt-0.5 text-[11px] font-bold px-2.5 py-1 rounded-lg ${acuteBadgeClass}">${acuteLabels[state.acute || 'none']}</span>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between border-b border-amber-900/10 pb-1">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-eucalyptus">Holistic SEWB 7-Domain Score (Gee et al. Framework)</div>
+              <div class="text-[11px] font-bold text-charcoal">
+                ${Object.values(state.sewb).filter(v => v === 'strong').length}/7 Strong • ${Object.values(state.sewb).filter(v => v === 'steady').length}/7 Steady • ${Object.values(state.sewb).filter(v => v === 'care').length}/7 Needs Care
               </div>
             </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5">${sewbListHtml}</div>
           </div>
         </div>
 
+        <!-- Protective Anchors & Current Stressors / Heavy Loads -->
         <div class="doc-block grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="rounded-xl p-4 bg-eucalyptusLight/40 border border-eucalyptus/25 space-y-2">
             <div class="text-xs font-bold uppercase tracking-wider text-eucalyptus">💪 Cultural &amp; Personal Protective Anchors</div>
@@ -3070,6 +3065,19 @@
                 ${selectedRisks.map(r => `<li class="flex items-start gap-1.5"><span>${r.emoji}</span><span>${r.text}</span></li>`).join('')}
               </ul>
             ` : `<p class="text-xs text-earth italic">No specific stressors ticked during check-in.</p>`}
+          </div>
+        </div>
+
+        <!-- K10 Psychological Distress Score & Safety Check Directly Under Protective Anchors & Heavy Loads -->
+        <div class="doc-block bg-sand/70 rounded-xl p-4 border border-amber-900/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-earth">Kessler-10 (K10) Psychological Distress Check-In</div>
+            <div class="text-base font-bold text-charcoal mt-0.5">Score: ${score} / 50 — <span class="px-2.5 py-0.5 rounded-full text-xs ${k10Info.badgeClass}">${k10Info.label}</span></div>
+            <p class="text-xs text-earth mt-1">${k10Info.desc}</p>
+          </div>
+          <div class="shrink-0 sm:text-right">
+            <div class="text-[10px] font-bold uppercase text-earth">Current Safety Check</div>
+            <span class="inline-block mt-0.5 text-[11px] font-bold px-2.5 py-1 rounded-lg ${acuteBadgeClass}">${acuteLabels[state.acute || 'none']}</span>
           </div>
         </div>
 
@@ -3117,16 +3125,16 @@
           </div>
 
           <div class="doc-block rounded-xl p-4 bg-terracottaLight/50 border-2 border-terracotta/40 space-y-2">
-            <div class="text-xs font-bold text-terracotta uppercase">Step 6 • Making My Environment Safe (Lethal Means &amp; Plan Mitigation)</div>
+            <div class="text-xs font-bold text-terracotta uppercase">Step 6 • Making My Surroundings Safe (Safe Environment &amp; Support)</div>
             ${selectedMeans.length ? `
               <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs font-semibold text-charcoal">
                 ${selectedMeans.map(m => `<li class="flex items-start gap-1.5"><span>✅</span><span>${m.text}</span></li>`).join('')}
               </ul>
             ` : `
-              <p class="text-xs text-charcoal">• Ask a trusted family member, Elder, or worker to lock away or remove sharp items, extra medicines, ropes/cords, firearms, and grog/substances during heavy times.</p>
+              <p class="text-xs text-charcoal">• Ask a trusted family member, Elder, or Nominated Safe Adult or worker to hold medications, store away anything hazardous, and keep my surroundings calm and supportive.</p>
             `}
             <div class="text-xs text-charcoal bg-white/80 rounded-lg p-2.5 border border-terracotta/20">
-              <strong>Who is helping secure my space &amp; where items are kept safely:</strong> ${escapeHtml(state.plan.meansNotes) || '________________________________________________'}
+              <strong>How my Safe Adult, family, or worker is helping keep my surroundings safe:</strong> ${escapeHtml(state.plan.meansNotes) || '________________________________________________'}
             </div>
           </div>
 

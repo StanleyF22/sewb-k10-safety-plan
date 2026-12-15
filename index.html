@@ -404,14 +404,40 @@
               <div id="sewb-cards" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2"></div>
             </div>
 
-            <!-- Interactive SVG SEWB Concentric Wheel -->
-            <div class="w-full lg:w-80 xl:w-88 shrink-0 lg:sticky lg:top-20 flex flex-col items-center bg-sand rounded-2xl p-4 sm:p-5 border border-amber-900/10">
-              <h3 class="text-sm font-bold text-charcoal mb-2">Your SEWB Balance Wheel</h3>
-              <svg id="sewb-wheel" viewBox="0 0 260 260" class="w-56 h-56 sm:w-64 sm:h-64"></svg>
-              <div class="flex items-center gap-4 text-xs mt-3 text-earth font-semibold">
-                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-eucalyptus inline-block"></span> 👍 Strong</span>
-                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-ochre inline-block"></span> 🙂 Steady</span>
-                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-terracotta inline-block"></span> ❤️‍🩹 Care</span>
+            <!-- Interactive Visual SEWB Metaphor Wheel (Tree of Life / Bush Garden / 4WD Country Trip) -->
+            <div class="w-full lg:w-[370px] xl:w-[410px] shrink-0 lg:sticky lg:top-20 flex flex-col items-center bg-sand rounded-2xl p-4 sm:p-5 border border-amber-900/15 shadow-xs space-y-3">
+              <div class="w-full flex flex-col items-center gap-2">
+                <div class="flex items-center justify-between w-full">
+                  <h3 class="text-sm sm:text-base font-display font-bold text-charcoal">Your Living SEWB Picture</h3>
+                  <button type="button" onclick="speakMetaphorSummary()" class="no-print text-[11px] font-bold bg-white border border-stone-300 px-2.5 py-1 rounded-lg hover:bg-ochreLight">🔊 Yarn Picture</button>
+                </div>
+                <!-- Metaphor Switcher Pills -->
+                <div class="grid grid-cols-3 gap-1.5 w-full bg-sandDark p-1 rounded-xl border border-amber-900/10 no-print">
+                  <button type="button" id="meta-btn-tree" onclick="setWheelMetaphor('tree')" class="min-h-[38px] rounded-lg text-xs font-bold transition bg-eucalyptus text-white shadow-xs">
+                    🌳 Spirit Tree
+                  </button>
+                  <button type="button" id="meta-btn-garden" onclick="setWheelMetaphor('garden')" class="min-h-[38px] rounded-lg text-xs font-bold transition text-charcoal hover:bg-white/70">
+                    🌺 Bush Garden
+                  </button>
+                  <button type="button" id="meta-btn-car" onclick="setWheelMetaphor('car')" class="min-h-[38px] rounded-lg text-xs font-bold transition text-charcoal hover:bg-white/70">
+                    🚙 4WD Trip
+                  </button>
+                </div>
+              </div>
+
+              <!-- Rich Illustrated SVG Scene -->
+              <div class="w-full bg-white rounded-2xl border border-amber-900/10 p-2 shadow-inner overflow-hidden">
+                <svg id="sewb-wheel" viewBox="0 0 340 310" class="w-full h-auto max-h-[310px]"></svg>
+              </div>
+
+              <!-- Dynamic Metaphor Readout Caption -->
+              <p id="metaphor-caption" class="text-xs text-center text-earth leading-relaxed px-1"></p>
+
+              <!-- Visual Legend -->
+              <div class="flex flex-wrap items-center justify-center gap-3 text-xs pt-1 border-t border-amber-900/10 w-full text-earth font-semibold">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-eucalyptus inline-block"></span> 👍 Thriving / Strong</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-ochre inline-block"></span> 🙂 Steady / Cruising</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-terracotta inline-block"></span> ❤️‍🩹 Needs Water / Tune-Up</span>
               </div>
             </div>
           </div>
@@ -969,6 +995,7 @@
       return {
         visualMode: false,
         fnqYarnStyle: true,
+        wheelMetaphor: 'tree', // 'tree' | 'garden' | 'car'
         selectedVoiceURI: 'auto',
         sewb: { body: 'steady', mind: 'steady', family: 'strong', community: 'steady', culture: 'strong', country: 'strong', spirit: 'steady' },
         k10: Array(10).fill(1),
@@ -1517,37 +1544,295 @@
       updateBalance();
     }
 
-    function buildSEWBWheelMarkup() {
-      const cx = 130, cy = 130;
-      const colorMap = { strong: '#3A6B5C', steady: '#C87D32', care: '#B54A2C' };
-      const radiusMap = { strong: 98, steady: 70, care: 44 };
-      let html = `
-        <circle cx="${cx}" cy="${cy}" r="102" fill="none" stroke="#E5D8C5" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <circle cx="${cx}" cy="${cy}" r="70" fill="none" stroke="#E5D8C5" stroke-width="1"/>
-        <circle cx="${cx}" cy="${cy}" r="42" fill="none" stroke="#E5D8C5" stroke-width="1"/>
+    function setWheelMetaphor(type) {
+      state.wheelMetaphor = type;
+      persist();
+      updateMetaphorButtons();
+      renderWheel();
+    }
+
+    function updateMetaphorButtons() {
+      const m = state.wheelMetaphor || 'tree';
+      ['tree', 'garden', 'car'].forEach(key => {
+        const btn = document.getElementById('meta-btn-' + key);
+        if (!btn) return;
+        if (key === m) {
+          btn.className = 'min-h-[38px] rounded-lg text-xs font-bold transition bg-eucalyptus text-white shadow-xs';
+        } else {
+          btn.className = 'min-h-[38px] rounded-lg text-xs font-bold transition text-charcoal hover:bg-white/70';
+        }
+      });
+    }
+
+    function speakMetaphorSummary() {
+      const m = state.wheelMetaphor || 'tree';
+      const strong = SEWB_DOMAINS.filter(d => state.sewb[d.id] === 'strong').map(d => d.easyName);
+      const care = SEWB_DOMAINS.filter(d => state.sewb[d.id] === 'care').map(d => d.easyName);
+      if (m === 'tree') {
+        speakFnq(
+          `Your Spirit Tree shows deep roots in Country, Culture, and Spirit, a trunk of Body and Mind, and canopy branches of Family and Community. ${care.length ? 'Needs extra care and water for: ' + care.join(', ') : 'Your whole tree is standing strong.'}`,
+          `Look at your Spirit Tree, eh. Deep roots holdin you in Country, Culture, and Old People. Strong trunk for Body and Mind, and green branches for Family and Mob. ${care.length ? 'Right now we gonna send extra water and care to ' + care.join(' and ') + '.' : 'Your whole Spirit Tree standin tall and green!'}`
+        );
+      } else if (m === 'garden') {
+        speakFnq(
+          `Your Bush Garden has 7 living plants around a central waterhole. ${care.length ? 'Needs watering and care for: ' + care.join(', ') : 'All 7 garden plants are blooming strong.'}`,
+          `Look at your Bush Garden around the waterhole. Every circle is a native plant growin strong. ${care.length ? 'Let us give extra water and sunshine to ' + care.join(' and ') + '.' : 'All seven plants in your garden bloomin bright!'}`
+        );
+      } else {
+        speakFnq(
+          `Your 4WD Country Trip check shows 7 parts of your vehicle: Engine for Body, Steering for Mind, Crew for Family, Radio for Community, Map for Culture, Bush Track for Country, and Spotlights for Spirit. ${care.length ? 'Needs a tune-up on: ' + care.join(', ') : 'All 7 systems are roadworthy and ready for Country.'}`,
+          `Check your 4WD Troopie before hittin the bush track! Engine is your Body, Steering is your Mind, Crew is Family, Two-Way Radio is Community, Map is Culture, Track is Country, and Spotlights are Spirit. ${care.length ? 'Pull over for a quick tune-up on ' + care.join(' and ') + '.' : 'Your rig is fully roadworthy and cruisin strong!'}`
+        );
+      }
+    }
+
+    function buildTreeMetaphorSVG() {
+      const s = state.sewb;
+      const palette = {
+        strong: { fill: '#3A6B5C', soft: '#DCEBE5', stroke: '#244A3E', badge: '👍' },
+        steady: { fill: '#C87D32', soft: '#F4E3CE', stroke: '#8F561D', badge: '🙂' },
+        care:   { fill: '#B54A2C', soft: '#F6DFD8', stroke: '#7D2E18', badge: '💧' }
+      };
+      const cCountry = palette[s.country || 'steady'];
+      const cCulture = palette[s.culture || 'steady'];
+      const cSpirit  = palette[s.spirit  || 'steady'];
+      const cBody    = palette[s.body    || 'steady'];
+      const cMind    = palette[s.mind    || 'steady'];
+      const cFamily  = palette[s.family  || 'steady'];
+      const cComm    = palette[s.community || 'steady'];
+
+      const leafCluster = (cx, cy, r, pal, label, emoji) => {
+        const blossoms = pal === palette.strong
+          ? `<circle cx="${cx-r*0.45}" cy="${cy-r*0.35}" r="4" fill="#FAF5EE"/><circle cx="${cx+r*0.5}" cy="${cy-r*0.2}" r="3.5" fill="#F4E3CE"/><circle cx="${cx}" cy="${cy-r*0.55}" r="3.5" fill="#FAF5EE"/>`
+          : pal === palette.care
+          ? `<path d="M${cx+r*0.55} ${cy-r*0.45} Q${cx+r*0.7} ${cy-r*0.2} ${cx+r*0.55} ${cy-r*0.05} Q${cx+r*0.4} ${cy-r*0.2} ${cx+r*0.55} ${cy-r*0.45} Z" fill="#38BDF8"/>`
+          : '';
+        return `
+          <g>
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="${pal.fill}" opacity="0.92" stroke="${pal.stroke}" stroke-width="2"/>
+            <circle cx="${cx - r*0.35}" cy="${cy + r*0.18}" r="${r*0.62}" fill="${pal.fill}" opacity="0.85"/>
+            <circle cx="${cx + r*0.35}" cy="${cy + r*0.18}" r="${r*0.62}" fill="${pal.fill}" opacity="0.85"/>
+            ${blossoms}
+            <rect x="${cx-44}" y="${cy-12}" width="88" height="24" rx="12" fill="#FAF5EE" stroke="${pal.stroke}" stroke-width="1.5"/>
+            <text x="${cx}" y="${cy+3}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#241F1C">${emoji} ${label}</text>
+          </g>
+        `;
+      };
+
+      const rootPill = (cx, cy, pal, label, emoji) => `
+        <g>
+          <rect x="${cx-47}" y="${cy-12}" width="94" height="24" rx="12" fill="${pal.soft}" stroke="${pal.fill}" stroke-width="2"/>
+          <text x="${cx}" y="${cy+3.5}" text-anchor="middle" font-size="9" font-weight="800" fill="#241F1C">${emoji} ${label}</text>
+        </g>
       `;
-      const n = SEWB_DOMAINS.length;
-      SEWB_DOMAINS.forEach((d, i) => {
-        const angle = (i * 2 * Math.PI / n) - Math.PI / 2;
-        const st = state.sewb[d.id] || 'steady';
-        const r = radiusMap[st];
-        const x = cx + r * Math.cos(angle);
-        const y = cy + r * Math.sin(angle);
-        const lx = cx + 114 * Math.cos(angle);
-        const ly = cy + 114 * Math.sin(angle);
-        html += `
-          <line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${colorMap[st]}" stroke-width="3" />
-          <circle cx="${x}" cy="${y}" r="8" fill="${colorMap[st]}" stroke="#FAF5EE" stroke-width="2" />
-          <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="8.5" font-weight="700" fill="#241F1C">${d.emoji} ${d.name.split(' ')[0]}</text>
+
+      return `
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FDF8F0"/>
+            <stop offset="100%" stop-color="#F4E3CE"/>
+          </linearGradient>
+          <linearGradient id="earthGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E6D2BC"/>
+            <stop offset="100%" stop-color="#C9A887"/>
+          </linearGradient>
+        </defs>
+        <!-- Sky & Earth Layers -->
+        <rect x="0" y="0" width="340" height="205" fill="url(#skyGrad)"/>
+        <rect x="0" y="205" width="340" height="105" fill="url(#earthGrad)"/>
+        <line x1="0" y1="205" x2="340" y2="205" stroke="#8C583A" stroke-width="2.5"/>
+
+        <!-- Warm Ancestral Sun -->
+        <circle cx="298" cy="36" r="22" fill="#F4E3CE" stroke="#C87D32" stroke-width="2" stroke-dasharray="3 3"/>
+        <circle cx="298" cy="36" r="12" fill="#C87D32"/>
+
+        <!-- Underground Root Networks (Country, Culture, Spirit) -->
+        <path d="M162 205 Q125 232 62 252" fill="none" stroke="${cCountry.fill}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M170 205 Q170 245 170 282" fill="none" stroke="${cSpirit.fill}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M178 205 Q215 232 278 252" fill="none" stroke="${cCulture.fill}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M115 234 Q90 265 72 288" fill="none" stroke="${cCountry.fill}" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M225 234 Q250 265 268 288" fill="none" stroke="${cCulture.fill}" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- Tree Trunk & Upper Limbs (Body & Mind) -->
+        <path d="M150 206 Q155 155 152 118 L112 84 M188 118 L228 84 M170 118 L170 64 M190 206 Q185 155 188 118 Z" fill="#6E4730" stroke="#4A2E1D" stroke-width="2"/>
+        <rect x="155" y="122" width="30" height="84" rx="8" fill="#6E4730"/>
+
+        <!-- Canopy Leaves (Family, Mind, Community) -->
+        ${leafCluster(170, 56, 36, cMind, 'Mind', '🧠')}
+        ${leafCluster(94, 92, 34, cFamily, 'Family', '👨🏽‍👩🏽‍👧🏽')}
+        ${leafCluster(246, 92, 34, cComm, 'Community', '🏘️')}
+
+        <!-- Trunk Core Badge (Body) -->
+        <rect x="124" y="152" width="92" height="26" rx="13" fill="${cBody.soft}" stroke="${cBody.fill}" stroke-width="2.5"/>
+        <text x="170" y="169" text-anchor="middle" font-size="10" font-weight="800" fill="#241F1C">🏃🏽 Body (${cBody.badge})</text>
+
+        <!-- Root Badges (Country, Spirit, Culture) -->
+        ${rootPill(62, 246, cCountry, 'Country', '🌿')}
+        ${rootPill(278, 246, cCulture, 'Culture', '🪃')}
+        ${rootPill(170, 284, cSpirit, 'Spirit', '✨')}
+      `;
+    }
+
+    function buildGardenMetaphorSVG() {
+      const s = state.sewb;
+      const palette = {
+        strong: { fill: '#3A6B5C', petal: '#3A6B5C', center: '#F4E3CE', scale: 1.08, tag: 'Blooming' },
+        steady: { fill: '#C87D32', petal: '#C87D32', center: '#FAF5EE', scale: 0.94, tag: 'Growing' },
+        care:   { fill: '#B54A2C', petal: '#B54A2C', center: '#F6DFD8', scale: 0.80, tag: 'Needs Water' }
+      };
+
+      // 7 Garden Plots arranged around a central Sacred Waterhole
+      const plots = [
+        { id: 'spirit',    label: 'Spirit',    emoji: '✨', x: 170, y: 46 },
+        { id: 'family',    label: 'Family',    emoji: '👨🏽‍👩🏽‍👧🏽', x: 74,  y: 82 },
+        { id: 'community', label: 'Community', emoji: '🏘️', x: 266, y: 82 },
+        { id: 'mind',      label: 'Mind',      emoji: '🧠', x: 64,  y: 178 },
+        { id: 'body',      label: 'Body',      emoji: '🏃🏽', x: 276, y: 178 },
+        { id: 'country',   label: 'Country',   emoji: '🌿', x: 105, y: 262 },
+        { id: 'culture',   label: 'Culture',   emoji: '🪃', x: 235, y: 262 }
+      ];
+
+      let nodesHtml = '';
+      plots.forEach(p => {
+        const st = s[p.id] || 'steady';
+        const pal = palette[st];
+        const r = 21 * pal.scale;
+        // Draw connecting garden path to central waterhole
+        nodesHtml += `<line x1="170" y1="158" x2="${p.x}" y2="${p.y}" stroke="${pal.fill}" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.7"/>`;
+        // Draw 6-petal native bush flower
+        let petals = '';
+        for (let k = 0; k < 6; k++) {
+          const ang = (k * Math.PI) / 3;
+          const px = p.x + (r * 0.65) * Math.cos(ang);
+          const py = (p.y - 6) + (r * 0.65) * Math.sin(ang);
+          petals += `<circle cx="${px}" cy="${py}" r="${r * 0.45}" fill="${pal.petal}" opacity="0.9"/>`;
+        }
+        const waterDrop = st === 'care'
+          ? `<text x="${p.x + 22}" y="${p.y - 16}" font-size="13">💧</text>`
+          : st === 'strong'
+          ? `<text x="${p.x + 20}" y="${p.y - 16}" font-size="12">🦋</text>`
+          : '';
+        nodesHtml += `
+          <g>
+            ${petals}
+            <circle cx="${p.x}" cy="${p.y - 6}" r="${r * 0.48}" fill="${pal.center}" stroke="${pal.fill}" stroke-width="2"/>
+            ${waterDrop}
+            <rect x="${p.x - 42}" y="${p.y + 11}" width="84" height="20" rx="10" fill="#FFFFFF" stroke="${pal.fill}" stroke-width="1.8"/>
+            <text x="${p.x}" y="${p.y + 24}" text-anchor="middle" font-size="9" font-weight="800" fill="#241F1C">${p.emoji} ${p.label}</text>
+          </g>
         `;
       });
-      html += `<circle cx="${cx}" cy="${cy}" r="14" fill="#241F1C"/><circle cx="${cx}" cy="${cy}" r="5" fill="#FAF5EE"/>`;
-      return html;
+
+      return `
+        <rect x="0" y="0" width="340" height="310" fill="#FAF5EE"/>
+        <!-- Garden Soil Circle -->
+        <circle cx="170" cy="158" r="134" fill="#F4E3CE" opacity="0.55" stroke="#C87D32" stroke-width="1.5" stroke-dasharray="5 4"/>
+        ${nodesHtml}
+        <!-- Central Waterhole / Spring -->
+        <circle cx="170" cy="158" r="34" fill="#DCEBE5" stroke="#3A6B5C" stroke-width="3"/>
+        <circle cx="170" cy="158" r="24" fill="#3A6B5C"/>
+        <text x="170" y="155" text-anchor="middle" font-size="9" font-weight="800" fill="#FAF5EE">WATERHOLE</text>
+        <text x="170" y="167" text-anchor="middle" font-size="8" font-weight="700" fill="#DCEBE5">Your Spirit</text>
+      `;
+    }
+
+    function buildCarMetaphorSVG() {
+      const s = state.sewb;
+      const palette = {
+        strong: { fill: '#3A6B5C', soft: '#DCEBE5', text: 'Good' },
+        steady: { fill: '#C87D32', soft: '#F4E3CE', text: 'Okay' },
+        care:   { fill: '#B54A2C', soft: '#F6DFD8', text: 'Check' }
+      };
+      const cCountry = palette[s.country || 'steady'];
+      const cBody    = palette[s.body    || 'steady'];
+      const cMind    = palette[s.mind    || 'steady'];
+      const cFamily  = palette[s.family  || 'steady'];
+      const cComm    = palette[s.community || 'steady'];
+      const cCulture = palette[s.culture || 'steady'];
+      const cSpirit  = palette[s.spirit  || 'steady'];
+
+      const tag = (x, y, pal, emoji, label) => `
+        <g>
+          <rect x="${x - 45}" y="${y - 12}" width="90" height="24" rx="12" fill="${pal.soft}" stroke="${pal.fill}" stroke-width="2"/>
+          <text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="9" font-weight="800" fill="#241F1C">${emoji} ${label}</text>
+        </g>
+      `;
+
+      return `
+        <!-- Outback Sky & Red Dirt Track -->
+        <rect x="0" y="0" width="340" height="225" fill="#FDF8F0"/>
+        <rect x="0" y="225" width="340" height="85" fill="#D99B66"/>
+        <path d="M0 232 Q170 222 340 232" fill="none" stroke="${cCountry.fill}" stroke-width="6"/>
+
+        <!-- Spirit Spotlights & Guiding Stars -->
+        <polygon points="262,155 338,125 338,195" fill="${cSpirit.fill}" opacity="0.22"/>
+        <text x="305" y="34" text-anchor="middle" font-size="14">✨⭐</text>
+
+        <!-- UHF Radio Waves (Community) -->
+        <path d="M198 92 Q212 76 226 92" fill="none" stroke="${cComm.fill}" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M192 84 Q212 62 232 84" fill="none" stroke="${cComm.fill}" stroke-width="2" stroke-linecap="round"/>
+        <line x1="212" y1="112" x2="212" y2="88" stroke="#241F1C" stroke-width="2.5"/>
+
+        <!-- 4WD Bush Troopy / Ute Silhouette -->
+        <!-- Canopy / Cab (Family & Mind) -->
+        <rect x="76" y="112" width="128" height="46" rx="10" fill="${cFamily.fill}" stroke="#241F1C" stroke-width="2"/>
+        <!-- Windows -->
+        <rect x="86" y="120" width="34" height="22" rx="4" fill="#FAF5EE"/>
+        <rect x="126" y="120" width="34" height="22" rx="4" fill="#FAF5EE"/>
+        <polygon points="166,120 194,120 200,142 166,142" fill="#FAF5EE"/>
+        <!-- Roof Rack / Map & Culture -->
+        <rect x="82" y="105" width="112" height="6" rx="3" fill="${cCulture.fill}"/>
+
+        <!-- Engine Hood & Chassis (Body) -->
+        <rect x="68" y="152" width="196" height="36" rx="10" fill="${cBody.fill}" stroke="#241F1C" stroke-width="2.5"/>
+        <!-- Bullbar & Spotlight -->
+        <rect x="260" y="146" width="10" height="42" rx="4" fill="#241F1C"/>
+        <circle cx="264" cy="154" r="6" fill="${cSpirit.fill}" stroke="#FAF5EE" stroke-width="1.5"/>
+
+        <!-- Wheels -->
+        <circle cx="112" cy="192" r="22" fill="#241F1C"/>
+        <circle cx="112" cy="192" r="10" fill="#FAF5EE" stroke="${cCountry.fill}" stroke-width="3"/>
+        <circle cx="226" cy="192" r="22" fill="#241F1C"/>
+        <circle cx="226" cy="192" r="10" fill="#FAF5EE" stroke="${cCountry.fill}" stroke-width="3"/>
+
+        <!-- Callout Pills for all 7 SEWB Vehicle Systems -->
+        ${tag(64,  44, cCulture, '🪃', 'Map: Culture')}
+        ${tag(170, 34, cComm,    '📡', 'UHF: Community')}
+        ${tag(282, 62, cSpirit,  '🔦', 'Lights: Spirit')}
+        ${tag(64,  86, cFamily,  '👨🏽‍👩🏽‍👧🏽', 'Crew: Family')}
+        ${tag(276, 108, cMind,   '🧭', 'Steer: Mind')}
+        ${tag(170, 246, cBody,   '⛽', 'Engine: Body')}
+        ${tag(170, 284, cCountry,'🛤️', 'Track: Country')}
+      `;
+    }
+
+    function buildSEWBWheelMarkup() {
+      const m = state.wheelMetaphor || 'tree';
+      if (m === 'garden') return buildGardenMetaphorSVG();
+      if (m === 'car') return buildCarMetaphorSVG();
+      return buildTreeMetaphorSVG();
+    }
+
+    function updateMetaphorCaption() {
+      const el = document.getElementById('metaphor-caption');
+      if (!el) return;
+      const m = state.wheelMetaphor || 'tree';
+      const strongCount = Object.values(state.sewb).filter(v => v === 'strong').length;
+      const careItems = SEWB_DOMAINS.filter(d => state.sewb[d.id] === 'care').map(d => d.name);
+      if (m === 'tree') {
+        el.innerHTML = `<strong>🌳 Spirit Tree:</strong> Roots (<em>Country, Culture, Spirit</em>), Trunk (<em>Body, Mind</em>), and Canopy (<em>Family, Community</em>). ${careItems.length ? `<span class="text-terracotta font-bold">Needs water &amp; care: ${careItems.join(', ')}.</span>` : `<span class="text-eucalyptus font-bold">${strongCount}/7 circles standing strong!</span>`}`;
+      } else if (m === 'garden') {
+        el.innerHTML = `<strong>🌺 Bush Garden:</strong> 7 native plants growing around your inner waterhole. ${careItems.length ? `<span class="text-terracotta font-bold">Needs watering: ${careItems.join(', ')}.</span>` : `<span class="text-eucalyptus font-bold">${strongCount}/7 plants blooming bright!</span>`}`;
+      } else {
+        el.innerHTML = `<strong>🚙 4WD Bush Trip:</strong> Engine (<em>Body</em>), Steering (<em>Mind</em>), Crew (<em>Family</em>), UHF (<em>Community</em>), Map (<em>Culture</em>), Lights (<em>Spirit</em>), Track (<em>Country</em>). ${careItems.length ? `<span class="text-terracotta font-bold">Needs tune-up: ${careItems.join(', ')}.</span>` : `<span class="text-eucalyptus font-bold">${strongCount}/7 systems roadworthy!</span>`}`;
+      }
     }
 
     function renderWheel() {
+      updateMetaphorButtons();
       const svg = document.getElementById('sewb-wheel');
       if (svg) svg.innerHTML = buildSEWBWheelMarkup();
+      updateMetaphorCaption();
     }
 
     function renderK10() {
@@ -2067,8 +2352,8 @@
 
         <div class="doc-block grid grid-cols-1 md:grid-cols-12 gap-4 bg-sand/60 p-4 rounded-2xl border border-amber-900/15">
           <div class="md:col-span-4 flex flex-col items-center justify-center bg-white rounded-xl p-3 border border-amber-900/10">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-earth mb-1">SEWB 7-Domain Wheel</div>
-            <svg viewBox="0 0 260 260" class="w-40 h-40">${buildSEWBWheelMarkup()}</svg>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-earth mb-1">SEWB Visual Balance Picture</div>
+            <svg viewBox="0 0 340 310" class="w-48 h-44">${buildSEWBWheelMarkup()}</svg>
           </div>
           <div class="md:col-span-8 flex flex-col justify-between space-y-3">
             <div>

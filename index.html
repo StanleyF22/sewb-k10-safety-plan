@@ -151,9 +151,15 @@
 
         <!-- New Session / Create PIN Form -->
         <div id="vault-create-section" class="space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-earth mb-1">Set a Session PIN or Passphrase (4+ characters) to Encrypt Data</label>
-            <input id="create-passphrase" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter') initializeNewVault()" placeholder="e.g., 4-digit PIN or secret word..." class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-eucalyptus focus:outline-none" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold text-earth mb-1">Set Session PIN / Passphrase (4+ chars)</label>
+              <input id="create-passphrase" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter') initializeNewVault()" placeholder="e.g., 4-digit PIN or word..." class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-eucalyptus focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-earth mb-1">High-Result Flag Email (Optional)</label>
+              <input id="create-alert-email" type="email" placeholder="e.g., sewb-worker@clinic.org.au" class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-eucalyptus focus:outline-none" />
+            </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
@@ -252,6 +258,33 @@
           </button>
           <button type="button" onclick="cryptographicShredAll()" class="min-h-[36px] inline-flex items-center justify-center bg-terracotta hover:bg-red-800 text-white font-bold px-2.5 py-1.5 rounded-lg transition text-[11px] sm:text-xs">
             🗑️ <span class="ml-1">Purge</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HIGH-RESULT CLINICAL / SEWB ESCALATION FLAG BANNER (Auto-appears when K10 >= 22, Acute Risk != none, or >= 3 SEWB Care domains) -->
+    <div id="high-result-flag-banner" class="hidden bg-terracotta text-white py-3 px-3 sm:px-6 shadow-md no-print border-b-2 border-red-950">
+      <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-2.5">
+          <span class="text-2xl shrink-0 animate-bounce">🚩</span>
+          <div class="text-xs sm:text-sm">
+            <div class="font-extrabold uppercase tracking-wide flex flex-wrap items-center gap-2">
+              <span>High Result Flagged — Priority Support Recommended</span>
+              <span id="high-flag-reasons-pill" class="bg-black/25 text-amber-200 text-[11px] px-2 py-0.5 rounded-full font-bold"></span>
+            </div>
+            <p class="text-red-100 text-xs mt-0.5">
+              With your consent (APP 6), send a flagged summary directly to your designated SEWB worker, clinic, or support email.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+          <input id="banner-alert-email" type="email" oninput="syncAlertEmail(this.value)" placeholder="Designated alert email..." class="min-h-[38px] rounded-xl bg-white text-charcoal px-3 py-1.5 text-xs font-bold placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-300 sm:w-56" />
+          <button type="button" onclick="triggerHighResultEmailFlag()" class="min-h-[38px] bg-charcoal hover:bg-black text-amber-300 font-extrabold px-3.5 py-1.5 rounded-xl text-xs transition shadow-sm inline-flex items-center justify-center gap-1.5">
+            <span>📧</span> <span>Flag &amp; Email Alert</span>
+          </button>
+          <button type="button" onclick="copyHighResultAlertSummary()" class="min-h-[38px] bg-white/15 hover:bg-white/25 text-white font-bold px-3 py-1.5 rounded-xl text-xs transition inline-flex items-center justify-center gap-1">
+            <span>📋</span> <span>Copy Flag</span>
           </button>
         </div>
       </div>
@@ -423,6 +456,12 @@
               <p id="k10-tier-desc" class="text-sm text-earth mt-1">
                 Answer all 10 questions above for a complete reflection.
               </p>
+              <div id="k10-high-email-box" class="hidden mt-3 p-3 rounded-xl bg-terracottaLight border border-terracotta/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span class="text-xs font-bold text-terracotta">🚩 High K10 Distress Score Flagged (≥ 22). Notify designated worker/service:</span>
+                <button type="button" onclick="triggerHighResultEmailFlag()" class="min-h-[38px] shrink-0 bg-terracotta hover:bg-red-800 text-white font-bold px-3.5 py-1.5 rounded-lg text-xs transition">
+                  📧 Email Flagged Result
+                </button>
+              </div>
             </div>
             <div class="flex gap-3">
               <button onclick="setStep(1)" class="px-4 py-3 rounded-xl border border-stone-300 text-sm font-bold hover:bg-sand transition">
@@ -566,19 +605,23 @@
             </div>
           </div>
 
-          <!-- Optional Plan Header Details (APP 2 Pseudonym / Data Minimisation) -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-sand p-4 rounded-2xl border border-amber-900/10">
+          <!-- Optional Plan Header Details (APP 2 Pseudonym / Data Minimisation + Flag Email) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-sand p-4 rounded-2xl border border-amber-900/10">
             <div>
-              <label class="block text-xs font-bold text-earth mb-1">Preferred Name / Nickname (APP 2 Pseudonym)</label>
-              <input id="plan-person-name" type="text" oninput="savePlan()" placeholder="e.g., Jarrah / First Name only" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm" />
+              <label class="block text-xs font-bold text-earth mb-1">Preferred Name / Pseudonym (APP 2)</label>
+              <input id="plan-person-name" type="text" oninput="savePlan()" placeholder="e.g., Jarrah / First Name" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-earth mb-1">Country / Mob / Community (Optional)</label>
-              <input id="plan-mob-country" type="text" oninput="savePlan()" placeholder="e.g., Yidinji / Cairns / Torres Strait" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm" />
+              <label class="block text-xs font-bold text-earth mb-1">Country / Mob / Community</label>
+              <input id="plan-mob-country" type="text" oninput="savePlan()" placeholder="e.g., Yidinji / Cairns / TSI" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-earth mb-1">Created With (Worker / Elder / Self)</label>
-              <input id="plan-created-with" type="text" oninput="savePlan()" placeholder="e.g., SEWB Worker / Aunty / Self" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm" />
+              <label class="block text-xs font-bold text-earth mb-1">Created With (Worker / Elder)</label>
+              <input id="plan-created-with" type="text" oninput="savePlan()" placeholder="e.g., SEWB Worker / Self" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-terracotta mb-1">🚩 High-Result Flag Email</label>
+              <input id="plan-alert-email" type="email" oninput="syncAlertEmail(this.value)" placeholder="e.g., sewb@clinic.org.au" class="w-full rounded-xl border border-terracotta/40 bg-white px-3 py-2 text-sm font-semibold" />
             </div>
           </div>
 
@@ -715,6 +758,9 @@
           <span>Compiled Cultural Keeping-Safe &amp; SEWB Plan Document</span>
         </div>
         <div class="flex items-center gap-2">
+          <button onclick="triggerHighResultEmailFlag()" class="bg-terracotta hover:bg-red-800 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition">
+            📧 Email Flagged Plan
+          </button>
           <button onclick="window.print()" class="bg-eucalyptus hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition">
             🖨️ Print / Save as PDF
           </button>
@@ -731,6 +777,8 @@
   <script>
     const VAULT_STORAGE_KEY = 'sewb_k10_encrypted_vault_v1';
     const AUTO_LOCK_SECONDS = 600; // 10 minutes inactivity auto-lock (APP 11)
+    // Organisation / Clinic Default Alert Email (leave blank to let user/worker enter their own, or set e.g. 'sewb-intake@yourservice.org.au')
+    const DEFAULT_ALERT_EMAIL = '';
 
     let activePassphrase = null;
     let isEphemeralSession = false;
@@ -933,6 +981,7 @@
           personName: '',
           mobCountry: '',
           createdWith: '',
+          alertEmail: DEFAULT_ALERT_EMAIL,
           warnings: '',
           grounding: '',
           places: '',
@@ -1091,6 +1140,7 @@
 
     async function initializeNewVault() {
       const pass = document.getElementById('create-passphrase').value.trim();
+      const initialAlertEmail = (document.getElementById('create-alert-email')?.value || '').trim() || DEFAULT_ALERT_EMAIL;
       const kiosk = document.getElementById('opt-kiosk-mode').checked;
       const consent = document.getElementById('opt-consent-check').checked;
       const errEl = document.getElementById('create-error');
@@ -1108,6 +1158,7 @@
       }
 
       state = getDefaultState();
+      state.plan.alertEmail = initialAlertEmail;
       if (kiosk) {
         isEphemeralSession = true;
         activePassphrase = null;
@@ -1124,7 +1175,9 @@
     }
 
     function startEphemeralNoPin() {
+      const initialAlertEmail = (document.getElementById('create-alert-email')?.value || '').trim() || DEFAULT_ALERT_EMAIL;
       state = getDefaultState();
+      state.plan.alertEmail = initialAlertEmail;
       isEphemeralSession = true;
       activePassphrase = null;
       document.getElementById('security-mode-badge').textContent = '🕵️ Quick Anonymous Session (Not Saved to Disk)';
@@ -1572,6 +1625,118 @@
       }
     }
 
+
+    /* HIGH-RESULT FLAGGING & SET EMAIL DISPATCH (APP 6 EXPLICIT CONSENT) */
+    function evaluateHighResultFlag() {
+      const score = getK10Score();
+      const careDomains = SEWB_DOMAINS.filter(d => (state.sewb[d.id] || 'steady') === 'care');
+      const acute = state.acute || 'none';
+      const reasons = [];
+
+      if (score >= 30) reasons.push(`K10 Very High Distress (${score}/50)`);
+      else if (score >= 22) reasons.push(`K10 High Distress (${score}/50)`);
+
+      if (acute === 'active') reasons.push('Active Self-Harm / Suicide Thoughts');
+      else if (acute === 'passive') reasons.push('Passive Heavy Thoughts');
+
+      if (careDomains.length >= 3) reasons.push(`${careDomains.length} SEWB Circles Need Care`);
+
+      return {
+        isHigh: reasons.length > 0,
+        reasons,
+        score,
+        acute,
+        careDomains
+      };
+    }
+
+    function syncAlertEmail(val) {
+      state.plan.alertEmail = val;
+      const bannerInput = document.getElementById('banner-alert-email');
+      const planInput = document.getElementById('plan-alert-email');
+      if (bannerInput && bannerInput.value !== val) bannerInput.value = val;
+      if (planInput && planInput.value !== val) planInput.value = val;
+      persist();
+    }
+
+    function refreshHighResultFlagUI() {
+      const status = evaluateHighResultFlag();
+      const banner = document.getElementById('high-result-flag-banner');
+      const pill = document.getElementById('high-flag-reasons-pill');
+      const k10Box = document.getElementById('k10-high-email-box');
+
+      if (banner) banner.classList.toggle('hidden', !status.isHigh);
+      if (pill && status.isHigh) pill.textContent = status.reasons.join(' • ');
+      if (k10Box) k10Box.classList.toggle('hidden', status.score < 22);
+    }
+
+    function buildFlaggedAlertPayload() {
+      savePlan();
+      const status = evaluateHighResultFlag();
+      const tier = getK10TierInfo(status.score);
+      const timestamp = new Date().toLocaleString('en-AU', { dateStyle: 'medium', timeStyle: 'short' });
+      const person = state.plan.personName || 'Anonymous / Pseudonym (APP 2)';
+      const mob = state.plan.mobCountry || 'Not specified';
+      const worker = state.plan.createdWith || 'Self-directed';
+      const careNames = status.careDomains.map(d => d.name).join(', ') || 'None';
+      const acuteMap = {
+        none: 'No immediate self-harm thoughts reported',
+        passive: 'FLAGGED: Passive heavy thoughts (no active plan)',
+        active: 'URGENT FLAG: Active thoughts/urges reported — immediate follow-up required'
+      };
+
+      const subject = `[SEWB HIGH RESULT FLAG] ${person} — K10: ${status.score}/50 (${tier.label.split(' (')[0]})`;
+      const body = [
+        'CONFIDENTIAL — PROTECTED HEALTH & WELLBEING ALERT (APP 11 / Qld IP Act 2009)',
+        'Sent with explicit user consent (APP 6) from SEWB Yarning Check-In (K10).',
+        '------------------------------------------------------------',
+        `Date / Time: ${timestamp}`,
+        `Preferred Name / Pseudonym: ${person}`,
+        `Mob / Country / Community: ${mob}`,
+        `Completed With: ${worker}`,
+        '',
+        'FLAGGED INDICATORS:',
+        `• Triggers: ${status.reasons.length ? status.reasons.join(' | ') : 'Manual clinician/worker flag'}`,
+        `• K10 Distress Score: ${status.score} / 50 — ${tier.label}`,
+        `• Immediate Safety Status: ${acuteMap[status.acute]}`,
+        `• SEWB Circles Needing Care: ${careNames}`,
+        '',
+        'KEY SAFETY PLAN DETAILS:',
+        `• Kin / Mob Contact 1: ${state.plan.kin1 || 'Not listed'}`,
+        `• Kin / Mob Contact 2: ${state.plan.kin2 || 'Not listed'}`,
+        `• Local ACCHO / Service: ${state.plan.serviceLocal || 'Not listed'}`,
+        `• Lethal Means Safety Notes: ${state.plan.meansNotes || 'Review Step 6 with client'}`,
+        '------------------------------------------------------------',
+        '24/7 Crisis Support: 13YARN (13 92 76) • Kids Helpline (1800 55 1800) • Lifeline (13 11 14) • Emergency (000)'
+      ].join('\n');
+
+      return { subject, body };
+    }
+
+    function triggerHighResultEmailFlag() {
+      const targetEmail = (state.plan.alertEmail || document.getElementById('banner-alert-email')?.value || document.getElementById('plan-alert-email')?.value || '').trim();
+      if (!targetEmail) {
+        const entered = prompt('Enter the designated SEWB worker, clinic, or support email address to send this flagged alert to:');
+        if (!entered || !entered.trim()) return;
+        syncAlertEmail(entered.trim());
+      }
+      const recipient = state.plan.alertEmail.trim();
+      const { subject, body } = buildFlaggedAlertPayload();
+      const mailtoUrl = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoUrl;
+    }
+
+    async function copyHighResultAlertSummary() {
+      const { subject, body } = buildFlaggedAlertPayload();
+      const fullText = `${subject}\n\n${body}`;
+      try {
+        await navigator.clipboard.writeText(fullText);
+        alert('Flagged alert summary copied to clipboard. You can paste it into your secure clinical email or message.');
+      } catch (e) {
+        prompt('Copy this flagged alert summary:', fullText);
+      }
+    }
+
     function updateK10Score() {
       const score = getK10Score();
       document.getElementById('k10-score-val').textContent = score;
@@ -1592,6 +1757,7 @@
         tierEl.className = 'text-terracotta font-extrabold';
       }
       descEl.textContent = info.desc;
+      refreshHighResultFlagUI();
     }
 
     /* PICTURE UPLOAD WITH EXIF/GPS METADATA STRIPPING & CLIENT-SIDE COMPRESSION */
@@ -1775,6 +1941,7 @@
 
       document.getElementById('balance-summary').textContent =
         `${strongDomains} Strong SEWB circles + ${state.protective.length} protective cards + ${state.photos.length} photo anchors vs. ${careDomains} Needs-Care circles + ${state.risks.length} stressors (K10: ${getK10Score()}/50).`;
+      refreshHighResultFlagUI();
     }
 
     function loadPlanFields() {
@@ -1782,6 +1949,9 @@
       document.getElementById('plan-person-name').value = state.plan.personName || '';
       document.getElementById('plan-mob-country').value = state.plan.mobCountry || '';
       document.getElementById('plan-created-with').value = state.plan.createdWith || '';
+      const savedEmail = state.plan.alertEmail || DEFAULT_ALERT_EMAIL || '';
+      if (document.getElementById('plan-alert-email')) document.getElementById('plan-alert-email').value = savedEmail;
+      if (document.getElementById('banner-alert-email')) document.getElementById('banner-alert-email').value = savedEmail;
       document.getElementById('plan-warnings').value = state.plan.warnings || '';
       document.getElementById('plan-grounding').value = state.plan.grounding || '';
       document.getElementById('plan-places').value = state.plan.places || '';
@@ -1797,6 +1967,7 @@
         personName: document.getElementById('plan-person-name').value,
         mobCountry: document.getElementById('plan-mob-country').value,
         createdWith: document.getElementById('plan-created-with').value,
+        alertEmail: (document.getElementById('plan-alert-email')?.value || document.getElementById('banner-alert-email')?.value || state.plan.alertEmail || '').trim(),
         warnings: document.getElementById('plan-warnings').value,
         grounding: document.getElementById('plan-grounding').value,
         places: document.getElementById('plan-places').value,

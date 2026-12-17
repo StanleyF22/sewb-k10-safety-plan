@@ -1532,102 +1532,110 @@
     const DIALECT_TEXT = {
       fnq: {
         label: '🌴 FNQ (Cairns / QLD)',
-        step1Intro: 'Have a look at your picture below. Tap Strong, Okay, or Needs Care for each part of your life.',
+        voiceRate: 0.96,
+        voicePitch: 1.03,
+        step1Intro: 'Whichway, eh? Have a look at your picture below and tap Strong, Okay, or Needs Care for your 7 life circles today.',
         sewb: {
-          body:      { name: 'My Body', desc: 'Sleep, energy, eating well & keeping active', speech: 'My Body. How is your body feeling today? Are you getting enough sleep, good food, and energy?' },
-          mind:      { name: 'My Mind & Feelings', desc: 'Headspace, worries & staying steady', speech: 'My Mind and Feelings. How are you going in your head and heart? Lots on your mind, or feeling steady?' },
-          family:    { name: 'Family & Mob', desc: 'Time with family, kids & trusted kin', speech: 'Family and Mob. Have you been able to yarn with family, kids, or people you trust today?' },
-          community: { name: 'Community', desc: 'Mates, local hub, sport & community', speech: 'Community. How are things going with your mates, local hub, and community?' },
-          culture:   { name: 'Culture', desc: 'Stories, language, art & Elders', speech: 'Culture. Have you had time for stories, language, art, or yarning with Elders?' },
-          country:   { name: 'Country', desc: 'Getting outside, creek, reef or shade tree', speech: 'Country. Have you had a chance to get outside—by the creek, the coast, or under a shade tree?' },
-          spirit:    { name: 'Spirit & Old People', desc: 'Feeling grounded & connected to Old People', speech: 'Spirit and Old People. How is your spirit feeling inside? Calm and grounded?' }
+          body:      { name: 'My Body', desc: 'Good sleep, good feed & strong energy', speech: 'Whichway for your body today, eh? You gettin good sleep, good feed, and strong energy?' },
+          mind:      { name: 'My Mind & Feelings', desc: 'Head, heart, worries & stayin steady', speech: 'How your head and heart goin, eh? Plenty worries or stayin steady today?' },
+          family:    { name: 'Family & Mob', desc: 'Yarnin with Aunty, Uncle, kids & mob', speech: 'Whichway your family and mob today? You had a good yarn with Aunty, Uncle, or your mob?' },
+          community: { name: 'Community', desc: 'Mates, town, footy & youth hub', speech: 'How you goin with your mates, footy, and local community mob?' },
+          culture:   { name: 'Culture', desc: 'Stories, language, art & Elders', speech: 'You gettin time for stories, language, art, and yarnin with Elders, eh?' },
+          country:   { name: 'Country', desc: 'Creek, reef, bush & shade tree time', speech: 'Whichway your Country time? You been out by the creek, reef, or under a shade tree?' },
+          spirit:    { name: 'Spirit & Old People', desc: 'Peace inside & Old People watchin over', speech: 'How your spirit feelin inside today? Safe, steady, and looked after by Old People?' }
         },
         k10Speech: [
-          'Question 1. Over the last four weeks, how often have you felt tired out for no good reason?',
-          'Question 2. How often have you felt nervous or worried inside?',
-          'Question 3. How often have you felt so nervous that nothing could calm you down?',
-          'Question 4. How often have you felt hopeless, like things wouldn’t get better?',
-          'Question 5. How often have you felt restless or like you couldn’t sit still?',
-          'Question 6. How often have you felt so restless you just couldn’t keep still?',
-          'Question 7. How often have you felt really down or heavy?',
-          'Question 8. How often have you felt like everything was just too hard?',
-          'Question 9. How often have you felt so sad that nothing could cheer you up?',
-          'Question 10. How often have you felt worthless or no good?'
+          'Question 1. Whichway you been feelin last four weeks, eh? Real tired out or worn out for no good reason?',
+          'Question 2. Last four weeks now, how often you been feelin nervous, jumpy, or worried inside?',
+          'Question 3. How often you been so nervous nothin could calm you down, eh?',
+          'Question 4. How often you been feelin hopeless, like things not gonna get better?',
+          'Question 5. How often you been feelin restless or fidgety, can’t sit still?',
+          'Question 6. How often you been so restless you just couldn’t sit still at all?',
+          'Question 7. How often you been feelin real down, heavy, or depressed inside?',
+          'Question 8. How often you been feelin like everything was just way too hard, eh?',
+          'Question 9. How often you been feelin so sad nothin could cheer you up?',
+          'Question 10. How often you been feelin worthless or no good inside?'
         ]
       },
       kriol: {
         label: '🪃 Aboriginal Kriol (Top End / NT)',
-        step1Intro: 'Have a look at your picture. Pick Strong, Okay, or Needs Care for each part of your life.',
+        voiceRate: 0.90,
+        voicePitch: 0.98,
+        step1Intro: 'Wanim, mob! Lukum dis pija la daan. Pudum Strong, Okay, o Nida Kepa bla det 7 laif sokul bla yu.',
         sewb: {
-          body:      { name: 'Body', desc: 'Good sleep, good food & feeling strong', speech: 'Your Body. How are you feeling today? Getting good sleep and food?' },
-          mind:      { name: 'Mind & Feelings', desc: 'Your thoughts, worries & feeling calm', speech: 'Mind and Feelings. How are your head and heart going today? Much worry, or feeling okay?' },
-          family:    { name: 'Family & Mob', desc: 'Talking with Aunty, Uncle & close family', speech: 'Family and Mob. Have you had a chance to catch up and yarn with your family?' },
-          community: { name: 'Community', desc: 'Mates, town & community programs', speech: 'Community. How are things going with your mates and mob around community?' },
-          culture:   { name: 'Culture', desc: 'Stories, language & old people ways', speech: 'Culture. Have you had time for stories, language, and keeping culture strong?' },
-          country:   { name: 'Country', desc: 'Time out bush, by the river or shade', speech: 'Country. Have you spent some quiet time out bush, by the river, or in the shade?' },
-          spirit:    { name: 'Spirit & Old People', desc: 'Peace inside & feeling looked after', speech: 'Spirit and Old People. How is your spirit feeling inside? Safe and steady?' }
+          body:      { name: 'Bodi (Body)', desc: 'Slip gudwei, gud taka & strongpala', speech: 'Wanim bla yu bodi tudei? Yu bin abum gud slip, gud taka, en strongpala enaji?' },
+          mind:      { name: 'Main en Filin', desc: 'Hed, hat, wori & stap kwaitwei', speech: 'Hau yu hed en hat goin tudei? Bigmob wori o yu stap kwaitwei?' },
+          family:    { name: 'Femili en Mob', desc: 'Yarn garra Anti, Angkul & bigmob femili', speech: 'Yu bin tok garra yu femili, Anti, Angkul, en olabat mob tudei?' },
+          community: { name: 'Komuniti', desc: 'Kemp, meit & yuth pleis', speech: 'Hau yu goin garra yu meit en ol kemp mob tudei?' },
+          culture:   { name: 'Kalja', desc: 'Stori, lengwij & old pipel wei', speech: 'Yu bin abum taim bla stori, lengwij, en ol old pipel wei?' },
+          country:   { name: 'Kantri', desc: 'Bush, krik & shaid tri taim', speech: 'Yu bin go aut langa kantri, krik, o bush bla riset?' },
+          spirit:    { name: 'Spirit en Old Pipel', desc: 'Pis insaid & old pipel lukaftum yu', speech: 'Hau yu spirit filin insaid? Yu filim seif en strong?' }
         },
         k10Speech: [
-          'Question 1. In the last four weeks, how often have you felt real tired out for no reason?',
-          'Question 2. How often have you felt nervous or worried inside?',
-          'Question 3. How often have you felt so worried that nothing could settle you down?',
-          'Question 4. How often have you felt like there was no hope?',
-          'Question 5. How often have you felt restless, like you couldn’t sit still?',
-          'Question 6. How often have you been so restless you couldn’t sit down at all?',
-          'Question 7. How often have you felt really down and heavy inside?',
-          'Question 8. How often have you felt like everything was too hard?',
-          'Question 9. How often have you felt so sad nothing could make you feel better?',
-          'Question 10. How often have you felt no good inside?'
+          'Kwestin 1. Wanim, las fo wik nau, hau maj yu bin filim rili taid bla nating?',
+          'Kwestin 2. Hau maj yu bin filim nebas o wori insaid?',
+          'Kwestin 3. Hau maj yu bin so wori nating bin mekim yu kwait?',
+          'Kwestin 4. Hau maj yu bin filim no hop, lagijat nating gan get beta?',
+          'Kwestin 5. Hau maj yu bin filim no kan sidom kwaitwei, olwei mubin?',
+          'Kwestin 6. Hau maj yu bin so restless yu no bin kan sidom at ol?',
+          'Kwestin 7. Hau maj yu bin filim rili daan en hevi insaid?',
+          'Kwestin 8. Hau maj yu bin filim ebrithing bin rili hadpala?',
+          'Kwestin 9. Hau maj yu bin filim so sed nating bin mekim yu hepi?',
+          'Kwestin 10. Hau maj yu bin filim yu no gud o no woth enithing?'
         ]
       },
       tsi: {
         label: '🏝️ TSI Kriol (Yumplatok)',
-        step1Intro: 'Have a look at your picture here. Tap Strong, Okay, or Needs Care for each part of your life today.',
+        voiceRate: 0.94,
+        voicePitch: 1.05,
+        step1Intro: 'Wa, ya! Lukum dat piktsa ya. Tap Strong, Okay, o Nida Kepa blo dem 7 laif sokul blo yu tudei.',
         sewb: {
-          body:      { name: 'Body', desc: 'Good sleep, good kaikai & energy', speech: 'Your Body. How are you feeling today? Getting good sleep and kaikai?' },
-          mind:      { name: 'Mind & Heart', desc: 'Your thoughts, worries & staying calm', speech: 'Mind and Heart. How are you going inside today? Much worry, or feeling alright?' },
-          family:    { name: 'Family & Kin', desc: 'Yarning with Aunty, Uncle, Aka & family', speech: 'Family and Kin. Have you had a good yarn with your family today?' },
-          community: { name: 'Island & Community', desc: 'Friends, neighbours & local community', speech: 'Island and Community. How are things going with your friends and community?' },
-          culture:   { name: 'Culture & Custom', desc: 'Island stories, language, dance & Elders', speech: 'Culture and Custom. Have you had time for Island stories, language, or custom?' },
-          country:   { name: 'Island & Saltwater', desc: 'Time by the beach, reef or bush', speech: 'Island and Saltwater. Have you been able to get down to the beach, saltwater, or bush to reset?' },
-          spirit:    { name: 'Spirit & Old People', desc: 'Feeling safe, calm & connected', speech: 'Spirit and Old People. How is your spirit feeling inside? Safe and strong?' }
+          body:      { name: 'Bodi (Body)', desc: 'Gud slip, gud kaikai & strong bodi', speech: 'Wa, hau yu bodi fil tudei? Yu bin get gud slip en gud kaikai?' },
+          mind:      { name: 'Hed en At', desc: 'Tingk, wori & kip kwait insaid', speech: 'Hau yu main en at goin tudei? Plenty wori o yu stap stret?' },
+          family:    { name: 'Pemli en Kin', desc: 'Yan garra Ati, Ankul, Aka & pemli', speech: 'Yu bin yan garra yu pemli, Aka, en ol pipol blo yu tudei?' },
+          community: { name: 'Ailan en Komuniti', desc: 'Komuniti, fren & yuth ples', speech: 'Hau yu goin garra yu fren en ol pipol lo komuniti?' },
+          culture:   { name: 'Kalja en Kastom', desc: 'Ailan stori, tok, dans & old pipol', speech: 'Yu bin get taim blo Ailan stori, tok, en kastom?' },
+          country:   { name: 'Ailan en Solwota', desc: 'Solwota, bij, rif & bush taim', speech: 'Yu bin go lo bij, solwota, o bush blo riset yu spirit?' },
+          spirit:    { name: 'Spirit en Ol Bipo Pipol', desc: 'Pis insaid & ol bipo pipol lukafta yu', speech: 'Hau yu spirit fil insaid? Yu fil seif en strong?' }
         },
         k10Speech: [
-          'Question 1. In the last four weeks, how often have you felt really tired out for no reason?',
-          'Question 2. How often have you felt nervous or worried inside?',
-          'Question 3. How often have you felt so worried that nothing could calm you down?',
-          'Question 4. How often have you felt like there was no hope things would get better?',
-          'Question 5. How often have you felt restless or couldn’t sit still?',
-          'Question 6. How often have you been so restless you couldn’t sit still at all?',
-          'Question 7. How often have you felt really down and heavy inside?',
-          'Question 8. How often have you felt like everything was too hard?',
-          'Question 9. How often have you felt so sad nothing could make you happy?',
-          'Question 10. How often have you felt no good inside?'
+          'Kwestin 1. Wa, las fo wik ya, hau maj yu bin fil rili taid blo nating?',
+          'Kwestin 2. Hau maj yu bin fil nebas o wori insaid lo at blo yu?',
+          'Kwestin 3. Hau maj yu bin so wori nating bin kan kam yu daun?',
+          'Kwestin 4. Hau maj yu bin fil no hop, olsem ting no go kam gud?',
+          'Kwestin 5. Hau maj yu bin fil no kan sitdaun kwait, alweis mub?',
+          'Kwestin 6. Hau maj yu bin so restless yu no kan sitdaun at ol?',
+          'Kwestin 7. Hau maj yu bin fil rili daun en ebi insaid?',
+          'Kwestin 8. Hau maj yu bin fil ebriting bin rili ad blo yu?',
+          'Kwestin 9. Hau maj yu bin fil so sed nating bin mekim yu api?',
+          'Kwestin 10. Hau maj yu bin fil yu no gud o no wot eniting?'
         ]
       },
       broome: {
         label: '🌅 Broome (Kimberley)',
-        step1Intro: 'Have a look at your picture below. Tap Strong, Okay, or Needs Care for each part of your life.',
+        voiceRate: 0.93,
+        voicePitch: 0.97,
+        step1Intro: 'What now, whatkine! Have a look at your picture dere. Tap Strong, Okay, or Needs Care for your 7 circles today.',
         sewb: {
-          body:      { name: 'My Body', desc: 'Good sleep, good feed & strong energy', speech: 'My Body. How is your body feeling today? Getting good sleep, a decent feed, and some energy?' },
-          mind:      { name: 'Mind & Heart', desc: 'Your headspace, worries & keeping steady', speech: 'Mind and Heart. How are your head and heart going? Carrying much worry, or cruising steady?' },
-          family:    { name: 'Mob & Family', desc: 'Catching up with Aunties, Uncles & family', speech: 'Mob and Family. Have you had a chance to yarn with your Aunties, Uncles, or family today?' },
-          community: { name: 'Community', desc: 'Mates, town, footy & youth hub', speech: 'Community. How are things going with your mates, sport, and local town mob?' },
-          culture:   { name: 'Culture', desc: 'Stories, language & old people ways', speech: 'Culture. Have you had time for stories, language, or keeping culture close?' },
-          country:   { name: 'Country & Saltwater', desc: 'Down by the bay, beach or out on the pindan', speech: 'Country and Saltwater. Have you had a break down by the bay, the beach, or out on the pindan?' },
-          spirit:    { name: 'Spirit & Old People', desc: 'Feeling calm & looked after', speech: 'Spirit and Old People. How is your spirit feeling inside? Calm and safe?' }
+          body:      { name: 'My Body', desc: 'Good feed, good sleep & strong energy', speech: 'What now, whatkine for your body today? Good sleep, good feed, and strong energy?' },
+          mind:      { name: 'Mind & Heart', desc: 'Headspace, worries & keepin steady', speech: 'Whatkine your head and heart goin today? Heavy worry or cruisin steady?' },
+          family:    { name: 'Mob & Family', desc: 'Yarnin with Aunties, Uncles & mob', speech: 'What now, you linked up with your Aunties, Uncles, and safe family today?' },
+          community: { name: 'Community', desc: 'Mates, town, footy & youth hub', speech: 'Whatkine with your mates, footy, and local town mob today?' },
+          culture:   { name: 'Culture', desc: 'Old people stories, language & art', speech: 'You gettin time for stories, language, and old people ways, eh?' },
+          country:   { name: 'Country & Saltwater', desc: 'Down by the bay, beach or pindan', speech: 'What now, you had a break down by the bay, beach, or out on the pindan?' },
+          spirit:    { name: 'Spirit & Old People', desc: 'Calm spirit & ancestors lookin out', speech: 'Whatkine your spirit feelin inside today? Calm and safe?' }
         },
         k10Speech: [
-          'Question 1. Over the last four weeks, how often have you felt worn out for no good reason?',
-          'Question 2. How often have you felt nervous or on edge?',
-          'Question 3. How often have you felt so rattled that nothing could calm you down?',
-          'Question 4. How often have you felt hopeless, like things aren’t going to turn around?',
-          'Question 5. How often have you felt restless or like you couldn’t sit still?',
-          'Question 6. How often have you felt so restless you just couldn’t chill out at all?',
-          'Question 7. How often have you felt really flat, heavy, or down?',
-          'Question 8. How often have you felt like everything was just too much effort?',
-          'Question 9. How often have you felt so sad nothing could cheer you up?',
-          'Question 10. How often have you felt no good or worthless?'
+          'Question 1. What now, last four weeks, how much you been feelin real knackered or worn out for no good reason?',
+          'Question 2. Whatkine, how often you been feelin nervous, anxious, or on edge inside?',
+          'Question 3. How often you been so rattled nothin could calm you down?',
+          'Question 4. How often you been feelin hopeless, like things not gonna turn around?',
+          'Question 5. How often you been feelin restless, can’t chill out or sit still?',
+          'Question 6. How often you been so restless you just couldn’t chill out at all?',
+          'Question 7. How often you been feelin real flat, heavy, or down inside?',
+          'Question 8. How often you been feelin like every little thing was way too much effort?',
+          'Question 9. How often you been feelin so sad nothin could cheer you up?',
+          'Question 10. How often you been feelin no good or worthless inside?'
         ]
       }
     };
@@ -1646,17 +1654,35 @@
       renderK10();
     }
 
+    function speakWithCadence(text, rate, pitch) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const voice = typeof getSelectedVoice === 'function' ? getSelectedVoice() : null;
+      if (voice) {
+        utter.voice = voice;
+        utter.lang = voice.lang || 'en-AU';
+      } else {
+        utter.lang = 'en-AU';
+      }
+      utter.rate = rate || 0.96;
+      utter.pitch = pitch || 1.0;
+      window.speechSynthesis.speak(utter);
+    }
+
     function speakDialect(standardText, key, idx) {
       const mode = getActiveDialect();
       if (mode === 'standard' || !DIALECT_TEXT[mode]) {
-        speakText(standardText);
+        speakWithCadence(standardText, 0.98, 1.0);
         return;
       }
       const pack = DIALECT_TEXT[mode];
-      if (key === 'step1Intro') speakText(pack.step1Intro);
-      else if (key === 'k10' && pack.k10Speech[idx]) speakText(pack.k10Speech[idx]);
-      else if (key === 'sewb' && pack.sewb[idx]) speakText(pack.sewb[idx].speech);
-      else speakText(standardText);
+      const rate = pack.voiceRate || 0.95;
+      const pitch = pack.voicePitch || 1.0;
+      if (key === 'step1Intro') speakWithCadence(pack.step1Intro, rate, pitch);
+      else if (key === 'k10' && pack.k10Speech[idx]) speakWithCadence(pack.k10Speech[idx], rate, pitch);
+      else if (key === 'sewb' && pack.sewb[idx]) speakWithCadence(pack.sewb[idx].speech, rate, pitch);
+      else speakWithCadence(standardText, rate, pitch);
     }
 
     function toggleFnqYarnStyle() {

@@ -1716,18 +1716,29 @@
 
     function speakWithCadence(text, rate, pitch) {
       if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      const voice = (typeof getBestAustralianVoice === 'function') ? getBestAustralianVoice() : null;
-      if (voice) {
-        utter.voice = voice;
-        utter.lang = voice.lang || 'en-AU';
-      } else {
-        utter.lang = 'en-AU';
-      }
-      utter.rate = rate || 0.96;
-      utter.pitch = pitch || 1.0;
-      window.speechSynthesis.speak(utter);
+      const synth = window.speechSynthesis;
+      try {
+        synth.cancel();
+        if (synth.paused) synth.resume();
+      } catch (e) {}
+
+      // Short delay after cancel() fixes iOS Safari & Android Chrome dropping the new dialect utterance
+      setTimeout(() => {
+        const utter = new SpeechSynthesisUtterance(text);
+        const voices = synth.getVoices ? synth.getVoices() : [];
+        const voice = (typeof getBestAustralianVoice === 'function')
+          ? getBestAustralianVoice()
+          : voices.find(v => (v.lang || '').toLowerCase().includes('en-au')) || voices[0];
+        if (voice) {
+          utter.voice = voice;
+          utter.lang = voice.lang || 'en-AU';
+        } else {
+          utter.lang = 'en-AU';
+        }
+        utter.rate = rate || 0.96;
+        utter.pitch = pitch || 1.0;
+        synth.speak(utter);
+      }, 60);
     }
 
     function speakDialect(standardText, key, idx) {
@@ -1797,15 +1808,21 @@
         alert('Audio read-aloud is not supported on this browser.');
         return;
       }
-      window.speechSynthesis.cancel();
-      const chosenText = (state.fnqYarnStyle && fnqOverrideText) ? fnqOverrideText : (state.fnqYarnStyle ? applyFnqProsody(rawText) : rawText);
-      const utter = new SpeechSynthesisUtterance(chosenText);
-      utter.lang = 'en-AU';
-      const voice = getBestAustralianVoice();
-      if (voice) utter.voice = voice;
-      utter.rate = state.fnqYarnStyle ? 0.88 : 0.95;
-      utter.pitch = state.fnqYarnStyle ? 0.96 : 1.0;
-      window.speechSynthesis.speak(utter);
+      const mode = (typeof getActiveDialect === 'function') ? getActiveDialect() : 'standard';
+      const pack = (typeof DIALECT_TEXT !== 'undefined') ? DIALECT_TEXT[mode] : null;
+      const chosenText = (state.fnqYarnStyle && fnqOverrideText) ? fnqOverrideText : rawText;
+      const rate = pack ? (pack.voiceRate || 0.95) : 0.95;
+      const pitch = pack ? (pack.voicePitch || 1.0) : 1.0;
+      if (typeof speakWithCadence === 'function') {
+        speakWithCadence(chosenText, rate, pitch);
+      } else {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(chosenText);
+        u.lang = 'en-AU';
+        u.rate = rate;
+        u.pitch = pitch;
+        window.speechSynthesis.speak(u);
+      }
     }
 
     function testFnqVoice() {
@@ -2972,7 +2989,7 @@
                   <div class="text-xs text-eucalyptus font-medium mt-0.5">${item.note}</div>
                 </div>
               </div>
-              <button type="button" onclick="speakFnq('${questionText.replace(/'/g, "\'")}', '${item.fnqSpeech.replace(/'/g, "\'")}')" class="no-print shrink-0 text-xs font-bold bg-white border border-stone-300 px-2.5 py-1.5 rounded-lg hover:bg-ochreLight">
+              <button type="button" onclick="speakDialect(K10_ITEMS[${idx}].q, 'k10', ${idx})" class="no-print shrink-0 text-xs font-bold bg-white border border-stone-300 px-2.5 py-1.5 rounded-lg hover:bg-ochreLight">
                 🔊 Listen
               </button>
             </div>

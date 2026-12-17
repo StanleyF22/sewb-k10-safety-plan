@@ -100,6 +100,48 @@
         page-break-inside: avoid;
       }
     }
+  
+    /* --- CALM / SIMPLE LOW-LOAD MODE (De-clutters UI for overwhelmed or low-literacy users) --- */
+    .simple-ui .advanced-control {
+      display: none !important;
+    }
+    .simple-ui .simple-hide {
+      display: none !important;
+    }
+    .simple-ui .calm-card {
+      padding: 1.5rem !important;
+      border-radius: 1.5rem !important;
+      box-shadow: 0 2px 10px rgba(36, 31, 28, 0.04) !important;
+    }
+    .simple-ui #sewb-cards {
+      grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      gap: 1rem !important;
+    }
+    @media (min-width: 640px) {
+      .simple-ui #sewb-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+    .simple-ui #k10-questions {
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Smooth expandable drawers for secondary info */
+    details.calm-drawer > summary {
+      list-style: none;
+      cursor: pointer;
+    }
+    details.calm-drawer > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.calm-drawer[open] > summary .drawer-chevron {
+      transform: rotate(180deg);
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -377,6 +419,9 @@
               <option value="broome" class="bg-white text-charcoal">🌅 Broome (Kimberley)</option>
               <option value="standard" class="bg-white text-charcoal">📘 Standard English (en-AU)</option>
             </select>
+            <button type="button" id="simple-ui-btn" onclick="toggleSimpleUI()" class="min-h-[42px] text-xs font-bold px-3 py-2 rounded-xl bg-eucalyptus text-white transition shadow-xs">
+              🌿 Simple View: ON
+            </button>
             <button type="button" onclick="testFnqVoice()" class="min-h-[42px] text-xs font-bold px-3 py-2 rounded-xl bg-charcoal hover:bg-stone-800 text-sand transition">
               🔊 Test Yarn Voice
             </button>
@@ -483,8 +528,13 @@
             <div id="sewb-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
           </div>
 
-          <!-- SUGGESTED ACTIVITIES FOR ANY DOMAIN MARKED "NEEDS CARE" -->
-          <div id="needs-care-activities-panel" class="hidden rounded-2xl p-5 bg-terracottaLight/55 border-2 border-terracotta/35 space-y-4">
+          <!-- SUGGESTED ACTIVITIES FOR ANY DOMAIN MARKED "NEEDS CARE" (Collapsible calm drawer) -->
+          <details id="needs-care-activities-panel" class="hidden calm-drawer rounded-2xl p-4 sm:p-5 bg-terracottaLight/45 border border-terracotta/30 space-y-3">
+            <summary class="flex items-center justify-between gap-2 font-display font-bold text-charcoal text-base sm:text-lg">
+              <span>❤️‍🩹 Helpful Ideas for Circles Needing Care (Tap to open)</span>
+              <span class="drawer-chevron transition-transform text-sm">▼</span>
+            </summary>
+            <div class="space-y-4 pt-2">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <div class="text-xs font-extrabold uppercase tracking-wider text-terracotta">❤️‍🩹 Gentle Care &amp; Grounding Ideas</div>
@@ -496,7 +546,8 @@
               </button>
             </div>
             <div id="needs-care-activities-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-          </div>
+            </div>
+          </details>
 
           <div class="pt-2 flex justify-end">
             <button onclick="setStep(2)" class="min-h-[46px] w-full sm:w-auto bg-eucalyptus hover:bg-emerald-800 text-white font-bold px-6 py-3.5 rounded-xl transition shadow-sm text-base">
@@ -1692,6 +1743,21 @@
       else if (key === 'k10' && pack.k10Speech[idx]) speakWithCadence(pack.k10Speech[idx], rate, pitch);
       else if (key === 'sewb' && pack.sewb[idx]) speakWithCadence(pack.sewb[idx].speech, rate, pitch);
       else speakWithCadence(standardText, rate, pitch);
+    }
+
+
+    function toggleSimpleUI() {
+      const isSimple = document.body.classList.toggle('simple-ui');
+      const btn = document.getElementById('simple-ui-btn');
+      if (btn) {
+        if (isSimple) {
+          btn.textContent = '🌿 Simple View: ON';
+          btn.className = 'min-h-[42px] text-xs font-bold px-3 py-2 rounded-xl bg-eucalyptus text-white transition shadow-xs';
+        } else {
+          btn.textContent = '📋 Full View: ON';
+          btn.className = 'min-h-[42px] text-xs font-bold px-3 py-2 rounded-xl bg-sandDark text-charcoal border border-stone-300 transition';
+        }
+      }
     }
 
     function toggleFnqYarnStyle() {

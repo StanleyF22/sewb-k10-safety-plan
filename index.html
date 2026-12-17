@@ -370,9 +370,13 @@
             <select id="voice-select" onchange="selectCustomVoice(this.value)" class="min-h-[42px] text-xs font-semibold bg-sand border border-stone-300 rounded-xl px-2.5 py-2 text-charcoal w-full lg:max-w-[230px]">
               <option value="auto">Auto: Best Australian Voice (en-AU)</option>
             </select>
-            <button type="button" onclick="toggleFnqYarnStyle()" id="fnq-style-btn" class="min-h-[42px] text-xs font-bold px-3 py-2 rounded-xl bg-ochre text-white transition">
-              🌴 FNQ Yarning Phrasing: ON
-            </button>
+            <select id="dialect-selector" onchange="setDialectMode(this.value)" class="min-h-[42px] text-xs font-bold px-3 py-2 rounded-xl bg-ochre text-white border border-amber-700/30 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300">
+              <option value="fnq" class="bg-white text-charcoal">🌴 FNQ (Cairns / QLD)</option>
+              <option value="kriol" class="bg-white text-charcoal">🪃 Aboriginal Kriol (Top End / NT)</option>
+              <option value="tsi" class="bg-white text-charcoal">🏝️ TSI Kriol (Yumplatok)</option>
+              <option value="broome" class="bg-white text-charcoal">🌅 Broome (Kimberley)</option>
+              <option value="standard" class="bg-white text-charcoal">📘 Standard English (en-AU)</option>
+            </select>
             <button type="button" onclick="testFnqVoice()" class="min-h-[42px] text-xs font-bold px-3 py-2 rounded-xl bg-charcoal hover:bg-stone-800 text-sand transition">
               🔊 Test Yarn Voice
             </button>
@@ -1123,6 +1127,7 @@
       return {
         visualMode: false,
         fnqYarnStyle: true,
+        dialectMode: 'fnq', // 'standard' | 'fnq' | 'kriol' | 'tsi' | 'broome'
         wheelMetaphor: 'tree', // 'tree' | 'garden' | 'car'
         selectedVoiceURI: 'auto',
         sewb: { body: 'steady', mind: 'steady', family: 'strong', community: 'steady', culture: 'strong', country: 'strong', spirit: 'steady' },
@@ -1359,6 +1364,7 @@
       document.getElementById('security-vault-modal').classList.add('hidden');
       loadAustralianVoices();
       updateFnqButtonUI();
+      const dSel = document.getElementById('dialect-selector'); if (dSel) dSel.value = getActiveDialect();
       applyVisualModeUI();
       renderPhotos();
       renderLocalResources();
@@ -1521,10 +1527,143 @@
       loadAustralianVoices();
     }
 
+
+    /* MULTI-DIALECT CULTURAL PHRASING & VOICE ENGINE (FNQ / Aboriginal Kriol / TSI Yumplatok / Broome Slang) */
+    const DIALECT_TEXT = {
+      fnq: {
+        label: '🌴 FNQ (Cairns / QLD)',
+        step1Intro: 'Have a look at your picture below. Tap Strong, Okay, or Needs Care for each part of your life.',
+        sewb: {
+          body:      { name: 'My Body', desc: 'Sleep, energy, eating well & keeping active', speech: 'My Body. How is your body feeling today? Are you getting enough sleep, good food, and energy?' },
+          mind:      { name: 'My Mind & Feelings', desc: 'Headspace, worries & staying steady', speech: 'My Mind and Feelings. How are you going in your head and heart? Lots on your mind, or feeling steady?' },
+          family:    { name: 'Family & Mob', desc: 'Time with family, kids & trusted kin', speech: 'Family and Mob. Have you been able to yarn with family, kids, or people you trust today?' },
+          community: { name: 'Community', desc: 'Mates, local hub, sport & community', speech: 'Community. How are things going with your mates, local hub, and community?' },
+          culture:   { name: 'Culture', desc: 'Stories, language, art & Elders', speech: 'Culture. Have you had time for stories, language, art, or yarning with Elders?' },
+          country:   { name: 'Country', desc: 'Getting outside, creek, reef or shade tree', speech: 'Country. Have you had a chance to get outside—by the creek, the coast, or under a shade tree?' },
+          spirit:    { name: 'Spirit & Old People', desc: 'Feeling grounded & connected to Old People', speech: 'Spirit and Old People. How is your spirit feeling inside? Calm and grounded?' }
+        },
+        k10Speech: [
+          'Question 1. Over the last four weeks, how often have you felt tired out for no good reason?',
+          'Question 2. How often have you felt nervous or worried inside?',
+          'Question 3. How often have you felt so nervous that nothing could calm you down?',
+          'Question 4. How often have you felt hopeless, like things wouldn’t get better?',
+          'Question 5. How often have you felt restless or like you couldn’t sit still?',
+          'Question 6. How often have you felt so restless you just couldn’t keep still?',
+          'Question 7. How often have you felt really down or heavy?',
+          'Question 8. How often have you felt like everything was just too hard?',
+          'Question 9. How often have you felt so sad that nothing could cheer you up?',
+          'Question 10. How often have you felt worthless or no good?'
+        ]
+      },
+      kriol: {
+        label: '🪃 Aboriginal Kriol (Top End / NT)',
+        step1Intro: 'Have a look at your picture. Pick Strong, Okay, or Needs Care for each part of your life.',
+        sewb: {
+          body:      { name: 'Body', desc: 'Good sleep, good food & feeling strong', speech: 'Your Body. How are you feeling today? Getting good sleep and food?' },
+          mind:      { name: 'Mind & Feelings', desc: 'Your thoughts, worries & feeling calm', speech: 'Mind and Feelings. How are your head and heart going today? Much worry, or feeling okay?' },
+          family:    { name: 'Family & Mob', desc: 'Talking with Aunty, Uncle & close family', speech: 'Family and Mob. Have you had a chance to catch up and yarn with your family?' },
+          community: { name: 'Community', desc: 'Mates, town & community programs', speech: 'Community. How are things going with your mates and mob around community?' },
+          culture:   { name: 'Culture', desc: 'Stories, language & old people ways', speech: 'Culture. Have you had time for stories, language, and keeping culture strong?' },
+          country:   { name: 'Country', desc: 'Time out bush, by the river or shade', speech: 'Country. Have you spent some quiet time out bush, by the river, or in the shade?' },
+          spirit:    { name: 'Spirit & Old People', desc: 'Peace inside & feeling looked after', speech: 'Spirit and Old People. How is your spirit feeling inside? Safe and steady?' }
+        },
+        k10Speech: [
+          'Question 1. In the last four weeks, how often have you felt real tired out for no reason?',
+          'Question 2. How often have you felt nervous or worried inside?',
+          'Question 3. How often have you felt so worried that nothing could settle you down?',
+          'Question 4. How often have you felt like there was no hope?',
+          'Question 5. How often have you felt restless, like you couldn’t sit still?',
+          'Question 6. How often have you been so restless you couldn’t sit down at all?',
+          'Question 7. How often have you felt really down and heavy inside?',
+          'Question 8. How often have you felt like everything was too hard?',
+          'Question 9. How often have you felt so sad nothing could make you feel better?',
+          'Question 10. How often have you felt no good inside?'
+        ]
+      },
+      tsi: {
+        label: '🏝️ TSI Kriol (Yumplatok)',
+        step1Intro: 'Have a look at your picture here. Tap Strong, Okay, or Needs Care for each part of your life today.',
+        sewb: {
+          body:      { name: 'Body', desc: 'Good sleep, good kaikai & energy', speech: 'Your Body. How are you feeling today? Getting good sleep and kaikai?' },
+          mind:      { name: 'Mind & Heart', desc: 'Your thoughts, worries & staying calm', speech: 'Mind and Heart. How are you going inside today? Much worry, or feeling alright?' },
+          family:    { name: 'Family & Kin', desc: 'Yarning with Aunty, Uncle, Aka & family', speech: 'Family and Kin. Have you had a good yarn with your family today?' },
+          community: { name: 'Island & Community', desc: 'Friends, neighbours & local community', speech: 'Island and Community. How are things going with your friends and community?' },
+          culture:   { name: 'Culture & Custom', desc: 'Island stories, language, dance & Elders', speech: 'Culture and Custom. Have you had time for Island stories, language, or custom?' },
+          country:   { name: 'Island & Saltwater', desc: 'Time by the beach, reef or bush', speech: 'Island and Saltwater. Have you been able to get down to the beach, saltwater, or bush to reset?' },
+          spirit:    { name: 'Spirit & Old People', desc: 'Feeling safe, calm & connected', speech: 'Spirit and Old People. How is your spirit feeling inside? Safe and strong?' }
+        },
+        k10Speech: [
+          'Question 1. In the last four weeks, how often have you felt really tired out for no reason?',
+          'Question 2. How often have you felt nervous or worried inside?',
+          'Question 3. How often have you felt so worried that nothing could calm you down?',
+          'Question 4. How often have you felt like there was no hope things would get better?',
+          'Question 5. How often have you felt restless or couldn’t sit still?',
+          'Question 6. How often have you been so restless you couldn’t sit still at all?',
+          'Question 7. How often have you felt really down and heavy inside?',
+          'Question 8. How often have you felt like everything was too hard?',
+          'Question 9. How often have you felt so sad nothing could make you happy?',
+          'Question 10. How often have you felt no good inside?'
+        ]
+      },
+      broome: {
+        label: '🌅 Broome (Kimberley)',
+        step1Intro: 'Have a look at your picture below. Tap Strong, Okay, or Needs Care for each part of your life.',
+        sewb: {
+          body:      { name: 'My Body', desc: 'Good sleep, good feed & strong energy', speech: 'My Body. How is your body feeling today? Getting good sleep, a decent feed, and some energy?' },
+          mind:      { name: 'Mind & Heart', desc: 'Your headspace, worries & keeping steady', speech: 'Mind and Heart. How are your head and heart going? Carrying much worry, or cruising steady?' },
+          family:    { name: 'Mob & Family', desc: 'Catching up with Aunties, Uncles & family', speech: 'Mob and Family. Have you had a chance to yarn with your Aunties, Uncles, or family today?' },
+          community: { name: 'Community', desc: 'Mates, town, footy & youth hub', speech: 'Community. How are things going with your mates, sport, and local town mob?' },
+          culture:   { name: 'Culture', desc: 'Stories, language & old people ways', speech: 'Culture. Have you had time for stories, language, or keeping culture close?' },
+          country:   { name: 'Country & Saltwater', desc: 'Down by the bay, beach or out on the pindan', speech: 'Country and Saltwater. Have you had a break down by the bay, the beach, or out on the pindan?' },
+          spirit:    { name: 'Spirit & Old People', desc: 'Feeling calm & looked after', speech: 'Spirit and Old People. How is your spirit feeling inside? Calm and safe?' }
+        },
+        k10Speech: [
+          'Question 1. Over the last four weeks, how often have you felt worn out for no good reason?',
+          'Question 2. How often have you felt nervous or on edge?',
+          'Question 3. How often have you felt so rattled that nothing could calm you down?',
+          'Question 4. How often have you felt hopeless, like things aren’t going to turn around?',
+          'Question 5. How often have you felt restless or like you couldn’t sit still?',
+          'Question 6. How often have you felt so restless you just couldn’t chill out at all?',
+          'Question 7. How often have you felt really flat, heavy, or down?',
+          'Question 8. How often have you felt like everything was just too much effort?',
+          'Question 9. How often have you felt so sad nothing could cheer you up?',
+          'Question 10. How often have you felt no good or worthless?'
+        ]
+      }
+    };
+
+    function getActiveDialect() {
+      return state.dialectMode || (state.fnqYarnStyle ? 'fnq' : 'standard');
+    }
+
+    function setDialectMode(mode) {
+      state.dialectMode = mode;
+      state.fnqYarnStyle = (mode !== 'standard');
+      persist();
+      const sel = document.getElementById('dialect-selector');
+      if (sel && sel.value !== mode) sel.value = mode;
+      renderSEWB();
+      renderK10();
+    }
+
+    function speakDialect(standardText, key, idx) {
+      const mode = getActiveDialect();
+      if (mode === 'standard' || !DIALECT_TEXT[mode]) {
+        speakText(standardText);
+        return;
+      }
+      const pack = DIALECT_TEXT[mode];
+      if (key === 'step1Intro') speakText(pack.step1Intro);
+      else if (key === 'k10' && pack.k10Speech[idx]) speakText(pack.k10Speech[idx]);
+      else if (key === 'sewb' && pack.sewb[idx]) speakText(pack.sewb[idx].speech);
+      else speakText(standardText);
+    }
+
     function toggleFnqYarnStyle() {
       state.fnqYarnStyle = !state.fnqYarnStyle;
       persist();
       updateFnqButtonUI();
+      const dSel = document.getElementById('dialect-selector'); if (dSel) dSel.value = getActiveDialect();
     }
 
     function updateFnqButtonUI() {

@@ -73,7 +73,7 @@
     @media print {
       @page {
         size: A4 portrait;
-        margin: 12mm;
+        margin: 5mm;
       }
       body {
         background: #FFFFFF !important;
@@ -467,12 +467,12 @@
               </button>
             </div>
             <h2 class="text-2xl sm:text-3xl font-bold text-charcoal">
-              <span class="standard-text">How are your 7 SEWB Domains feeling today?</span>
-              <span class="easy-text">How your 7 life circles goin’ today</span>
+              <span class="standard-text">How is your SEWB feeling today?</span>
+              <span class="easy-text">How you goin’ today</span>
             </h2>
             <p class="text-earth text-sm sm:text-base leading-relaxed">
-              <span class="standard-text">Wellbeing connects <strong>Body, Mind &amp; Emotions, Family &amp; Kinship, Community, Culture, Country,</strong> and <strong>Spirit &amp; Ancestors</strong> (Gee et al., 2014). Watch your picture change as you tap each domain below.</span>
-              <span class="easy-text">Look at your picture below. Tap <strong>👍 Deadly</strong>, <strong>🙂 Alright for now</strong>, or <strong>❤️‍🩹 Need Support</strong> under it to see it change and get helpful activity ideas.</span>
+              <span class="standard-text">Wellbeing visual <strong>Body, Mind &amp; Emotions, Family &amp; Kinship, Community, Culture, Country,</strong> and <strong>Spirit &amp; Ancestors</strong> (Gee et al., 2014). Watch your picture change as you tap each domain below.</span>
+              <span class="easy-text"> SEWB picture. Tap <strong>👍 Deadly</strong>, <strong>🙂 Alright for now</strong>, or <strong>❤️‍🩹 Need Support</strong> under it to see it change and get helpful activity ideas.</span>
             </p>
           </div>
 
@@ -481,7 +481,7 @@
             <div class="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div>
                 <h3 class="text-base sm:text-lg font-display font-bold text-charcoal">Your Living SEWB Picture</h3>
-                <p class="text-xs text-earth">Switch between Spirit Tree, Bush Garden, or 4WD Country Trip:</p>
+                <p class="text-xs text-earth">Switch between Spirit Tree, Bush Garden, or 4WD Road Trip:</p>
               </div>
               <div class="flex items-center gap-2 no-print">
                 <button type="button" onclick="speakMetaphorSummary()" class="min-h-[38px] text-xs font-bold bg-white border border-stone-300 px-3 py-1.5 rounded-xl hover:bg-ochreLight transition">
@@ -493,13 +493,13 @@
             <!-- Metaphor Switcher Pills -->
             <div class="grid grid-cols-3 gap-2 w-full bg-sandDark p-1.5 rounded-xl border border-amber-900/10 no-print">
               <button type="button" id="meta-btn-tree" onclick="setWheelMetaphor('tree')" class="min-h-[42px] rounded-lg text-xs sm:text-sm font-bold transition bg-eucalyptus text-white shadow-xs">
-                🌳 Spirit Tree
+                🌳 Tree
               </button>
               <button type="button" id="meta-btn-garden" onclick="setWheelMetaphor('garden')" class="min-h-[42px] rounded-lg text-xs sm:text-sm font-bold transition text-charcoal hover:bg-white/70">
-                🌺 Bush Garden
+                🌺 Garden
               </button>
               <button type="button" id="meta-btn-car" onclick="setWheelMetaphor('car')" class="min-h-[42px] rounded-lg text-xs sm:text-sm font-bold transition text-charcoal hover:bg-white/70">
-                🚙 4WD Trip
+                🚙 4WD
               </button>
             </div>
 
@@ -1002,25 +1002,25 @@
         id: 'body', emoji: '🏃🏽',
         name: 'Body', easyName: 'My Body',
         desc: 'Sleep, energy, tucker & movement', easyDesc: 'Sleep, good tucker & feeling strong',
-        fnqSpeech: 'My Body. How your body feelin today? Good sleep, good tucker, and strong energy?'
+        fnqSpeech: 'My Body. Whichway your body feelin today? Good sleep, good food, and feeling strong?'
       },
       {
         id: 'mind', emoji: '🧠',
         name: 'Mind & Emotions', easyName: 'My Mind & Feelings',
         desc: 'Thoughts, worries, grief & coping', easyDesc: 'My thoughts, worries & feelings',
-        fnqSpeech: 'My Mind and Feelings. How your head and heart goin? Plenty worries or feelin steady?'
+        fnqSpeech: 'My Mind and Feelings. whichway your head and heart goin? worried? or feelin alright?'
       },
       {
         id: 'family', emoji: '👨🏽‍👩🏽‍👧🏽‍👦🏽',
         name: 'Family & Kinship', easyName: 'Family & Mob',
         desc: 'Connections with immediate & extended mob', easyDesc: 'Aunty, Uncle, parents, cousins & mob',
-        fnqSpeech: 'Family and Mob. How things goin with Aunty, Uncle, parents, cousins, and all your mob?'
+        fnqSpeech: 'Family and Mob. Hows things goin with family and all your mob?'
       },
       {
         id: 'community', emoji: '🏘️',
         name: 'Community', easyName: 'Community & Mates',
         desc: 'Belonging, yarning circles, local support', easyDesc: 'Mates, school, footy & community',
-        fnqSpeech: 'Community and Mates. How you goin with your mates, school, sport, and local community?'
+        fnqSpeech: 'Community and Mates. whichway mates, school, sport, and local community?'
       },
       {
         id: 'culture', emoji: '🪃',
@@ -1032,13 +1032,13 @@
         id: 'country', emoji: '🌿',
         name: 'Country', easyName: 'Country & Saltwater / Bush',
         desc: 'Connection to land, waters, sky & home', easyDesc: 'Bush, reef, beach, river & home Country',
-        fnqSpeech: 'Country. You gettin time out on Country, by the river, reef, rainforest, or bush?'
+        fnqSpeech: 'Country. You gettin time on Country?'
       },
       {
         id: 'spirit', emoji: '✨',
         name: 'Spirit & Ancestors', easyName: 'Spirit & Old People',
         desc: 'Inner peace, Dreaming, ancestral strength', easyDesc: 'Inner peace & Old People watching over me',
-        fnqSpeech: 'Spirit and Old People. How your spirit feelin inside? Feelin peaceful and looked after?'
+        fnqSpeech: 'Spirit and Old People. How your spirit feelin inside?'
       }
     ];
 
@@ -1588,7 +1588,7 @@
         label: '🌴 FNQ (Cairns / QLD)',
         voiceRate: 0.96,
         voicePitch: 1.03,
-        step1Intro: 'Whichway Have a look at your picture below and tap Strong, Okay, or Need Support for your 7 life circles today.',
+        step1Intro: 'Whichway Have a look at your picture below and tap Deadly, alright or Need Support for your 7 life circles today.',
         sewb: {
           body:      { name: 'My Body', desc: 'Good sleep, good feed & strong energy', speech: 'Whichway for your body today You gettin good sleep, good feed, and strong energy?' },
           mind:      { name: 'My Mind & Feelings', desc: 'Head, heart, worries & stayin steady', speech: 'How your head and heart goin Plenty worries or stayin steady today?' },
@@ -1669,27 +1669,27 @@
         label: '🌅 Broome (Kimberley)',
         voiceRate: 0.93,
         voicePitch: 0.97,
-        step1Intro: 'What now, whatkine! Have a look at your picture dere. Tap Deadly, Alright for now, or Need Support for your 7 circles today.',
+        step1Intro: 'What nah whatkine! Have a look at your picture ere. Tap Deadly, Alright for now, or Need Support for your 7 circles today.',
         sewb: {
-          body:      { name: 'My Body', desc: 'Good feed, good sleep & strong energy', speech: 'What now, whatkine for your body today? Good sleep, good feed, and strong energy?' },
-          mind:      { name: 'Mind & Heart', desc: 'Headspace, worries & keepin steady', speech: 'Whatkine your head and heart goin today? Heavy worry or cruisin steady?' },
-          family:    { name: 'Mob & Family', desc: 'Yarnin with Aunties, Uncles & mob', speech: 'What now, you linked up with your Aunties, Uncles, and safe family today?' },
-          community: { name: 'Community', desc: 'Mates, town, footy & youth hub', speech: 'Whatkine with your mates, footy, and local town mob today?' },
-          culture:   { name: 'Culture', desc: 'Old people stories, language & art', speech: 'You gettin time for stories, language, and old people ways' },
-          country:   { name: 'Country & Saltwater', desc: 'Down by the bay, beach or pindan', speech: 'What now, you had a break down by the bay, beach, or out on the pindan?' },
-          spirit:    { name: 'Spirit & Old People', desc: 'Calm spirit & ancestors lookin out', speech: 'Whatkine your spirit feelin inside today? Calm and safe?' }
+          body:      { name: 'My Body', desc: 'Good feed, good sleep & strong energy', speech: 'whatkine your body feeling? Sleeping?, good My, and feeling right?' },
+          mind:      { name: 'Mind & Heart', desc: 'Headspace, worries & keepin steady', speech: 'Whatkine your leeyarn today? worried about somrthing or you right?' },
+          family:    { name: 'Mob & Family', desc: 'Yarnin with Aunties, Uncles & mob', speech: 'Whatkine la home? family right blong yours? ' },
+          community: { name: 'Community', desc: 'Mates, town, footy & youth hub', speech: 'Whatkine friend, they stressing you out or slack?' },
+          culture:   { name: 'Culture', desc: 'Old people stories, language & art', speech: 'you sit down with old people?' },
+          country:   { name: 'Country', desc: 'Down by the bay, beach or pindan', speech: 'What nah been country lately or stop inside?' },
+          spirit:    { name: 'Spirit & Old People', desc: 'Calm spirit & ancestors lookin out', speech: 'Whatkine your leeyarn feelin?' }
         },
         k10Speech: [
-          'Question 1. What now, last four weeks, how much you been feelin real knackered or worn out for no good reason?',
-          'Question 2. Whatkine, how often you been feelin nervous, anxious, or on edge inside?',
-          'Question 3. How often you been so rattled nothin could calm you down?',
-          'Question 4. How often you been feelin hopeless, like things not gonna turn around?',
-          'Question 5. How often you been feelin restless, can’t chill out or sit still?',
-          'Question 6. How often you been so restless you just couldn’t chill out at all?',
-          'Question 7. How often you been feelin real flat, heavy, or down inside?',
-          'Question 8. How often you been feelin like every little thing was way too much effort?',
-          'Question 9. How often you been feelin so sad nothin could cheer you up?',
-          'Question 10. How often you been feelin no good or worthless inside?'
+          'Question 1. Whatkine, last four weeks, how much you been feelin real slack?',
+          'Question 2. You been feelin nervous, anxious, or on edge inside?',
+          'Question 3. You been worried and nothin could calm you down?',
+          'Question 4. You been feelin hopeless, like things not gonna get better?',
+          'Question 5. You been feelin restless, can’t chill out or sit still?',
+          'Question 6. You been so restless you just couldn’t chill out at all?',
+          'Question 7. You been feelin real flat, heavy, or down inside?',
+          'Question 8. You been feelin like every little thing was way too much effort?',
+          'Question 9. You been feelin so sad nothin could cheer you up?',
+          'Question 10. You been feelin no good or worthless inside?'
         ]
       }
     };
@@ -1828,8 +1828,8 @@
     function testFnqVoice() {
       const mode = getActiveDialect();
       const samples = {
-        fnq: 'Whichway Welcome to your FNQ yarning check-in. No rush—just take your time and tap the pictures that match how you goin today.',
-        broome: 'What now, whatkine! Welcome to your Broome check-in. No rush dere—just take your time and tap the pictures that match how you feel today.',
+        fnq: 'Whichway, Welcome to your yarning check-in. kick back take your time and tap the pictures that match how you goin today.',
+        broome: 'What nah whatkine! didge-un lung-ah yarning check-in. No rush —take em bud time and tap em picture that match how you feel today.',
         kriol: 'Wanim, mob! Welkam bla yu yaning chekin. No rash—teik yu taim en pudum det pija wea fitim hau yu filin tudei.',
         tsi: 'Wa, ya! Welkam lo yu yaning chekin. No rash—teik yu taim en tap dem piktsa blo hau yu fil tudei.',
         standard: 'Welcome to your Social and Emotional Wellbeing check-in. Take your time and tap the pictures that match how you feel today.'

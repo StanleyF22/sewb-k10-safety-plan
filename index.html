@@ -837,12 +837,14 @@
                   <p class="text-xs text-earth">Filter by region to call directly or add a local Aboriginal Community Controlled Health Service / youth support to your plan:</p>
                 </div>
                 <select id="local-region-filter" onchange="renderLocalResources()" class="min-h-[38px] rounded-xl border border-eucalyptus/30 bg-white px-3 py-1.5 text-xs font-bold text-charcoal">
-                  <option value="all">🌏 All Regions (QLD &amp; National)</option>
+                  <option value="all">🌏 All Regions (ACCHOs, NGOs &amp; Government)</option>
                   <option value="fnq">🌴 Far North QLD (Cairns, Yarrabah, Tablelands)</option>
-                  <option value="cape_tsi">🏝️ Cape York &amp; Torres Strait</option>
+                  <option value="cape_tsi">🏝️ Torres Strait &amp; Cape York (TSI / Yumplatok)</option>
+                  <option value="broome">🌅 Broome &amp; Kimberley WA</option>
+                  <option value="nt">🪃 Top End &amp; NT (Aboriginal Kriol Region)</option>
                   <option value="nq">☀️ North QLD (Townsville, Palm Island, Mount Isa)</option>
                   <option value="seq">🏙️ South East QLD (Brisbane, Ipswich, Logan, Gold Coast)</option>
-                  <option value="national">📞 National 24/7 Aboriginal &amp; Youth Lines</option>
+                  <option value="national">📞 National 24/7 Aboriginal, NGO &amp; Govt Lines</option>
                 </select>
               </div>
               <div id="local-resources-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
@@ -1652,6 +1654,12 @@
       if (sel && sel.value !== mode) sel.value = mode;
       renderSEWB();
       renderK10();
+      const regionMap = { fnq: 'fnq', tsi: 'cape_tsi', broome: 'broome', kriol: 'nt', standard: 'all' };
+      const rSel = document.getElementById('local-region-filter');
+      if (rSel && regionMap[mode]) {
+        rSel.value = regionMap[mode];
+        if (typeof renderLocalResources === 'function') renderLocalResources();
+      }
     }
 
     function speakWithCadence(text, rate, pitch) {
@@ -1854,43 +1862,146 @@
     };
 
     const LOCAL_RESOURCES = [
+      // --- FAR NORTH QLD (FNQ) ---
       {
         region: 'fnq',
+        category: 'ACCHO',
         name: 'Wuchopperen Health Service (Cairns & Edmonton)',
-        type: 'ACCHO • Social & Emotional Wellbeing (SEWB) & Youth',
+        type: 'ACCHO • SEWB, Youth & Family Support',
         phone: '07 4080 1000',
-        note: 'Culturally safe primary health, SEWB counselling & family support in Cairns.'
+        note: 'Community-controlled primary health, SEWB counselling & family support in Cairns.'
       },
       {
         region: 'fnq',
+        category: 'ACCHO',
         name: 'Gurriny Yealamucka Health Services (Yarrabah)',
-        type: 'ACCHO • Yarrabah Wellbeing & Family Support',
+        type: 'ACCHO • Yarrabah SEWB & Wellbeing',
         phone: '07 4226 4100',
         note: 'Community-controlled health and SEWB support for Yarrabah mob.'
       },
       {
         region: 'fnq',
+        category: 'ACCHO',
         name: 'Mulungu Aboriginal Corporation Primary Health (Mareeba)',
         type: 'ACCHO • Tablelands SEWB & Youth',
         phone: '07 4086 9200',
         note: 'Holistic wellbeing, youth programs & counselling on the Atherton Tablelands.'
       },
       {
+        region: 'fnq',
+        category: 'NGO',
+        name: 'headspace Cairns (Youth 12–25)',
+        type: 'NGO • Free Youth Mental Health',
+        phone: '07 4041 3780',
+        note: 'Free, confidential counselling and support for young people aged 12–25 in Cairns.'
+      },
+      {
+        region: 'fnq',
+        category: 'GOVT',
+        name: 'QLD Health — 1300 MH CALL (Cairns & Hinterland HHS)',
+        type: 'Government • 24/7 Public Mental Health Access',
+        phone: '1300 642 255',
+        note: '24/7 confidential link to local Queensland Health mental health triage & crisis teams.'
+      },
+
+      // --- TORRES STRAIT & CAPE YORK (TSI / YUMPLATOK) ---
+      {
         region: 'cape_tsi',
+        category: 'ACCHO',
         name: 'Apunipima Cape York Health Council',
-        type: 'ACCHO • Cape York Communities SEWB',
+        type: 'ACCHO • Cape York SEWB Teams',
         phone: '07 4037 7100',
         note: 'Visiting and community-based SEWB & mental health teams across Cape York.'
       },
       {
         region: 'cape_tsi',
-        name: 'Torres and Cape Hospital & Health Service — Mental Health & ATODS',
-        type: '24/7 Regional Crisis & Wellbeing Line',
+        category: 'GOVT',
+        name: 'Torres and Cape Hospital & Health Service (24/7 MH & ATODS)',
+        type: 'Government • 24/7 Regional Mental Health Line',
         phone: '1300 642 255',
         note: '24/7 confidential mental health & wellbeing support for Torres Strait & Cape York.'
       },
       {
+        region: 'cape_tsi',
+        category: 'NGO',
+        name: 'Royal Flying Doctor Service (RFDS) — Far North / Cape York Wellbeing',
+        type: 'NGO • Remote Mental Health & Wellbeing Outreach',
+        phone: '1300 010 174',
+        note: 'Free outreach mental health and wellbeing support for remote Cape York communities.'
+      },
+
+      // --- BROOME & KIMBERLEY WA ---
+      {
+        region: 'broome',
+        category: 'ACCHO',
+        name: 'Broome Regional Aboriginal Medical Service (BRAMS)',
+        type: 'ACCHO • Broome SEWB & Primary Health',
+        phone: '08 9192 2488',
+        note: 'Culturally safe primary health, social & emotional wellbeing support in Broome.'
+      },
+      {
+        region: 'broome',
+        category: 'ACCHO',
+        name: 'Kimberley Aboriginal Medical Services (KAMS)',
+        type: 'ACCHO • Regional Peak Body & SEWB',
+        phone: '08 9194 3200',
+        note: 'Regional Aboriginal community-controlled health & SEWB coordination across the Kimberley.'
+      },
+      {
+        region: 'broome',
+        category: 'NGO',
+        name: 'headspace Broome (Youth 12–25)',
+        type: 'NGO • Free Youth Mental Health',
+        phone: '08 9193 6222',
+        note: 'Free, confidential support for young people aged 12–25 in Broome.'
+      },
+      {
+        region: 'broome',
+        category: 'GOVT',
+        name: 'WA Mental Health Emergency Response Line (Rural / Kimberley)',
+        type: 'Government • 24/7 WA Crisis & Triage Line',
+        phone: '1800 552 002',
+        note: '24/7 confidential mental health assessment, crisis support & local WA referral.'
+      },
+
+      // --- TOP END & NT (ABORIGINAL KRIOL REGION) ---
+      {
+        region: 'nt',
+        category: 'ACCHO',
+        name: 'Danila Dilba Health Service (Darwin & Palmerston)',
+        type: 'ACCHO • Top End SEWB & Youth Health',
+        phone: '08 8942 5400',
+        note: 'Community-controlled health, youth clinics & SEWB counselling in the Top End.'
+      },
+      {
+        region: 'nt',
+        category: 'ACCHO',
+        name: 'Sunrise Health Service / Katherine Region (Roper / Ngukurr)',
+        type: 'ACCHO • Katherine East & Kriol Region',
+        phone: '08 8971 9500',
+        note: 'Community-controlled health & wellbeing services covering Roper/Katherine East communities.'
+      },
+      {
+        region: 'nt',
+        category: 'NGO',
+        name: 'headspace Darwin / Palmerston (Youth 12–25)',
+        type: 'NGO • Free Youth Mental Health',
+        phone: '08 8931 5999',
+        note: 'Free, confidential mental health & wellbeing support for young people in the Top End.'
+      },
+      {
+        region: 'nt',
+        category: 'GOVT',
+        name: 'Northern Territory Mental Health Line',
+        type: 'Government • 24/7 NT Public Mental Health Triage',
+        phone: '1800 682 288',
+        note: '24/7 free mental health crisis support and triage line for everyone in the NT.'
+      },
+
+      // --- NORTH QLD ---
+      {
         region: 'nq',
+        category: 'ACCHO',
         name: 'Townsville Aboriginal & Islander Health Services (TAIHS)',
         type: 'ACCHO • SEWB, Youth & Family Wellbeing',
         phone: '07 4759 4000',
@@ -1898,52 +2009,95 @@
       },
       {
         region: 'nq',
+        category: 'ACCHO',
         name: 'Gidgee Healing (Mount Isa & North West QLD)',
         type: 'ACCHO • North West & Gulf SEWB',
         phone: '07 4749 5533',
         note: 'Aboriginal community-controlled health & wellbeing services across North West QLD.'
       },
       {
+        region: 'nq',
+        category: 'NGO',
+        name: 'headspace Townsville (Youth 12–25)',
+        type: 'NGO • Free Youth Mental Health',
+        phone: '07 4799 1799',
+        note: 'Free, confidential counselling and youth wellbeing services in Townsville.'
+      },
+
+      // --- SOUTH EAST QLD ---
+      {
         region: 'seq',
-        name: 'Institute for Urban Indigenous Health (IUIH) / Deadly Choices (SEQ)',
-        type: 'ACCHO Network • Brisbane, Logan, Ipswich, Moreton Bay & Gold Coast',
+        category: 'ACCHO',
+        name: 'Institute for Urban Indigenous Health (IUIH) / Deadly Choices',
+        type: 'ACCHO Network • Greater Brisbane, Ipswich, Logan & Gold Coast',
         phone: '07 3828 3600',
         note: 'Connects mob across South East QLD to local community-controlled clinics & SEWB teams.'
       },
       {
         region: 'seq',
+        category: 'ACCHO',
         name: 'ATSICHS Brisbane — Social & Emotional Wellbeing',
         type: 'ACCHO • Greater Brisbane SEWB & Youth',
         phone: '07 3240 8900',
         note: 'Culturally grounded counselling, youth support & family wellbeing in Brisbane.'
       },
       {
+        region: 'seq',
+        category: 'NGO',
+        name: 'headspace Woolloongabba / Brisbane Youth',
+        type: 'NGO • Free Youth Mental Health',
+        phone: '07 3249 2222',
+        note: 'Free, confidential support for young people aged 12–25 across Brisbane.'
+      },
+
+      // --- NATIONAL 24/7 (ABORIGINAL, NGO & GOVERNMENT) ---
+      {
         region: 'national',
+        category: 'ACCHO',
         name: '13YARN — National Aboriginal & Torres Strait Islander Crisis Line',
-        type: '24/7 Free & Confidential Yarn',
+        type: 'Aboriginal & TSI • 24/7 Free Crisis Yarn',
         phone: '13 92 76',
         note: 'Run by Aboriginal and Torres Strait Islander Crisis Supporters, 24/7.'
       },
       {
         region: 'national',
+        category: 'NGO',
         name: 'Kids Helpline (Ages 5–25)',
-        type: '24/7 Free Phone & WebChat Counselling',
+        type: 'NGO • 24/7 Free Phone & WebChat Counselling',
         phone: '1800 55 1800',
         note: 'Free, private 24/7 support for young people across Australia.'
       },
       {
         region: 'national',
-        name: 'Brother to Brother (24/7 Aboriginal Men’s Crisis Line)',
-        type: '24/7 Men’s Yarning & Crisis Support',
-        phone: '1800 435 799',
-        note: 'Staffed by Aboriginal men with lived experience to support brothers 24/7.'
+        category: 'NGO',
+        name: 'Lifeline Australia (24/7 Crisis Support)',
+        type: 'NGO • 24/7 Call & Text 0477 13 11 14',
+        phone: '13 11 14',
+        note: '24/7 crisis support and suicide prevention services for anyone experiencing distress.'
       },
       {
         region: 'national',
-        name: '1300 MH CALL (Queensland 24/7 Mental Health Access)',
-        type: '24/7 QLD Public Mental Health Triage',
-        phone: '1300 642 255',
-        note: '24/7 confidential link to local Queensland Health mental health teams.'
+        category: 'NGO',
+        name: 'Beyond Blue Support Service',
+        type: 'NGO • 24/7 Brief Counselling & Support',
+        phone: '1300 22 46 36',
+        note: '24/7 free, confidential counselling and mental health information.'
+      },
+      {
+        region: 'national',
+        category: 'GOVT',
+        name: '1800RESPECT (National DFSV Counselling Service)',
+        type: 'Government • 24/7 Domestic, Family & Sexual Violence Support',
+        phone: '1800 737 732',
+        note: '24/7 confidential information, counselling and support service.'
+      },
+      {
+        region: 'national',
+        category: 'GOVT',
+        name: 'National Alcohol and Other Drug Hotline',
+        type: 'Government • 24/7 Free AOD Support & Referral',
+        phone: '1800 250 015',
+        note: '24/7 hotline for anyone affected by alcohol or other drugs.'
       }
     ];
 
@@ -2030,7 +2184,10 @@
         return `
           <div class="bg-white rounded-xl p-3 border border-eucalyptus/20 shadow-2xs flex flex-col justify-between gap-2">
             <div>
-              <div class="text-[11px] font-bold text-eucalyptus">${r.type}</div>
+              <div class="flex items-center justify-between gap-1">
+                <div class="text-[11px] font-bold text-eucalyptus">${r.type}</div>
+                <span class="shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md ${r.category === 'GOVT' ? 'bg-sky-100 text-sky-900' : r.category === 'NGO' ? 'bg-ochreLight text-amber-900' : 'bg-eucalyptusLight text-eucalyptus'}">${r.category || 'ACCHO'}</span>
+              </div>
               <div class="font-bold text-xs sm:text-sm text-charcoal mt-0.5">${r.name}</div>
               <p class="text-[11px] text-earth mt-0.5">${r.note}</p>
             </div>

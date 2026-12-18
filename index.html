@@ -115,230 +115,251 @@
       background-image: radial-gradient(var(--region-accent-2) 1.25px, transparent 1.25px);
       background-size: 18px 18px;
     }
+
+    /* === DEDICATED 2-PAGE PRINT LAYOUT === */
+    #print-report { display: none; }
     @media print {
-      .no-print { display: none !important; }
-      body { background: #fff !important; }
-      .print-card { border: 1px solid #ccc !important; box-shadow: none !important; break-inside: avoid; }
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #ffffff !important; padding: 0 !important; }
+      #screen-app { display: none !important; }
+      #print-report { display: block !important; width: 100%; color: #241F1C; }
+      .print-page {
+        box-sizing: border-box;
+        width: 100%;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .print-page-break {
+        page-break-after: always;
+        break-after: page;
+      }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col" data-region="fnq">
 
-  <!-- TOP 24/7 BANNER -->
-  <div class="no-print bg-charcoal text-sand text-xs sm:text-sm py-2 px-3 sm:px-6 sticky top-0 z-50 shadow-md">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-1.5 font-semibold">
-        <span class="inline-block w-2 h-2 rounded-full bg-ochre animate-pulse"></span>
-        <span>24/7 First Nations Youth Support:</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5">
-        <a href="tel:139276" class="bg-ochre text-white font-bold px-2.5 py-1 rounded-lg">📞 13YARN (13 92 76)</a>
-        <a href="tel:1800551800" class="bg-sky-700 text-white font-semibold px-2.5 py-1 rounded-lg">🧒 Kids Helpline</a>
-        <a href="tel:131114" class="bg-stone-700 text-white font-semibold px-2.5 py-1 rounded-lg">Lifeline (13 11 14)</a>
-        <a href="tel:000" class="bg-terracotta text-white font-bold px-2.5 py-1 rounded-lg">🚨 000</a>
+  <!-- INTERACTIVE SCREEN APP -->
+  <div id="screen-app" class="min-h-screen flex flex-col">
+
+    <!-- TOP 24/7 BANNER -->
+    <div class="bg-charcoal text-sand text-xs sm:text-sm py-2 px-3 sm:px-6 sticky top-0 z-50 shadow-md">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 font-semibold">
+          <span class="inline-block w-2 h-2 rounded-full bg-ochre animate-pulse"></span>
+          <span>24/7 First Nations Youth Support:</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <a href="tel:139276" class="bg-ochre text-white font-bold px-2.5 py-1 rounded-lg">📞 13YARN (13 92 76)</a>
+          <a href="tel:1800551800" class="bg-sky-700 text-white font-semibold px-2.5 py-1 rounded-lg">🧒 Kids Helpline</a>
+          <a href="tel:131114" class="bg-stone-700 text-white font-semibold px-2.5 py-1 rounded-lg">Lifeline (13 11 14)</a>
+          <a href="tel:000" class="bg-terracotta text-white font-bold px-2.5 py-1 rounded-lg">🚨 000</a>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- REGIONAL ACCENT + VOICE NARRATION BAR -->
-  <div class="no-print region-accent-bar text-white text-xs py-2 px-3 sm:px-6">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="narrateFullOverview()" class="bg-white text-charcoal font-bold px-3 py-1 rounded-lg hover:opacity-90 flex items-center gap-1">
-          🔊 Read This Page To Me
-        </button>
-        <button type="button" onclick="stopNarration()" class="bg-black/30 text-white font-bold px-2.5 py-1 rounded-lg hover:bg-black/40">
-          ⏹ Stop Voice
-        </button>
-      </div>
-      <span id="region-pill-label" class="font-semibold bg-black/20 px-3 py-0.5 rounded-full">🌴 Far North QLD Theme</span>
-    </div>
-  </div>
-
-  <!-- HEADER WITH DISTINCT REGIONAL THEME SELECTOR -->
-  <header id="region-header" class="relative border-b border-amber-900/10 overflow-hidden">
-    <div class="dot-pattern opacity-15 absolute inset-0 pointer-events-none"></div>
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 relative space-y-4">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="space-y-2 max-w-2xl">
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="region-theme-badge" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-              🌏 First Nations Youth SEWB
-            </span>
-          </div>
-          <h1 id="main-heading" class="text-2xl sm:text-4xl font-bold text-charcoal leading-tight">
-            First Nations Youth SEWB Check-In &amp; Cultural Safety Plan
-          </h1>
-          <p id="region-subtitle" class="text-earth text-sm sm:text-base leading-relaxed">
-            Pick your region below to change the theme, language style, and your Living SEWB Picture.
-          </p>
-        </div>
-
-        <!-- REGIONAL THEME PICKER -->
-        <div class="no-print bg-white/95 rounded-2xl p-3.5 border border-black/10 shadow-sm space-y-2 w-full md:w-auto min-w-[260px]">
-          <label for="dialect-selector" class="block text-xs font-bold text-charcoal">
-            📍 Choose Your Region Theme &amp; Voice:
-          </label>
-          <select id="dialect-selector" onchange="setRegionTheme(this.value)" class="w-full min-h-[44px] text-sm font-bold px-3 py-2 rounded-xl bg-charcoal text-sand border border-black/20 cursor-pointer">
-            <option value="broome">🌅 Broome / Kimberley (Whatnow)</option>
-            <option value="kriol">🪃 Top End / NT (Kriol style)</option>
-            <option value="tsv">⛰️ Townsville / NQ (Castle Hill)</option>
-            <option value="fnq" selected>🌴 FNQ (Whichway)</option>
-            <option value="tsi">🏝️ Torres Strait (Yumplatok feel)</option>
-            <option value="standard">🌏 All First Nations Youth (Plain English)</option>
-          </select>
-          <p id="region-theme-note" class="text-[11px] text-earth">
-            Currently showing: <strong>Rainforest &amp; Reef Spirit Tree</strong>
-          </p>
-        </div>
-      </div>
-
-      <!-- STEP NAV -->
-      <nav class="no-print flex flex-wrap gap-2 pt-2">
-        <a href="#step-sewb" class="bg-white/90 hover:bg-white text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">1. 🌳 Living SEWB</a>
-        <a href="#step-k10" class="bg-white/90 hover:bg-white text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">2. 💬 K10 Check-In</a>
-        <a href="#step-safety" class="bg-white/90 hover:bg-white text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">3. 🛡️ My Safety Plan</a>
-        <a href="#step-services" class="bg-white/90 hover:bg-white text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">4. 📞 Local Support</a>
-        <button onclick="window.print()" class="ml-auto bg-charcoal text-sand text-xs font-bold px-3.5 py-2 rounded-xl hover:opacity-90">🖨️ Print / Save PDF</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-    <!-- STEP 1: LIVING SEWB PICTURE + 7 DOMAINS -->
-    <section id="step-sewb" class="print-card bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-amber-900/10 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-eucalyptus">Step 1 • What It Feels Like Inside</span>
-          <h2 id="picture-title" class="text-xl sm:text-2xl font-display font-bold text-charcoal">
-            Your Living Spirit Tree
-          </h2>
-        </div>
-        <button type="button" onclick="narrateStep1()" class="no-print self-start sm:self-auto bg-eucalyptusLight text-eucalyptus font-bold text-xs px-3 py-2 rounded-xl border border-eucalyptus/30 hover:opacity-90">
-          🔊 Listen to Step 1
-        </button>
-      </div>
-
-      <!-- METAPHOR SWITCHER -->
-      <div class="no-print grid grid-cols-3 gap-2 w-full max-w-lg mx-auto bg-sandDark p-1.5 rounded-xl border border-amber-900/10">
-        <button type="button" id="meta-btn-tree" onclick="setMetaphor('tree')" class="min-h-[40px] rounded-lg text-xs sm:text-sm font-bold transition bg-eucalyptus text-white shadow-xs">
-          🌳 Spirit Tree
-        </button>
-        <button type="button" id="meta-btn-garden" onclick="setMetaphor('garden')" class="min-h-[40px] rounded-lg text-xs sm:text-sm font-bold transition text-charcoal hover:bg-white/70">
-          🌺 Bush Garden
-        </button>
-        <button type="button" id="meta-btn-car" onclick="setMetaphor('car')" class="min-h-[40px] rounded-lg text-xs sm:text-sm font-bold transition text-charcoal hover:bg-white/70">
-          🚙 4WD Trip
-        </button>
-      </div>
-
-      <!-- LIVE INTERNAL STATE BADGE -->
-      <div id="visual-distress-banner" class="max-w-3xl mx-auto rounded-xl px-4 py-2 text-xs sm:text-sm font-bold text-center bg-eucalyptusLight text-eucalyptus border border-eucalyptus/30">
-        Steady Inside (K10: 10/50)
-      </div>
-
-      <!-- DYNAMIC INTERNAL-STATE SVG CANVAS -->
-      <div class="w-full max-w-3xl mx-auto bg-white rounded-2xl border border-amber-900/15 p-2 sm:p-4 shadow-inner overflow-hidden">
-        <svg id="sewb-wheel" viewBox="0 0 360 320" class="w-full h-auto max-h-[430px] mx-auto"></svg>
-      </div>
-
-      <!-- COMBINED INTERNAL CONFLICT + SELF-SOOTHING GUIDANCE BOX -->
-      <div id="strengths-guidance" class="max-w-3xl mx-auto rounded-2xl p-4 sm:p-5 bg-amber-50/90 border border-amber-400/50 text-sm text-charcoal space-y-2.5 shadow-xs"></div>
-
-      <p id="metaphor-caption" class="text-sm text-center text-earth max-w-2xl mx-auto"></p>
-
-      <!-- 7 SEWB DOMAIN CARDS -->
-      <div id="sewb-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-    </section>
-
-    <!-- STEP 2: K10 CHECK-IN -->
-    <section id="step-k10" class="print-card bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-amber-900/10 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-ochre">Step 2 • Past 4 Weeks</span>
-          <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">K10 Yarning Check-In</h2>
-          <p class="text-xs sm:text-sm text-earth">Tap 🔊 next to any question to hear it read out in your region's voice.</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="narrateK10Intro()" class="no-print bg-ochreLight text-charcoal font-bold text-xs px-3 py-2 rounded-xl border border-ochre/40 hover:opacity-90">
-            🔊 Listen to Step 2
+    <!-- REGIONAL ACCENT + VOICE NARRATION BAR -->
+    <div class="region-accent-bar text-white text-xs py-2 px-3 sm:px-6">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="narrateFullOverview()" class="bg-white text-charcoal font-bold px-3 py-1 rounded-lg hover:opacity-90 flex items-center gap-1">
+            🔊 Read This Page To Me
           </button>
-          <div id="k10-score-pill" class="bg-sand border border-amber-900/15 px-4 py-2 rounded-xl text-sm font-bold text-charcoal">
-            Score: <span id="k10-total">10</span> / 50
+          <button type="button" onclick="stopNarration()" class="bg-black/30 text-white font-bold px-2.5 py-1 rounded-lg hover:bg-black/40">
+            ⏹ Stop Voice
+          </button>
+        </div>
+        <span id="region-pill-label" class="font-semibold bg-black/20 px-3 py-0.5 rounded-full">🌴 Far North QLD Theme</span>
+      </div>
+    </div>
+
+    <!-- HEADER WITH DISTINCT REGIONAL THEME SELECTOR -->
+    <header id="region-header" class="relative border-b border-amber-900/10 overflow-hidden">
+      <div class="dot-pattern opacity-15 absolute inset-0 pointer-events-none"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 relative space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="region-theme-badge" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                🌏 First Nations Youth SEWB
+              </span>
+            </div>
+            <h1 id="main-heading" class="text-2xl sm:text-4xl font-bold text-charcoal leading-tight">
+              First Nations Youth SEWB Check-In &amp; Cultural Safety Plan
+            </h1>
+            <p id="region-subtitle" class="text-earth text-sm sm:text-base leading-relaxed">
+              Pick your region below to change the theme, language style, and your Living SEWB Picture.
+            </p>
+          </div>
+
+          <!-- REGIONAL THEME PICKER -->
+          <div class="bg-white/95 rounded-2xl p-3.5 border border-black/10 shadow-sm space-y-2 w-full md:w-auto min-w-[260px]">
+            <label for="dialect-selector" class="block text-xs font-bold text-charcoal">
+              📍 Choose Your Region Theme &amp; Voice:
+            </label>
+            <select id="dialect-selector" onchange="setRegionTheme(this.value)" class="w-full min-h-[44px] text-sm font-bold px-3 py-2 rounded-xl bg-charcoal text-sand border border-black/20 cursor-pointer">
+              <option value="broome">🌅 Broome / Kimberley (Whatnow)</option>
+              <option value="kriol">🪃 Top End / NT (Kriol style)</option>
+              <option value="tsv">⛰️ Townsville / NQ (Castle Hill)</option>
+              <option value="fnq" selected>🌴 FNQ (Whichway)</option>
+              <option value="tsi">🏝️ Torres Strait (Yumplatok feel)</option>
+              <option value="standard">🌏 All First Nations Youth (Plain English)</option>
+            </select>
+            <p id="region-theme-note" class="text-[11px] text-earth">
+              Currently showing: <strong>Rainforest &amp; Reef Spirit Tree</strong>
+            </p>
           </div>
         </div>
+
+        <!-- STEP NAV -->
+        <nav class="flex flex-wrap gap-2 pt-2">
+          <a href="#step-sewb" class="bg-white/90 hover:bg-white text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">1. 🌳 Living SEWB</a>
+          <a href="#step-k10" class="bg-white/90 hover:bg-white text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">2. 💬 K10 Check-In</a>
+          <a href="#step-safety" class="bg-white/90 hover:bg-white text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">3. 🛡️ My Safety Plan</a>
+          <a href="#step-services" class="bg-white/90 hover:bg-white text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">4. 📞 Local Support</a>
+          <button onclick="printSafetyPlan()" class="ml-auto bg-charcoal text-sand text-xs font-bold px-3.5 py-2 rounded-xl hover:opacity-90">🖨️ Print / Save 2-Page PDF</button>
+        </nav>
       </div>
+    </header>
 
-      <div id="k10-list" class="space-y-3"></div>
-      <div id="k10-feedback" class="p-4 rounded-xl bg-eucalyptusLight border border-eucalyptus/30 text-sm text-charcoal"></div>
-    </section>
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- STEP 3: CULTURAL SAFETY PLAN -->
-    <section id="step-safety" class="print-card bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-amber-900/10 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <!-- STEP 1: LIVING SEWB PICTURE + 7 DOMAINS -->
+      <section id="step-sewb" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-amber-900/10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-eucalyptus">Step 1 • What It Feels Like Inside</span>
+            <h2 id="picture-title" class="text-xl sm:text-2xl font-display font-bold text-charcoal">
+              Your Living Spirit Tree
+            </h2>
+          </div>
+          <button type="button" onclick="narrateStep1()" class="self-start sm:self-auto bg-eucalyptusLight text-eucalyptus font-bold text-xs px-3 py-2 rounded-xl border border-eucalyptus/30 hover:opacity-90">
+            🔊 Listen to Step 1
+          </button>
+        </div>
+
+        <!-- METAPHOR SWITCHER -->
+        <div class="grid grid-cols-3 gap-2 w-full max-w-lg mx-auto bg-sandDark p-1.5 rounded-xl border border-amber-900/10">
+          <button type="button" id="meta-btn-tree" onclick="setMetaphor('tree')" class="min-h-[40px] rounded-lg text-xs sm:text-sm font-bold transition bg-eucalyptus text-white shadow-xs">
+            🌳 Spirit Tree
+          </button>
+          <button type="button" id="meta-btn-garden" onclick="setMetaphor('garden')" class="min-h-[40px] rounded-lg text-xs sm:text-sm font-bold transition text-charcoal hover:bg-white/70">
+            🌺 Bush Garden
+          </button>
+          <button type="button" id="meta-btn-car" onclick="setMetaphor('car')" class="min-h-[40px] rounded-lg text-xs sm:text-sm font-bold transition text-charcoal hover:bg-white/70">
+            🚙 4WD Trip
+          </button>
+        </div>
+
+        <!-- LIVE INTERNAL STATE BADGE -->
+        <div id="visual-distress-banner" class="max-w-3xl mx-auto rounded-xl px-4 py-2 text-xs sm:text-sm font-bold text-center bg-eucalyptusLight text-eucalyptus border border-eucalyptus/30">
+          Steady Inside (K10: 10/50)
+        </div>
+
+        <!-- DYNAMIC INTERNAL-STATE SVG CANVAS -->
+        <div class="w-full max-w-3xl mx-auto bg-white rounded-2xl border border-amber-900/15 p-2 sm:p-4 shadow-inner overflow-hidden">
+          <svg id="sewb-wheel" viewBox="0 0 360 320" class="w-full h-auto max-h-[430px] mx-auto"></svg>
+        </div>
+
+        <!-- COMBINED INTERNAL CONFLICT + SELF-SOOTHING GUIDANCE BOX -->
+        <div id="strengths-guidance" class="max-w-3xl mx-auto rounded-2xl p-4 sm:p-5 bg-amber-50/90 border border-amber-400/50 text-sm text-charcoal space-y-2.5 shadow-xs"></div>
+
+        <p id="metaphor-caption" class="text-sm text-center text-earth max-w-2xl mx-auto"></p>
+
+        <!-- 7 SEWB DOMAIN CARDS -->
+        <div id="sewb-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </section>
+
+      <!-- STEP 2: K10 CHECK-IN -->
+      <section id="step-k10" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-amber-900/10 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-ochre">Step 2 • Past 4 Weeks</span>
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">K10 Yarning Check-In</h2>
+            <p class="text-xs sm:text-sm text-earth">Tap 🔊 next to any question to hear it read out in your region's voice.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="narrateK10Intro()" class="bg-ochreLight text-charcoal font-bold text-xs px-3 py-2 rounded-xl border border-ochre/40 hover:opacity-90">
+              🔊 Listen to Step 2
+            </button>
+            <div id="k10-score-pill" class="bg-sand border border-amber-900/15 px-4 py-2 rounded-xl text-sm font-bold text-charcoal">
+              Score: <span id="k10-total">10</span> / 50
+            </div>
+          </div>
+        </div>
+
+        <div id="k10-list" class="space-y-3"></div>
+        <div id="k10-feedback" class="p-4 rounded-xl bg-eucalyptusLight border border-eucalyptus/30 text-sm text-charcoal"></div>
+      </section>
+
+      <!-- STEP 3: CULTURAL SAFETY PLAN -->
+      <section id="step-safety" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-amber-900/10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Step 3 • My Personal Plan</span>
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">My Cultural Safety Plan</h2>
+            <p class="text-xs sm:text-sm text-earth">Fill in what helps you stay strong and safe. Nothing is saved online — use <strong>Print / Save 2-Page PDF</strong> to keep a copy.</p>
+          </div>
+          <button type="button" onclick="narrateSafetyPlan()" class="self-start sm:self-auto bg-terracottaLight text-terracotta font-bold text-xs px-3 py-2 rounded-xl border border-terracotta/40 hover:opacity-90">
+            🔊 Listen to Step 3
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
+            <label class="block font-bold text-sm text-charcoal">1. My Name / Preferred Name (optional)</label>
+            <input id="sp-name" type="text" placeholder="e.g. Jarrah, Maya..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm" />
+          </div>
+          <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
+            <label class="block font-bold text-sm text-charcoal">2. My Warning Signs &amp; Current Stressors</label>
+            <textarea id="sp-warning" rows="2" placeholder="e.g. Staying in my room, not sleeping, school stress, feeling angry or numb..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
+          </div>
+          <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
+            <label class="block font-bold text-sm text-charcoal">3. Healthy Ways I Self-Soothe (instead of bottling up or hurting)</label>
+            <textarea id="sp-coping" rows="2" placeholder="e.g. Music, walking on Country, fishing, drawing, deep breaths, cold water..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
+          </div>
+          <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
+            <label class="block font-bold text-sm text-charcoal">4. Safe Places I Can Go</label>
+            <textarea id="sp-places" rows="2" placeholder="e.g. Aunty's house, Youth Hub, beach, park, school wellbeing room..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
+          </div>
+          <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
+            <label class="block font-bold text-sm text-charcoal">5. My Safe Mob &amp; Adults I Trust</label>
+            <textarea id="sp-people" rows="2" placeholder="e.g. Aunty Sarah (04xx...), Uncle, Youth Worker, Elder..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
+          </div>
+          <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
+            <label class="block font-bold text-sm text-charcoal">6. What Makes My Spirit Strong &amp; Keeps Me Going</label>
+            <textarea id="sp-strength" rows="2" placeholder="e.g. My little siblings, footy, art, my culture, my dreams..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button onclick="generateSafetySummary()" class="bg-eucalyptus text-white font-bold text-sm px-5 py-2.5 rounded-xl hover:opacity-90">
+            📄 Preview Summary
+          </button>
+          <button onclick="printSafetyPlan()" class="bg-charcoal text-sand font-bold text-sm px-5 py-2.5 rounded-xl hover:opacity-90">
+            🖨️ Print / Save 2-Page PDF
+          </button>
+          <button onclick="clearAllData()" class="bg-stone-200 text-charcoal font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-stone-300">
+            🧹 Clear Screen (Zero-Storage)
+          </button>
+        </div>
+
+        <div id="compiled-summary" class="hidden p-5 rounded-xl bg-sandDark border border-amber-900/20 space-y-2 text-sm text-charcoal"></div>
+      </section>
+
+      <!-- STEP 4: REGIONAL SUPPORT DIRECTORY -->
+      <section id="step-services" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-amber-900/10 space-y-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Step 3 • My Personal Plan</span>
-          <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">My Cultural Safety Plan</h2>
-          <p class="text-xs sm:text-sm text-earth">Fill in what helps you stay strong and safe. Nothing is saved online — use <strong>Print / Save PDF</strong> to keep a copy.</p>
+          <span class="text-xs font-bold uppercase tracking-wider text-eucalyptus">Step 4 • Reach Out Anytime</span>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">Support Services for Your Region</h2>
         </div>
-        <button type="button" onclick="narrateSafetyPlan()" class="no-print self-start sm:self-auto bg-terracottaLight text-terracotta font-bold text-xs px-3 py-2 rounded-xl border border-terracotta/40 hover:opacity-90">
-          🔊 Listen to Step 3
-        </button>
-      </div>
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </section>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
-          <label class="block font-bold text-sm text-charcoal">1. My Name / Preferred Name (optional)</label>
-          <input id="sp-name" type="text" placeholder="e.g. Jarrah, Maya..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm" />
-        </div>
-        <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
-          <label class="block font-bold text-sm text-charcoal">2. My Warning Signs (when things start feeling heavy)</label>
-          <textarea id="sp-warning" rows="2" placeholder="e.g. Staying in my room, not sleeping, feeling angry or numb..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
-        </div>
-        <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
-          <label class="block font-bold text-sm text-charcoal">3. Healthy Ways I Self-Soothe (instead of bottling up or hurting)</label>
-          <textarea id="sp-coping" rows="2" placeholder="e.g. Music, walking on Country, fishing, drawing, deep breaths, cold water..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
-        </div>
-        <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
-          <label class="block font-bold text-sm text-charcoal">4. Safe Places I Can Go</label>
-          <textarea id="sp-places" rows="2" placeholder="e.g. Aunty's house, Youth Hub, beach, park, school wellbeing room..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
-        </div>
-        <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
-          <label class="block font-bold text-sm text-charcoal">5. My Safe Mob &amp; Adults I Trust</label>
-          <textarea id="sp-people" rows="2" placeholder="e.g. Aunty Sarah (04xx...), Uncle, Youth Worker, Elder..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
-        </div>
-        <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
-          <label class="block font-bold text-sm text-charcoal">6. What Makes My Spirit Strong &amp; Keeps Me Going</label>
-          <textarea id="sp-strength" rows="2" placeholder="e.g. My little siblings, footy, art, my culture, my dreams..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
-        </div>
-      </div>
+    </main>
+  </div>
 
-      <div class="no-print flex flex-wrap items-center gap-3 pt-2">
-        <button onclick="generateSafetySummary()" class="bg-eucalyptus text-white font-bold text-sm px-5 py-2.5 rounded-xl hover:opacity-90">
-          📄 Preview My Safety Plan
-        </button>
-        <button onclick="window.print()" class="bg-charcoal text-sand font-bold text-sm px-5 py-2.5 rounded-xl hover:opacity-90">
-          🖨️ Print / Save PDF
-        </button>
-        <button onclick="clearAllData()" class="bg-stone-200 text-charcoal font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-stone-300">
-          🧹 Clear Screen (Zero-Storage)
-        </button>
-      </div>
-
-      <div id="compiled-summary" class="hidden p-5 rounded-xl bg-sandDark border border-amber-900/20 space-y-2 text-sm text-charcoal"></div>
-    </section>
-
-    <!-- STEP 4: REGIONAL SUPPORT DIRECTORY -->
-    <section id="step-services" class="print-card bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-amber-900/10 space-y-4">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-eucalyptus">Step 4 • Reach Out Anytime</span>
-        <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">Support Services for Your Region</h2>
-      </div>
-      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-    </section>
-
-  </main>
+  <!-- DEDICATED 2-PAGE PRINTABLE SAFETY PLAN (Hidden on screen, shown cleanly on print/PDF) -->
+  <div id="print-report"></div>
 
   <script>
     const SEWB_DOMAINS = [
@@ -390,7 +411,6 @@
       { val: 5, label: 'All' }
     ];
 
-    // AUTHENTIC REGIONAL NARRATIVE VOICE (for low-literacy TTS narration)
     const REGIONAL_VOICE = {
       broome: {
         greeting: 'What now, whatkine! Welcome to your check-in. Nothing you tap here is saved online.',
@@ -513,6 +533,10 @@
       k10: Array(10).fill(1)
     };
 
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
     // === LOW-LITERACY TEXT-TO-SPEECH (AU VOICE) ===
     function speakText(text) {
       if (!('speechSynthesis' in window)) return;
@@ -560,9 +584,10 @@
 
     function getDistressLevel() {
       const total = state.k10.reduce((a, b) => a + b, 0);
-      if (total >= 30) return { key: 'high', total, label: 'High Distress' };
-      if (total >= 20) return { key: 'mod', total, label: 'Mild / Moderate Distress' };
-      return { key: 'low', total, label: 'Low Distress / Going Well' };
+      if (total >= 30) return { key: 'high', total, label: 'High Distress', badgeBg: '#F6DFD8', badgeFg: '#B54A2C', band: 'High Psychological Distress (30–50)' };
+      if (total >= 25) return { key: 'mod',  total, label: 'Moderate Distress', badgeBg: '#F4E3CE', badgeFg: '#9A4E0D', band: 'Moderate Psychological Distress (25–29)' };
+      if (total >= 20) return { key: 'mod',  total, label: 'Mild Distress', badgeBg: '#FEF3C7', badgeFg: '#92400E', band: 'Mild Psychological Distress (20–24)' };
+      return { key: 'low', total, label: 'Low Distress / Going Well', badgeBg: '#DCEBE5', badgeFg: '#2E5A4C', band: 'Likely to be Well (10–19)' };
     }
 
     function setMetaphor(m) {
@@ -609,7 +634,7 @@
                   <div class="text-xs text-earth">${d.desc}</div>
                 </div>
               </div>
-              <button type="button" onclick="speakText('${d.name}. ${d.desc}. Tap Deadly if strong, Alright for now if okay, or Need Support if heavy.')" class="no-print text-xs px-2 py-1 rounded-lg bg-white border border-stone-300" title="Listen">🔊</button>
+              <button type="button" onclick="speakText('${d.name}. ${d.desc}. Tap Deadly if strong, Alright for now if okay, or Need Support if heavy.')" class="text-xs px-2 py-1 rounded-lg bg-white border border-stone-300" title="Listen">🔊</button>
             </div>
             <div class="grid grid-cols-3 gap-1.5 pt-1">
               ${['strong', 'steady', 'care'].map(lvl => {
@@ -916,7 +941,7 @@
       document.getElementById('k10-list').innerHTML = K10_QUESTIONS.map((q, idx) => `
         <div class="p-3 rounded-xl bg-sand border border-amber-900/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div class="flex items-center gap-2 text-sm font-semibold text-charcoal">
-            <button type="button" onclick="speakText('Question ${idx + 1}. In the last four weeks, how often have you felt ${q.replace(/'/g, '')}')" class="no-print text-xs px-2 py-1 rounded-lg bg-white border border-stone-300" title="Read question">🔊</button>
+            <button type="button" onclick="speakText('Question ${idx + 1}. In the last four weeks, how often have you felt ${q.replace(/'/g, '')}')" class="text-xs px-2 py-1 rounded-lg bg-white border border-stone-300" title="Read question">🔊</button>
             <span>${idx + 1}. ${q}</span>
           </div>
           <div class="flex flex-wrap gap-1.5">
@@ -969,26 +994,207 @@
       `).join('');
     }
 
+    // === BUILD COLLATED 2-PAGE PRINT / PDF REPORT ===
+    function buildPrintReport() {
+      const dist = getDistressLevel();
+      const today = new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+      const name = escapeHtml(document.getElementById('sp-name').value.trim()) || 'Not provided';
+      const warning = escapeHtml(document.getElementById('sp-warning').value.trim()) || 'None entered yet';
+      const coping = escapeHtml(document.getElementById('sp-coping').value.trim()) || 'None entered yet';
+      const places = escapeHtml(document.getElementById('sp-places').value.trim()) || 'None entered yet';
+      const people = escapeHtml(document.getElementById('sp-people').value.trim()) || 'None entered yet';
+      const strength = escapeHtml(document.getElementById('sp-strength').value.trim()) || 'None entered yet';
+
+      const mInfo = METAPHOR_COPY[state.metaphor];
+      const svgInner = document.getElementById('sewb-wheel').innerHTML;
+
+      const labelMap = {
+        strong: { txt: '👍 Deadly', bg: '#DCEBE5', fg: '#153F2F' },
+        steady: { txt: '🙂 Alright', bg: '#F4E3CE', fg: '#5C340C' },
+        care:   { txt: '❤️‍🩹 Need Support', bg: '#F6DFD8', fg: '#68200D' }
+      };
+
+      const strongList = SEWB_DOMAINS.filter(d => state.sewb[d.id] === 'strong').map(d => `${d.emoji} ${d.name}`);
+      const careList = SEWB_DOMAINS.filter(d => state.sewb[d.id] === 'care').map(d => `${d.emoji} ${d.name}`);
+
+      const services = [...(SERVICES_BY_REGION[state.region] || []), ...SERVICES_BY_REGION.common];
+
+      const optLabels = { 1: 'None', 2: 'A little', 3: 'Some', 4: 'Most', 5: 'All' };
+      const k10Rows = K10_QUESTIONS.map((q, i) => `
+        <tr style="border-bottom: 1px solid #e5e7eb;">
+          <td style="padding: 3px 6px; font-size: 10px;">${i + 1}. ${q}</td>
+          <td style="padding: 3px 6px; font-size: 10px; font-weight: 700; text-align: right; white-space: nowrap;">${optLabels[state.k10[i]]} (${state.k10[i]}/5)</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('print-report').innerHTML = `
+        <!-- PAGE 1: SIMPLE OVERVIEW OF DISTRESS, STRESSORS & VISUAL SEWB -->
+        <div class="print-page print-page-break" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom: 2px solid #241F1C; padding-bottom: 10px; margin-bottom: 14px;">
+            <div>
+              <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #3A6B5C;">Page 1 of 2 • Personal Wellbeing Snapshot</div>
+              <h1 style="font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-weight: 700; margin: 2px 0 0 0;">SEWB Check-In &amp; Distress Overview</h1>
+            </div>
+            <div style="text-align:right; font-size: 10.5px; color: #594D46;">
+              <div><strong>Name:</strong> ${name}</div>
+              <div><strong>Date:</strong> ${today}</div>
+              <div><strong>Region:</strong> ${REGION_META[state.region].pill}</div>
+            </div>
+          </div>
+
+          <!-- Current Distress Banner -->
+          <div style="background:${dist.badgeBg}; color:${dist.badgeFg}; border:1.5px solid ${dist.badgeFg}; border-radius:10px; padding:10px 14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Current Distress Level (K10)</div>
+              <div style="font-size: 16px; font-weight: 700;">${dist.band}</div>
+            </div>
+            <div style="font-size: 22px; font-weight: 800;">${dist.total} / 50</div>
+          </div>
+
+          <!-- Visual SEWB Picture -->
+          <div style="border: 1px solid #d6ccc2; border-radius: 12px; padding: 12px; margin-bottom: 14px; text-align:center;">
+            <div style="font-size: 12px; font-weight: 700; color:#241F1C; margin-bottom: 4px;">${mInfo.title}</div>
+            <div style="font-size: 10px; color:#594D46; margin-bottom: 8px;">${mInfo.conflict}</div>
+            <svg viewBox="0 0 360 320" style="width: 100%; max-width: 340px; height: auto; margin: 0 auto; display:block;">${svgInner}</svg>
+          </div>
+
+          <!-- 7 SEWB Domain Summary -->
+          <div style="margin-bottom: 14px;">
+            <h2 style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #3A6B5C; margin-bottom: 6px;">My 7 Life Circles (SEWB)</h2>
+            <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 6px;">
+              ${SEWB_DOMAINS.map(d => {
+                const l = labelMap[state.sewb[d.id] || 'steady'];
+                return `
+                  <div style="border:1px solid #e5e0d8; border-radius:8px; padding:6px 10px; display:flex; justify-content:space-between; align-items:center; font-size:11px;">
+                    <span><strong>${d.emoji} ${d.name}</strong></span>
+                    <span style="background:${l.bg}; color:${l.fg}; font-weight:700; padding:2px 8px; border-radius:999px; font-size:9.5px;">${l.txt}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Quick Stressors & Strengths Box -->
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div style="background:#FAF5EE; border:1px solid #e5d8c8; border-radius:10px; padding:10px;">
+              <div style="font-size:11px; font-weight:700; color:#B54A2C; margin-bottom:4px;">Current Stressors / Warning Signs</div>
+              <div style="font-size:10.5px; color:#241F1C; white-space:pre-wrap;">${warning}</div>
+              ${careList.length ? `<div style="font-size:9.5px; color:#B54A2C; margin-top:6px;"><strong>Areas needing support:</strong> ${careList.join(', ')}</div>` : ''}
+            </div>
+            <div style="background:#F2F7F4; border:1px solid #cce0d4; border-radius:10px; padding:10px;">
+              <div style="font-size:11px; font-weight:700; color:#2E5A4C; margin-bottom:4px;">Protective Strengths Right Now</div>
+              <div style="font-size:10.5px; color:#241F1C;">${strongList.length ? strongList.join(', ') : 'Building support around me'}</div>
+              <div style="font-size:9.5px; color:#3A6B5C; margin-top:6px;">${mInfo.cope}</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 12px; font-size: 9px; color:#78716c; text-align:center;">
+            Zero-Storage Privacy: This document was generated locally in your browser. Nothing is stored online.
+          </div>
+        </div>
+
+        <!-- PAGE 2: CLINICAL CONTENT, SAFETY PLAN & SUPPORT SERVICES -->
+        <div class="print-page" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom: 2px solid #241F1C; padding-bottom: 8px; margin-bottom: 12px;">
+            <div>
+              <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #B54A2C;">Page 2 of 2 • Clinical Summary &amp; Safety Plan</div>
+              <h1 style="font-family: 'Fraunces', Georgia, serif; font-size: 20px; font-weight: 700; margin: 2px 0 0 0;">Cultural Safety Plan &amp; Clinical Notes</h1>
+            </div>
+            <div style="text-align:right; font-size: 10.5px; color: #594D46;">
+              <div><strong>Name:</strong> ${name}</div>
+              <div><strong>Date:</strong> ${today}</div>
+            </div>
+          </div>
+
+          <!-- Clinical K10 Item Breakdown -->
+          <div style="border: 1px solid #d6ccc2; border-radius: 10px; padding: 10px; margin-bottom: 12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <h2 style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; color:#241F1C; margin:0;">K10 Clinical Assessment Breakdown (Past 4 Weeks)</h2>
+              <span style="font-size: 11px; font-weight: 800; color:${dist.badgeFg};">Total: ${dist.total}/50 — ${dist.label}</span>
+            </div>
+            <table style="width:100%; border-collapse:collapse;">
+              ${k10Rows}
+            </table>
+          </div>
+
+          <!-- Personal Cultural Safety Plan -->
+          <div style="margin-bottom: 12px;">
+            <h2 style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; color:#3A6B5C; margin:0 0 6px 0;">My Personal Cultural Safety Plan</h2>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <div style="border:1px solid #e5e0d8; border-radius:8px; padding:8px; background:#FAF5EE;">
+                <div style="font-size:10px; font-weight:700; color:#B54A2C; margin-bottom:3px;">1. My Warning Signs &amp; Stressors</div>
+                <div style="font-size:10.5px; white-space:pre-wrap;">${warning}</div>
+              </div>
+              <div style="border:1px solid #e5e0d8; border-radius:8px; padding:8px; background:#FAF5EE;">
+                <div style="font-size:10px; font-weight:700; color:#2E5A4C; margin-bottom:3px;">2. Healthy Ways I Self-Soothe</div>
+                <div style="font-size:10.5px; white-space:pre-wrap;">${coping}</div>
+              </div>
+              <div style="border:1px solid #e5e0d8; border-radius:8px; padding:8px; background:#FAF5EE;">
+                <div style="font-size:10px; font-weight:700; color:#241F1C; margin-bottom:3px;">3. Safe Places I Can Go</div>
+                <div style="font-size:10.5px; white-space:pre-wrap;">${places}</div>
+              </div>
+              <div style="border:1px solid #e5e0d8; border-radius:8px; padding:8px; background:#FAF5EE;">
+                <div style="font-size:10px; font-weight:700; color:#241F1C; margin-bottom:3px;">4. My Safe Mob &amp; Trusted Adults</div>
+                <div style="font-size:10.5px; white-space:pre-wrap;">${people}</div>
+              </div>
+            </div>
+            <div style="border:1px solid #cce0d4; border-radius:8px; padding:8px; background:#F2F7F4; margin-top:8px;">
+              <div style="font-size:10px; font-weight:700; color:#2E5A4C; margin-bottom:3px;">5. What Makes My Spirit Strong &amp; Keeps Me Going</div>
+              <div style="font-size:10.5px; white-space:pre-wrap;">${strength}</div>
+            </div>
+          </div>
+
+          <!-- Crisis & Local Support Directory -->
+          <div style="border: 1.5px solid #B54A2C; border-radius: 10px; padding: 10px; background:#FFFDFB;">
+            <div style="font-size: 11px; font-weight: 800; color:#B54A2C; text-transform: uppercase; margin-bottom: 6px;">24/7 Crisis &amp; Regional Support Contacts (${REGION_META[state.region].pill})</div>
+            <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 6px; font-size: 10px;">
+              ${services.map(s => `
+                <div style="border:1px solid #f0e4dc; border-radius:6px; padding:5px 8px;">
+                  <div style="font-weight:700; color:#241F1C;">${s.name}</div>
+                  <div style="font-weight:800; color:#2E5A4C;">📞 ${s.phone}</div>
+                </div>
+              `).join('')}
+              <div style="border:1px solid #B54A2C; background:#F6DFD8; border-radius:6px; padding:5px 8px;">
+                <div style="font-weight:700; color:#B54A2C;">Emergency (Immediate Risk)</div>
+                <div style="font-weight:800; color:#B54A2C;">🚨 Call 000</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 10px; font-size: 9px; color:#594D46; display:flex; justify-content:space-between; border-top:1px dashed #d6ccc2; padding-top:8px;">
+            <span>Worker / Support Person Notes (optional): ______________________________</span>
+            <span>Review Date: ____ / ____ / 20____</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function printSafetyPlan() {
+      buildPrintReport();
+      window.print();
+    }
+
     function generateSafetySummary() {
       const total = state.k10.reduce((a, b) => a + b, 0);
-      const name = document.getElementById('sp-name').value || 'Not entered';
-      const warning = document.getElementById('sp-warning').value || '—';
-      const coping = document.getElementById('sp-coping').value || '—';
-      const places = document.getElementById('sp-places').value || '—';
-      const people = document.getElementById('sp-people').value || '—';
-      const strength = document.getElementById('sp-strength').value || '—';
+      const name = escapeHtml(document.getElementById('sp-name').value) || 'Not entered';
+      const warning = escapeHtml(document.getElementById('sp-warning').value) || '—';
+      const coping = escapeHtml(document.getElementById('sp-coping').value) || '—';
+      const places = escapeHtml(document.getElementById('sp-places').value) || '—';
+      const people = escapeHtml(document.getElementById('sp-people').value) || '—';
+      const strength = escapeHtml(document.getElementById('sp-strength').value) || '—';
 
       const box = document.getElementById('compiled-summary');
       box.classList.remove('hidden');
       box.innerHTML = `
         <h3 class="font-display font-bold text-lg text-charcoal">🛡️ Safety Plan Summary (${name})</h3>
         <p><strong>Region Theme:</strong> ${REGION_META[state.region].pill} | <strong>K10 Score:</strong> ${total}/50</p>
-        <p><strong>Warning Signs:</strong> ${warning}</p>
+        <p><strong>Warning Signs &amp; Stressors:</strong> ${warning}</p>
         <p><strong>Healthy Ways I Self-Soothe:</strong> ${coping}</p>
         <p><strong>Safe Places:</strong> ${places}</p>
         <p><strong>Safe Mob &amp; Adults:</strong> ${people}</p>
         <p><strong>What Keeps My Spirit Strong:</strong> ${strength}</p>
       `;
+      buildPrintReport();
     }
 
     function clearAllData() {
@@ -1001,6 +1207,8 @@
       renderK10();
       renderWheel();
     }
+
+    window.addEventListener('beforeprint', buildPrintReport);
 
     setRegionTheme('fnq');
     renderSEWB();

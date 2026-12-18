@@ -140,10 +140,17 @@
     </div>
   </div>
 
-  <!-- REGIONAL ACCENT BAR -->
+  <!-- REGIONAL ACCENT + VOICE NARRATION BAR -->
   <div class="no-print region-accent-bar text-white text-xs py-2 px-3 sm:px-6">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <span class="font-bold">🔐 Zero-Storage Privacy • Nothing saved online or in your browser</span>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="narrateFullOverview()" class="bg-white text-charcoal font-bold px-3 py-1 rounded-lg hover:opacity-90 flex items-center gap-1">
+          🔊 Read This Page To Me
+        </button>
+        <button type="button" onclick="stopNarration()" class="bg-black/30 text-white font-bold px-2.5 py-1 rounded-lg hover:bg-black/40">
+          ⏹ Stop Voice
+        </button>
+      </div>
       <span id="region-pill-label" class="font-semibold bg-black/20 px-3 py-0.5 rounded-full">🌴 Far North QLD Theme</span>
     </div>
   </div>
@@ -170,15 +177,15 @@
         <!-- REGIONAL THEME PICKER -->
         <div class="no-print bg-white/95 rounded-2xl p-3.5 border border-black/10 shadow-sm space-y-2 w-full md:w-auto min-w-[260px]">
           <label for="dialect-selector" class="block text-xs font-bold text-charcoal">
-            📍 Choose Your Region Theme:
+            📍 Choose Your Region Theme &amp; Voice:
           </label>
           <select id="dialect-selector" onchange="setRegionTheme(this.value)" class="w-full min-h-[44px] text-sm font-bold px-3 py-2 rounded-xl bg-charcoal text-sand border border-black/20 cursor-pointer">
-            <option value="broome">🌅 Broome / Kimberley (Beach &amp; Boab)</option>
-            <option value="kriol">🪃 Top End / NT (Crocs &amp; Rarrk Art)</option>
+            <option value="broome">🌅 Broome / Kimberley (Whatnow)</option>
+            <option value="kriol">🪃 Top End / NT (Kriol style)</option>
             <option value="tsv">⛰️ Townsville / NQ (Castle Hill)</option>
-            <option value="fnq" selected>🌴 FNQ (Rainforest &amp; Reef)</option>
-            <option value="tsi">🏝️ Torres Strait (Island &amp; Sea)</option>
-            <option value="standard">🌏 All First Nations Youth (Standard)</option>
+            <option value="fnq" selected>🌴 FNQ (Whichway)</option>
+            <option value="tsi">🏝️ Torres Strait (Yumplatok feel)</option>
+            <option value="standard">🌏 All First Nations Youth (Plain English)</option>
           </select>
           <p id="region-theme-note" class="text-[11px] text-earth">
             Currently showing: <strong>Rainforest &amp; Reef Spirit Tree</strong>
@@ -208,11 +215,9 @@
             Your Living Spirit Tree
           </h2>
         </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-earth">
-          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-eucalyptus inline-block"></span> 👍 Deadly</span>
-          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-ochre inline-block"></span> 🙂 Alright for now</span>
-          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-terracotta inline-block"></span> ❤️‍🩹 Need Support</span>
-        </div>
+        <button type="button" onclick="narrateStep1()" class="no-print self-start sm:self-auto bg-eucalyptusLight text-eucalyptus font-bold text-xs px-3 py-2 rounded-xl border border-eucalyptus/30 hover:opacity-90">
+          🔊 Listen to Step 1
+        </button>
       </div>
 
       <!-- METAPHOR SWITCHER -->
@@ -253,10 +258,15 @@
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-ochre">Step 2 • Past 4 Weeks</span>
           <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">K10 Yarning Check-In</h2>
-          <p class="text-xs sm:text-sm text-earth">In the last 4 weeks, how often have you felt this way? Your answers change the internal picture above.</p>
+          <p class="text-xs sm:text-sm text-earth">Tap 🔊 next to any question to hear it read out in your region's voice.</p>
         </div>
-        <div id="k10-score-pill" class="bg-sand border border-amber-900/15 px-4 py-2 rounded-xl text-sm font-bold text-charcoal">
-          Score: <span id="k10-total">10</span> / 50
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="narrateK10Intro()" class="no-print bg-ochreLight text-charcoal font-bold text-xs px-3 py-2 rounded-xl border border-ochre/40 hover:opacity-90">
+            🔊 Listen to Step 2
+          </button>
+          <div id="k10-score-pill" class="bg-sand border border-amber-900/15 px-4 py-2 rounded-xl text-sm font-bold text-charcoal">
+            Score: <span id="k10-total">10</span> / 50
+          </div>
         </div>
       </div>
 
@@ -266,10 +276,15 @@
 
     <!-- STEP 3: CULTURAL SAFETY PLAN -->
     <section id="step-safety" class="print-card bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-amber-900/10 space-y-6">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Step 3 • My Personal Plan</span>
-        <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">My Cultural Safety Plan</h2>
-        <p class="text-xs sm:text-sm text-earth">Fill in what helps you stay strong and safe. Nothing is saved online — use <strong>Print / Save PDF</strong> to keep a copy.</p>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Step 3 • My Personal Plan</span>
+          <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">My Cultural Safety Plan</h2>
+          <p class="text-xs sm:text-sm text-earth">Fill in what helps you stay strong and safe. Nothing is saved online — use <strong>Print / Save PDF</strong> to keep a copy.</p>
+        </div>
+        <button type="button" onclick="narrateSafetyPlan()" class="no-print self-start sm:self-auto bg-terracottaLight text-terracotta font-bold text-xs px-3 py-2 rounded-xl border border-terracotta/40 hover:opacity-90">
+          🔊 Listen to Step 3
+        </button>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -328,7 +343,7 @@
   <script>
     const SEWB_DOMAINS = [
       { id: 'body', emoji: '🏃🏽', name: 'Body', desc: 'Sleep, tucker & strong energy', soothe: 'Move gently, drink cold water, or have a feed to calm your nervous system.' },
-      { id: 'mind', emoji: '🧠', name: 'Mind & Feelings', desc: 'Thoughts, worries & staying steady', soothe: 'Notice the warning signs early (interoception) and name what hurts instead of bottling it up.' },
+      { id: 'mind', emoji: '🧠', name: 'Mind & Feelings', desc: 'Thoughts, worries & staying steady', soothe: 'Notice the warning signs early and name what hurts instead of bottling it up.' },
       { id: 'family', emoji: '👨🏽‍👩🏽‍👧🏽‍👦🏽', name: 'Family & Mob', desc: 'Aunty, Uncle, parents, cousins & mob', soothe: 'Yarn with a safe Aunty, Uncle, or sibling so you aren’t carrying the weight alone.' },
       { id: 'community', emoji: '🏘️', name: 'Community & Mates', desc: 'School, footy, youth hub & mates', soothe: 'Drop into a youth hub, training, or text a safe mate instead of disappearing.' },
       { id: 'culture', emoji: '🪃', name: 'Culture & Pride', desc: 'Stories, language, art & identity', soothe: 'Use art, music, language, or stories from mob to steady yourself.' },
@@ -374,6 +389,46 @@
       { val: 4, label: 'Most' },
       { val: 5, label: 'All' }
     ];
+
+    // AUTHENTIC REGIONAL NARRATIVE VOICE (for low-literacy TTS narration)
+    const REGIONAL_VOICE = {
+      broome: {
+        greeting: 'What now, whatkine! Welcome to your check-in. Nothing you tap here is saved online.',
+        step1: 'Step one. Pick your picture: Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap how each part of your life is going — Deadly, Alright for now, or Need Support.',
+        k10Intro: 'Step two. Thinking about the last four weeks, tap how often you been feeling this way. You can press the speaker button next to each question to hear it out loud.',
+        safety: 'Step three. Your safety plan. You can write or yarn with someone you trust about your warning signs, healthy ways to calm down, safe places, and safe mob.'
+      },
+      kriol: {
+        greeting: 'Wanim, mob! Yu orait? Diswan na yu check-in. Nobodi can si or seibem diswan online.',
+        step1: 'Step wan. Pik yu piksa: Spirit Tree, Bush Garden, o Four Wheel Drive. Afta, tap hau yu filin — Deadly, Alright for now, o Need Support.',
+        k10Intro: 'Step tu. Tingkabat las foa wiks, tap hau yu bin filin. Press det spika baten if yu want mi ridim det kwestin.',
+        safety: 'Step tri. Yu seifti plen. Raytim o tok langa seif pipul hau yu kin kam daun an hu yu kin go langa wen tingz get hevi.'
+      },
+      tsv: {
+        greeting: 'Hey mob, how ya goin? Welcome to your safe check-in. Nothing here gets saved or shared online.',
+        step1: 'Step one. Choose your picture — Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap Deadly, Alright for now, or Need Support for each circle.',
+        k10Intro: 'Step two. Over the past four weeks, how often have you felt this way? Tap the speaker button anytime if you want a question read out.',
+        safety: 'Step three. Build your safety plan. Put down what helps you cool down, your safe spots around town, and the Aunty, Uncle, or mates you trust.'
+      },
+      fnq: {
+        greeting: 'Whichway! How you traveling today? Nothing you tap on this page gets saved online.',
+        step1: 'Step one. Pick the picture that makes sense to you: Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap Deadly, Alright for now, or Need Support.',
+        k10Intro: 'Step two. Thinking back over the last four weeks, tap how often things felt heavy. Tap the speaker button next to any question to hear it.',
+        safety: 'Step three. Your Cultural Safety Plan. Fill in what keeps you steady, where you feel safe, and who you can yarn with when times get rough.'
+      },
+      tsi: {
+        greeting: 'Wa, ya! You orait? Dis safe check-in jus for you. Nothing save online.',
+        step1: 'Step one. Choose your picture — Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap Deadly, Alright for now, or Need Support for each part of your life.',
+        k10Intro: 'Step two. Think about last four weeks. Tap how often you feel like that. Press speaker button if you want me to read it out.',
+        safety: 'Step three. Your Safety Plan. Write down what keeps your heart strong, safe places you can go, and safe family you can yarn with.'
+      },
+      standard: {
+        greeting: 'Welcome to your First Nations Youth check-in. Nothing you enter here is saved online.',
+        step1: 'Step one. Choose your picture: Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap how each part of your life feels today.',
+        k10Intro: 'Step two. Thinking about the past four weeks, tap how often you have felt each one. Tap the speaker button next to any question to hear it read aloud.',
+        safety: 'Step three. Your Cultural Safety Plan. Add your warning signs, healthy ways to calm down, safe places, and trusted people.'
+      }
+    };
 
     const SERVICES_BY_REGION = {
       common: [
@@ -426,7 +481,7 @@
         badge: '⛰️ Townsville & NQ Youth',
         pictureTitle: 'Your Spirit Tree with Castle Hill (Cudtheringa)',
         note: 'Currently showing: Iconic red granite slopes of Castle Hill behind your Spirit Tree.',
-        subtitle: 'Check in with yourself and your mob. Tap Deadly, Alright for now, or Need Support below.'
+        subtitle: 'Hey mob, how ya goin? Tap Deadly, Alright for now, or Need Support below.'
       },
       fnq: {
         pill: '🌴 Far North QLD Theme',
@@ -457,6 +512,51 @@
       sewb: { body: 'steady', mind: 'strong', family: 'strong', community: 'steady', culture: 'strong', country: 'steady', spirit: 'steady' },
       k10: Array(10).fill(1)
     };
+
+    // === LOW-LITERACY TEXT-TO-SPEECH (AU VOICE) ===
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-AU';
+      utter.rate = 0.9;
+      utter.pitch = 1.0;
+      const voices = window.speechSynthesis.getVoices();
+      const auVoice = voices.find(v => v.lang === 'en-AU' || v.lang.startsWith('en-AU'));
+      if (auVoice) utter.voice = auVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopNarration() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function narrateFullOverview() {
+      const rv = REGIONAL_VOICE[state.region] || REGIONAL_VOICE.standard;
+      const mInfo = METAPHOR_COPY[state.metaphor];
+      const dist = getDistressLevel();
+      const strong = SEWB_DOMAINS.filter(d => state.sewb[d.id] === 'strong').map(d => d.name).join(', ');
+      const extra = strong
+        ? ` Right now your score is ${dist.total} out of 50. Your strong parts are ${strong}.`
+        : ` Right now your score is ${dist.total} out of 50.`;
+      speakText(`${rv.greeting} ${rv.step1} ${mInfo.conflict} ${mInfo.cope} ${extra}`);
+    }
+
+    function narrateStep1() {
+      const rv = REGIONAL_VOICE[state.region] || REGIONAL_VOICE.standard;
+      const mInfo = METAPHOR_COPY[state.metaphor];
+      speakText(`${rv.step1} ${mInfo.conflict} ${mInfo.cope}`);
+    }
+
+    function narrateK10Intro() {
+      const rv = REGIONAL_VOICE[state.region] || REGIONAL_VOICE.standard;
+      speakText(rv.k10Intro);
+    }
+
+    function narrateSafetyPlan() {
+      const rv = REGIONAL_VOICE[state.region] || REGIONAL_VOICE.standard;
+      speakText(rv.safety);
+    }
 
     function getDistressLevel() {
       const total = state.k10.reduce((a, b) => a + b, 0);
@@ -501,12 +601,15 @@
         const cur = state.sewb[d.id] || 'steady';
         return `
           <div class="p-3.5 rounded-xl bg-sand border border-amber-900/10 flex flex-col justify-between gap-2.5">
-            <div class="flex items-center gap-2.5">
-              <span class="text-2xl">${d.emoji}</span>
-              <div>
-                <div class="font-bold text-sm sm:text-base text-charcoal">${d.name}</div>
-                <div class="text-xs text-earth">${d.desc}</div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl">${d.emoji}</span>
+                <div>
+                  <div class="font-bold text-sm sm:text-base text-charcoal">${d.name}</div>
+                  <div class="text-xs text-earth">${d.desc}</div>
+                </div>
               </div>
+              <button type="button" onclick="speakText('${d.name}. ${d.desc}. Tap Deadly if strong, Alright for now if okay, or Need Support if heavy.')" class="no-print text-xs px-2 py-1 rounded-lg bg-white border border-stone-300" title="Listen">🔊</button>
             </div>
             <div class="grid grid-cols-3 gap-1.5 pt-1">
               ${['strong', 'steady', 'care'].map(lvl => {
@@ -540,14 +643,12 @@
       `;
     }
 
-    // 1. SPIRIT TREE: Actually leans, cracks, tangles & drops leaves under distress; strong domains stay lush green shoots / anchor roots
     function buildRegionalTreeSVG(dist) {
       const r = state.region;
       const s = state.sewb;
       const isHigh = dist.key === 'high';
       const isMod = dist.key === 'mod';
 
-      // Regional backdrop (stays intact, just shifts mood)
       let bg = '';
       if (r === 'broome') {
         bg = `
@@ -578,7 +679,6 @@
         `;
       }
 
-      // Trunk physically leans & shows internal split/crack under distress
       const lean = isHigh ? 'rotate(-9 180 212)' : isMod ? 'rotate(-4 180 212)' : '';
       const trunkShape = r === 'broome'
         ? `<path d="M132 216 C122 178, 128 140, 158 118 L128 96 L136 88 L168 106 L178 66 L186 66 L194 106 L226 88 L234 96 L204 118 C234 140, 240 180, 228 216 Z" fill="#7D6250" stroke="#423127" stroke-width="2.2"/>`
@@ -588,7 +688,6 @@
         ? `<path d="M180 128 L174 148 L184 166 L176 190" fill="none" stroke="#241F1C" stroke-width="${isHigh ? 3 : 2}" stroke-linecap="round"/>`
         : '';
 
-      // Canopy: withered bare branches if not strong; lush green if strong!
       const branch = (cx, cy, id, rx, ry) => {
         if (s[id] === 'strong') {
           return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#2E6F52" stroke="#1A4230" stroke-width="1.8"/>`;
@@ -599,19 +698,16 @@
         return `<ellipse cx="${cx}" cy="${cy}" rx="${rx-4}" ry="${ry-4}" fill="#8A824F" stroke="#544E2D" stroke-width="1.5"/>`;
       };
 
-      // Cracked ground when distressed
       const groundCracks = isHigh
         ? `<path d="M18 232 L54 242 L72 234 M276 236 L308 244 L340 232 M122 252 L144 268 L138 286" fill="none" stroke="#3E2A1E" stroke-width="2" opacity="0.65"/>`
         : '';
 
-      // Fallen leaves under the tree
       const fallen = (isHigh || isMod)
         ? `<ellipse cx="118" cy="222" rx="6" ry="2.5" fill="#9E5B32" transform="rotate(14 118 222)"/>
            <ellipse cx="238" cy="228" rx="6" ry="2.5" fill="#8C4A32" transform="rotate(-18 238 228)"/>
            <ellipse cx="196" cy="218" rx="5" ry="2" fill="#A66E3E"/>`
         : '';
 
-      // Roots: thick & anchored if strong, thin/strained if struggling
       const rootCol = (id) => s[id] === 'strong' ? '#2E6F52' : '#4A3525';
       const rootW = (id) => s[id] === 'strong' ? 6 : 3;
 
@@ -639,7 +735,6 @@
       `;
     }
 
-    // 2. BUSH GARDEN: Shows internal overwhelm as tangled weeds, dry cracked clay & shrunken waterhole; strong domains sit in a cleared green patch
     function buildGardenSVG(dist) {
       const s = state.sewb;
       const isHigh = dist.key === 'high';
@@ -660,7 +755,6 @@
         { id: 'culture',   label: '🪃 Culture', x: 248, y: 264, bloom: '#D97724' }
       ];
 
-      // Tangled brambles / creeping weeds crowding the garden when overwhelmed
       const brambles = isHigh
         ? `<path d="M90 155 Q125 130 152 152 Q180 185 210 140 Q245 120 272 162" fill="none" stroke="#5E4633" stroke-width="3.5" stroke-linecap="round"/>
            <path d="M122 212 L114 190 M122 212 L134 194 M236 218 L226 196 M236 218 L248 198 M150 112 L144 96 M212 118 L222 100" stroke="#5E4633" stroke-width="2.5" stroke-linecap="round"/>
@@ -672,7 +766,6 @@
       const plants = plots.map(p => {
         const st = s[p.id] || 'steady';
         if (st === 'strong') {
-          // Clearly tended green patch + healthy standing bloom
           return `
             <circle cx="${p.x}" cy="${p.y-8}" r="26" fill="#D5EBDD" stroke="#2E6F52" stroke-width="1.5" stroke-dasharray="3 2"/>
             <line x1="${p.x}" y1="${p.y+2}" x2="${p.x}" y2="${p.y-18}" stroke="#1E4D37" stroke-width="3.5"/>
@@ -681,7 +774,6 @@
           `;
         }
         if (isHigh || st === 'care') {
-          // Drooping stem in dry soil
           return `
             <path d="M${p.x} ${p.y+4} Q${p.x-6} ${p.y-12} ${p.x+16} ${p.y-4}" fill="none" stroke="#6E5238" stroke-width="3" stroke-linecap="round"/>
             <ellipse cx="${p.x+17}" cy="${p.y-2}" rx="5" ry="2.5" fill="#9E6B43"/>
@@ -705,7 +797,6 @@
       `;
     }
 
-    // 3. 4WD TRIP: Literally shows fogged-up windscreen, bogged mud, popped bonnet & steam when overwhelmed; strong domains show clear glass / recovery gear
     function buildCarSVG(dist) {
       const s = state.sewb;
       const isHigh = dist.key === 'high';
@@ -716,14 +807,12 @@
       const bodyCol = isHigh ? '#6F584A' : isMod ? '#B87434' : '#3A6B5C';
       const tilt = isHigh ? 'rotate(4 180 185)' : '';
 
-      // Fogged-up windscreen represents racing/cloudy mind when distressed
       const winCol = isHigh ? '#CBD5E1' : '#FAF5EE';
       const winFog = (isHigh || isMod)
         ? `<line x1="184" y1="125" x2="202" y2="125" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
            <line x1="180" y1="133" x2="204" y2="133" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>`
         : '';
 
-      // Steam & popped bonnet when overheating/overwhelmed
       const bonnetAndSteam = isHigh
         ? `<line x1="216" y1="150" x2="274" y2="136" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
            <path d="M250 132 Q242 114 256 102 Q264 88 250 74" fill="none" stroke="#6B7280" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
@@ -732,12 +821,10 @@
           ? `<path d="M252 142 Q258 128 248 118" fill="none" stroke="#9CA3AF" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>`
           : '';
 
-      // Deep mud bogging the tyres when high distress
       const mud = isHigh
         ? `<ellipse cx="124" cy="206" rx="34" ry="10" fill="#5C3D28"/><ellipse cx="236" cy="206" rx="32" ry="9" fill="#5C3D28"/>`
         : '';
 
-      // Temperature / Overload Gauge in top-left corner
       const gaugeCol = isHigh ? '#DC2626' : isMod ? '#D97706' : '#16A34A';
       const gaugePct = isHigh ? 86 : isMod ? 58 : 26;
       const gaugeLabel = isHigh ? 'OVERHEATING' : isMod ? 'RUNNING WARM' : 'RUNNING COOL';
@@ -745,10 +832,8 @@
       return `
         <rect x="0" y="0" width="360" height="218" fill="${sky}"/>
         <rect x="0" y="218" width="360" height="102" fill="${track}"/>
-        <!-- Corrugated track lines -->
         <path d="${isHigh ? 'M0 222 L38 230 L76 218 L114 232 L152 218 L190 232 L228 218 L266 232 L304 218 L360 228' : 'M0 220 Q180 216 360 220'}" fill="none" stroke="#6E4A2E" stroke-width="4"/>
 
-        <!-- Internal Engine Temp Gauge -->
         <g transform="translate(14,14)">
           <rect x="0" y="0" width="112" height="26" rx="8" fill="#FFFFFF" stroke="#D6CCC2" stroke-width="1.5"/>
           <rect x="8" y="13" width="96" height="6" rx="3" fill="#E5E7EB"/>
@@ -830,7 +915,10 @@
     function renderK10() {
       document.getElementById('k10-list').innerHTML = K10_QUESTIONS.map((q, idx) => `
         <div class="p-3 rounded-xl bg-sand border border-amber-900/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div class="text-sm font-semibold text-charcoal">${idx + 1}. ${q}</div>
+          <div class="flex items-center gap-2 text-sm font-semibold text-charcoal">
+            <button type="button" onclick="speakText('Question ${idx + 1}. In the last four weeks, how often have you felt ${q.replace(/'/g, '')}')" class="no-print text-xs px-2 py-1 rounded-lg bg-white border border-stone-300" title="Read question">🔊</button>
+            <span>${idx + 1}. ${q}</span>
+          </div>
           <div class="flex flex-wrap gap-1.5">
             ${K10_OPTIONS.map(o => `
               <button onclick="setK10(${idx}, ${o.val})" class="text-xs font-bold px-2.5 py-1.5 rounded-lg border transition ${state.k10[idx] === o.val ? 'bg-charcoal text-sand border-charcoal' : 'bg-white text-charcoal border-stone-300 hover:bg-sandDark'}">${o.label}</button>
@@ -904,6 +992,7 @@
     }
 
     function clearAllData() {
+      stopNarration();
       state.k10 = Array(10).fill(1);
       ['sp-name', 'sp-warning', 'sp-coping', 'sp-places', 'sp-people', 'sp-strength'].forEach(id => {
         document.getElementById(id).value = '';

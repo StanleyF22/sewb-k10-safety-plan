@@ -203,7 +203,7 @@
     <section id="step-sewb" class="print-card bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-amber-900/10 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-eucalyptus">Step 1 • Your 7 Life Circles + K10 Weather</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-eucalyptus">Step 1 • Internal Conflict &amp; Healthy Self-Soothing</span>
           <h2 id="picture-title" class="text-xl sm:text-2xl font-display font-bold text-charcoal">
             Your Living Spirit Tree
           </h2>
@@ -238,8 +238,8 @@
         <svg id="sewb-wheel" viewBox="0 0 360 320" class="w-full h-auto max-h-[430px] mx-auto"></svg>
       </div>
 
-      <!-- COMBINED STRENGTHS-BASED INSIGHT BOX -->
-      <div id="strengths-guidance" class="max-w-3xl mx-auto rounded-2xl p-4 sm:p-5 bg-amber-50/90 border border-amber-400/50 text-sm text-charcoal space-y-2 shadow-xs"></div>
+      <!-- COMBINED INTERNAL CONFLICT + SELF-SOOTHING GUIDANCE BOX -->
+      <div id="strengths-guidance" class="max-w-3xl mx-auto rounded-2xl p-4 sm:p-5 bg-amber-50/90 border border-amber-400/50 text-sm text-charcoal space-y-2.5 shadow-xs"></div>
 
       <p id="metaphor-caption" class="text-sm text-center text-earth max-w-2xl mx-auto"></p>
 
@@ -283,8 +283,8 @@
           <textarea id="sp-warning" rows="2" placeholder="e.g. Staying in my room, not sleeping, feeling angry or numb..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
         </div>
         <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
-          <label class="block font-bold text-sm text-charcoal">3. Deadly Things That Help Me Calm Down (by myself)</label>
-          <textarea id="sp-coping" rows="2" placeholder="e.g. Music, walking on Country, fishing, drawing, deep breaths..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
+          <label class="block font-bold text-sm text-charcoal">3. Healthy Ways I Self-Soothe (instead of bottling up or hurting)</label>
+          <textarea id="sp-coping" rows="2" placeholder="e.g. Music, walking on Country, fishing, drawing, deep breaths, cold water..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
         </div>
         <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
           <label class="block font-bold text-sm text-charcoal">4. Safe Places I Can Go</label>
@@ -328,14 +328,32 @@
 
   <script>
     const SEWB_DOMAINS = [
-      { id: 'body', emoji: '🏃🏽', name: 'Body', desc: 'Sleep, tucker & strong energy', tip: 'your strong body gives you energy to walk, breathe, and reset.' },
-      { id: 'mind', emoji: '🧠', name: 'Mind & Feelings', desc: 'Thoughts, worries & staying steady', tip: 'your strong connection to mind and feelings gives you powerful interoception — helping you notice early when things feel heavy so you can reach out.' },
-      { id: 'family', emoji: '👨🏽‍👩🏽‍👧🏽‍👦🏽', name: 'Family & Mob', desc: 'Aunty, Uncle, parents, cousins & mob', tip: 'your supportive family and mob are right there — yarn with them and let them help carry the load.' },
-      { id: 'community', emoji: '🏘️', name: 'Community & Mates', desc: 'School, footy, youth hub & mates', tip: 'your mates, school, or youth hub are a safe anchor you can lean into.' },
-      { id: 'culture', emoji: '🪃', name: 'Culture & Pride', desc: 'Stories, language, art & identity', tip: 'your culture, art, and stories are deep roots keeping you grounded.' },
-      { id: 'country', emoji: '🌿', name: 'Country', desc: 'Land, saltwater, river & bush', tip: 'spending time on Country, water, or bush can help steady your spirit.' },
-      { id: 'spirit', emoji: '✨', name: 'Spirit & Old People', desc: 'Inner peace & ancestors watching over', tip: 'your spirit and Old People are guiding and protecting you through this storm.' }
+      { id: 'body', emoji: '🏃🏽', name: 'Body', desc: 'Sleep, tucker & strong energy', soothe: 'Move your body gently, grab water or a feed, or splash cold water on your face instead of shutting down.' },
+      { id: 'mind', emoji: '🧠', name: 'Mind & Feelings', desc: 'Thoughts, worries & staying steady', soothe: 'Notice the warning signs early (interoception) and name the feeling out loud instead of bottling it up.' },
+      { id: 'family', emoji: '👨🏽‍👩🏽‍👧🏽‍👦🏽', name: 'Family & Mob', desc: 'Aunty, Uncle, parents, cousins & mob', soothe: 'Reach out to a trusted Aunty, Uncle, or sibling to share the load instead of carrying it alone.' },
+      { id: 'community', emoji: '🏘️', name: 'Community & Mates', desc: 'School, footy, youth hub & mates', soothe: 'Drop into the youth hub, footy training, or text a safe mate instead of pulling away completely.' },
+      { id: 'culture', emoji: '🪃', name: 'Culture & Pride', desc: 'Stories, language, art & identity', soothe: 'Ground yourself with art, music, language, or stories from mob to steady the storm inside.' },
+      { id: 'country', emoji: '🌿', name: 'Country', desc: 'Land, saltwater, river & bush', soothe: 'Get outside—shoes off on dirt/sand, watch the water or clouds—to reset your nervous system.' },
+      { id: 'spirit', emoji: '✨', name: 'Spirit & Old People', desc: 'Inner peace & ancestors watching over', soothe: 'Take 5 slow breaths and remind yourself your Old People are walking with you through hard moments.' }
     ];
+
+    const METAPHOR_COPY = {
+      tree: {
+        title: 'Internal Conflict: Wind vs. Deep Roots',
+        conflict: 'When distress is high, heavy feelings can blow like strong wind—making you feel pulled in two directions or wanting to freeze/shut down.',
+        cope: 'Instead of letting the wind break you, lean into the green shoots and glowing sparks—your strong roots let you bend, breathe, and stay grounded.'
+      },
+      garden: {
+        title: 'Internal Conflict: Weeds vs. Tending',
+        conflict: 'When life feels overwhelming, worries grow like weeds and it can feel easier to stop caring or avoid everything.',
+        cope: 'Instead of abandoning the garden, focus on the flowers still alive in the sunlight—small acts of self-soothing water the soil one bit at a time.'
+      },
+      car: {
+        title: 'Internal Conflict: Red-Lining vs. Pulling Over',
+        conflict: 'When stress builds up, it can feel like pushing a 4WD hard with the warning light flashing—trying to numb out or ignore the smoke until burnout.',
+        cope: 'Instead of forcing the engine to keep going, pull over safely, cool down, and use your UHF radio / toolkit (your strengths) to call mob for a hand.'
+      }
+    };
 
     const K10_QUESTIONS = [
       'Tired out for no good reason?',
@@ -523,7 +541,6 @@
       `;
     }
 
-    // METAPHOR 1 (GARDEN): Sun ray shining onto the thriving flower
     function sunRaySvg(x, y) {
       return `
         <g pointer-events="none">
@@ -533,7 +550,6 @@
       `;
     }
 
-    // METAPHOR 2 (SPIRIT TREE): Living firefly sparks & green shoot glow around strong branches/roots
     function fireflySparksSvg(x, y) {
       return `
         <g pointer-events="none">
@@ -546,7 +562,6 @@
       `;
     }
 
-    // METAPHOR 3 (4WD TRIP): Pulsing signal / rescue beacon rings radiating from working gear
     function beaconSignalSvg(x, y) {
       return `
         <g pointer-events="none">
@@ -647,7 +662,11 @@
 
       const leafCol = (id) => s[id] === 'strong' ? '#2F5E4E' : (isStorm || s[id] === 'care') ? '#8C4A32' : '#6E8B4E';
 
-      // Spirit Tree uses LIVING FIREFLY SPARKS on strong branches/roots during a storm
+      // Wind gusts to represent internal conflict / pressure pulling at the tree
+      const windLines = isStorm
+        ? `<path d="M22 108 Q55 102 82 112 M14 134 Q48 128 74 138 M280 120 Q312 114 344 124" fill="none" stroke="#E5E7EB" stroke-width="2" stroke-linecap="round" opacity="0.7"/>`
+        : '';
+
       const sparks = isStorm
         ? nodes.filter(n => s[n.id] === 'strong').map(n => fireflySparksSvg(n.x, n.y)).join('')
         : '';
@@ -663,6 +682,7 @@
         <ellipse cx="96" cy="88" rx="40" ry="24" fill="${leafCol('family')}" stroke="#1F3A2F" stroke-width="1.5"/>
         <ellipse cx="264" cy="88" rx="40" ry="24" fill="${leafCol('community')}" stroke="#1F3A2F" stroke-width="1.5"/>
         ${skyOverlay(dist)}
+        ${windLines}
         ${sparks}
         ${pills}
       `;
@@ -684,7 +704,11 @@
         { id: 'culture',   label: 'Culture',   emoji: '🪃', x: 252, y: 266, bloom: '#D97724' }
       ];
 
-      // Bush Garden uses SUN RAYS shining onto living flowers during a storm
+      // Tangled weeds showing internal conflict / urge to neglect or avoid
+      const weeds = isStorm
+        ? `<path d="M126 198 L120 178 M126 198 L134 180 M234 198 L228 176 M234 198 L242 182 M156 248 L150 230 M204 248 L212 230" stroke="#6B4F35" stroke-width="2.5" stroke-linecap="round"/>`
+        : '';
+
       const rays = isStorm
         ? plots.filter(p => s[p.id] === 'strong').map(p => sunRaySvg(p.x, p.y - 6)).join('')
         : '';
@@ -712,7 +736,8 @@
         <rect x="0" y="0" width="360" height="320" fill="${isHigh ? '#D6CFC7' : '#FAF5EE'}"/>
         <circle cx="180" cy="158" r="136" fill="${soil}" stroke="#7A5E45" stroke-width="1.5" stroke-dasharray="5 4"/>
         <circle cx="180" cy="158" r="36" fill="${water}" stroke="#3A6B5C" stroke-width="2.5"/>
-        <text x="180" y="160" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FAF5EE">${isHigh ? 'DRY / STORM' : 'WATERHOLE'}</text>
+        <text x="180" y="160" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FAF5EE">${isHigh ? 'WEEDS / DRY' : 'WATERHOLE'}</text>
+        ${weeds}
         ${skyOverlay(dist)}
         ${rays}
         ${plants}
@@ -730,11 +755,10 @@
         { id: 'culture',   x: 70,  y: 46,  emoji: '🪃', label: 'Map: Culture' },
         { id: 'community', x: 180, y: 36,  emoji: '📡', label: 'UHF: Mob' },
         { id: 'spirit',    x: 290, y: 62,  emoji: '🔦', label: 'Lights: Spirit' },
-        { id: 'body',      x: 180, y: 248, emoji: '⛽', label: isHigh ? 'Engine: Fix' : 'Engine: Body' },
+        { id: 'body',      x: 180, y: 248, emoji: '⛽', label: isHigh ? 'Pull Over & Rest' : 'Engine: Body' },
         { id: 'country',   x: 180, y: 286, emoji: '🛤️', label: 'Track: Country' }
       ];
 
-      // 4WD uses WORKING BEACON / UHF SIGNAL RINGS radiating from strong gear
       const beacons = isStorm
         ? nodes.filter(n => s[n.id] === 'strong').map(n => beaconSignalSvg(n.x, n.y)).join('')
         : '';
@@ -742,7 +766,8 @@
       const smoke = isHigh
         ? `<circle cx="252" cy="130" r="10" fill="#4B5563" opacity="0.8"/>
            <circle cx="240" cy="112" r="13" fill="#6B7280" opacity="0.7"/>
-           <line x1="216" y1="150" x2="274" y2="138" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>`
+           <line x1="216" y1="150" x2="274" y2="138" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+           <circle cx="205" cy="164" r="6" fill="#EF4444" stroke="#7F1D1D" stroke-width="1.5"/>`
         : '';
       const rearWheel = isHigh
         ? `<ellipse cx="122" cy="197" rx="25" ry="14" fill="#1F2937"/><circle cx="122" cy="195" r="8" fill="#9CA3AF"/>`
@@ -775,42 +800,39 @@
       else svg.innerHTML = buildRegionalTreeSVG(dist);
 
       const banner = document.getElementById('visual-distress-banner');
-      const metaphorHint = state.metaphor === 'garden'
-        ? 'Sun rays highlight your thriving flowers.'
-        : state.metaphor === 'car'
-          ? 'Beacon rings highlight your working gear.'
-          : 'Golden sparks highlight your strong living branches & roots.';
+      const mInfo = METAPHOR_COPY[state.metaphor];
 
       if (dist.key === 'high') {
         banner.className = 'max-w-3xl mx-auto rounded-xl px-4 py-2 text-xs sm:text-sm font-bold text-center bg-terracottaLight text-terracotta border border-terracotta';
-        banner.textContent = `Stormy Weather (K10: ${dist.total}/50) — ${metaphorHint}`;
+        banner.textContent = `Internal Conflict High (K10: ${dist.total}/50) — ${mInfo.title}`;
       } else if (dist.key === 'mod') {
         banner.className = 'max-w-3xl mx-auto rounded-xl px-4 py-2 text-xs sm:text-sm font-bold text-center bg-ochreLight text-charcoal border border-ochre';
-        banner.textContent = `Cloudy Weather (K10: ${dist.total}/50) — ${metaphorHint}`;
+        banner.textContent = `Internal Conflict Building (K10: ${dist.total}/50) — ${mInfo.title}`;
       } else {
         banner.className = 'max-w-3xl mx-auto rounded-xl px-4 py-2 text-xs sm:text-sm font-bold text-center bg-eucalyptusLight text-eucalyptus border border-eucalyptus/30';
-        banner.textContent = `Clear & Steady Weather (K10: ${dist.total}/50) — Going well!`;
+        banner.textContent = `Clear & Steady Inside (K10: ${dist.total}/50) — ${mInfo.title}`;
       }
 
       const strongDomains = SEWB_DOMAINS.filter(d => state.sewb[d.id] === 'strong');
       const box = document.getElementById('strengths-guidance');
       if ((dist.key === 'high' || dist.key === 'mod') && strongDomains.length > 0) {
         box.innerHTML = `
-          <div class="font-bold text-amber-900">💡 Drawing on Your Strengths Through the Storm:</div>
-          <p class="text-xs sm:text-sm text-earth">Even though your K10 shows things feel heavy right now (${dist.total}/50), you have <strong>${strongDomains.length} strong protective factor${strongDomains.length > 1 ? 's' : ''}</strong> lit up in your picture:</p>
-          <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1">
-            ${strongDomains.map(d => `<li><strong>${d.emoji} ${d.name}:</strong> ${d.tip}</li>`).join('')}
+          <div class="font-bold text-amber-900">💡 ${mInfo.title}</div>
+          <p class="text-xs sm:text-sm text-earth"><strong>What it feels like inside:</strong> ${mInfo.conflict}</p>
+          <p class="text-xs sm:text-sm text-earth"><strong>Healthy self-soothing using your strengths:</strong> ${mInfo.cope}</p>
+          <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1 pt-1">
+            ${strongDomains.map(d => `<li><strong>${d.emoji} ${d.name}:</strong> ${d.soothe}</li>`).join('')}
           </ul>
         `;
       } else if (dist.key === 'high' || dist.key === 'mod') {
         box.innerHTML = `
-          <div class="font-bold text-terracotta">❤️‍🩹 You Don't Have to Walk Through This Storm Alone</div>
-          <p class="text-xs sm:text-sm text-earth">Things feel really heavy right now (${dist.total}/50). Consider tapping <strong>13YARN (13 92 76)</strong> or <strong>Kids Helpline (1800 55 1800)</strong> for a free, confidential yarn anytime.</p>
+          <div class="font-bold text-terracotta">❤️‍🩹 ${mInfo.title}</div>
+          <p class="text-xs sm:text-sm text-earth">${mInfo.conflict} When it feels too heavy to self-soothe alone, tapping <strong>13YARN (13 92 76)</strong> or <strong>Kids Helpline (1800 55 1800)</strong> gives you a safe, free yarn anytime.</p>
         `;
       } else {
         box.innerHTML = `
-          <div class="font-bold text-eucalyptus">✨ Strong Foundations (${strongDomains.length}/7 Deadly)</div>
-          <p class="text-xs sm:text-sm text-earth">Your K10 score (${dist.total}/50) and strong SEWB circles show clear skies right now. Keep nurturing the things that keep your spirit strong!</p>
+          <div class="font-bold text-eucalyptus">✨ Steady Inside (${strongDomains.length}/7 Deadly)</div>
+          <p class="text-xs sm:text-sm text-earth">Your K10 score (${dist.total}/50) and strong SEWB circles show calm waters right now. Practicing your healthy self-soothing habits while things are calm makes them easier to reach for when storms come.</p>
         `;
       }
 
@@ -849,7 +871,7 @@
         fb.innerHTML = `<strong>Likely to be well (${total}/50):</strong> Keep doing the deadly things that keep your spirit strong!`;
       } else if (total <= 24) {
         fb.className = 'p-4 rounded-xl bg-ochreLight border border-ochre/40 text-sm text-charcoal';
-        fb.innerHTML = `<strong>Mild distress (${total}/50):</strong> Good time to draw on your protective factors above or yarn with mob.`;
+        fb.innerHTML = `<strong>Mild distress (${total}/50):</strong> Good time to draw on your healthy self-soothing tools above or yarn with mob.`;
       } else if (total <= 29) {
         fb.className = 'p-4 rounded-xl bg-ochreLight border border-terracotta/40 text-sm text-charcoal';
         fb.innerHTML = `<strong>Moderate distress (${total}/50):</strong> You don't have to carry this alone. Consider leaning on your safe person or calling 13YARN (13 92 76).`;
@@ -889,7 +911,7 @@
         <h3 class="font-display font-bold text-lg text-charcoal">🛡️ Safety Plan Summary (${name})</h3>
         <p><strong>Region Theme:</strong> ${REGION_META[state.region].pill} | <strong>K10 Score:</strong> ${total}/50</p>
         <p><strong>Warning Signs:</strong> ${warning}</p>
-        <p><strong>What Helps Me Calm Down:</strong> ${coping}</p>
+        <p><strong>Healthy Ways I Self-Soothe:</strong> ${coping}</p>
         <p><strong>Safe Places:</strong> ${places}</p>
         <p><strong>Safe Mob &amp; Adults:</strong> ${people}</p>
         <p><strong>What Keeps My Spirit Strong:</strong> ${strength}</p>

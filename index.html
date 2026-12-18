@@ -291,45 +291,22 @@
         <div id="k10-feedback" class="p-4 rounded-xl bg-eucalyptusLight border border-eucalyptus/30 text-sm text-charcoal"></div>
       </section>
 
-      <!-- STEP 3: CULTURAL SAFETY PLAN -->
+      <!-- STEP 3: CULTURAL SAFETY PLAN (VOICE + VISUAL SUGGESTION CHIPS) -->
       <section id="step-safety" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-amber-900/10 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Step 3 • My Personal Plan</span>
             <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">My Cultural Safety Plan</h2>
-            <p class="text-xs sm:text-sm text-earth">Fill in what helps you stay strong and safe. Nothing is saved online — use <strong>Print / Save 2-Page PDF</strong> to keep a copy.</p>
+            <p class="text-xs sm:text-sm text-earth">No need to type if it's hard — tap the <strong>picture buttons</strong> or press <strong>🎙️ Speak</strong> to talk your answers in.</p>
           </div>
           <button type="button" onclick="narrateSafetyPlan()" class="self-start sm:self-auto bg-terracottaLight text-terracotta font-bold text-xs px-3 py-2 rounded-xl border border-terracotta/40 hover:opacity-90">
             🔊 Listen to Step 3
           </button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
-            <label class="block font-bold text-sm text-charcoal">1. My Name / Preferred Name (optional)</label>
-            <input id="sp-name" type="text" placeholder="e.g. Jarrah, Maya..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm" />
-          </div>
-          <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
-            <label class="block font-bold text-sm text-charcoal">2. My Warning Signs &amp; Current Stressors</label>
-            <textarea id="sp-warning" rows="2" placeholder="e.g. Staying in my room, not sleeping, school stress, feeling angry or numb..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
-          </div>
-          <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
-            <label class="block font-bold text-sm text-charcoal">3. Healthy Ways I Self-Soothe (instead of bottling up or hurting)</label>
-            <textarea id="sp-coping" rows="2" placeholder="e.g. Music, walking on Country, fishing, drawing, deep breaths, cold water..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
-          </div>
-          <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
-            <label class="block font-bold text-sm text-charcoal">4. Safe Places I Can Go</label>
-            <textarea id="sp-places" rows="2" placeholder="e.g. Aunty's house, Youth Hub, beach, park, school wellbeing room..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
-          </div>
-          <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
-            <label class="block font-bold text-sm text-charcoal">5. My Safe Mob &amp; Adults I Trust</label>
-            <textarea id="sp-people" rows="2" placeholder="e.g. Aunty Sarah (04xx...), Uncle, Youth Worker, Elder..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
-          </div>
-          <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
-            <label class="block font-bold text-sm text-charcoal">6. What Makes My Spirit Strong &amp; Keeps Me Going</label>
-            <textarea id="sp-strength" rows="2" placeholder="e.g. My little siblings, footy, art, my culture, my dreams..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
-          </div>
-        </div>
+        <div id="sp-voice-status" class="hidden text-xs font-bold text-center py-2 px-3 rounded-xl bg-amber-100 text-amber-900 border border-amber-300"></div>
+
+        <div id="safety-plan-fields" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <button onclick="generateSafetySummary()" class="bg-eucalyptus text-white font-bold text-sm px-5 py-2.5 rounded-xl hover:opacity-90">
@@ -358,7 +335,7 @@
     </main>
   </div>
 
-  <!-- DEDICATED 2-PAGE PRINTABLE SAFETY PLAN (Hidden on screen, shown cleanly on print/PDF) -->
+  <!-- DEDICATED 2-PAGE PRINTABLE SAFETY PLAN -->
   <div id="print-report"></div>
 
   <script>
@@ -370,6 +347,58 @@
       { id: 'culture', emoji: '🪃', name: 'Culture & Pride', desc: 'Stories, language, art & identity', soothe: 'Use art, music, language, or stories from mob to steady yourself.' },
       { id: 'country', emoji: '🌿', name: 'Country', desc: 'Land, saltwater, river & bush', soothe: 'Step outside—bare feet on dirt or sand, watch the water or sky—to reset.' },
       { id: 'spirit', emoji: '✨', name: 'Spirit & Old People', desc: 'Inner peace & ancestors watching over', soothe: 'Take 5 slow breaths and know your Old People are backing you through this.' }
+    ];
+
+    // SAFETY PLAN FIELDS WITH VISUAL SUGGESTION CHIPS + VOICE TRANSCRIBE
+    const SAFETY_FIELDS = [
+      {
+        id: 'sp-name',
+        type: 'input',
+        label: '1. My Name / Preferred Name (optional)',
+        say: 'Your name, or the name you like to be called. You can leave this blank if you want.',
+        placeholder: 'e.g. Jarrah, Maya...',
+        chips: []
+      },
+      {
+        id: 'sp-warning',
+        type: 'textarea',
+        label: '2. My Warning Signs & Current Stressors',
+        say: 'What happens when things start getting heavy? Tap the pictures or press speak.',
+        placeholder: 'e.g. Staying in my room, not sleeping, school stress...',
+        chips: ['🛏️ Staying in bed', '😡 Getting angry fast', '😶 Feeling numb', '💔 Heart racing', '🙈 Pulling away from mob', '🌙 Can’t sleep']
+      },
+      {
+        id: 'sp-coping',
+        type: 'textarea',
+        label: '3. Healthy Ways I Self-Soothe',
+        say: 'What healthy things help you calm down when you feel heavy? Tap the pictures or press speak.',
+        placeholder: 'e.g. Music, walking on Country, cold water...',
+        chips: ['🎧 Music', '🌊 Beach / saltwater', '🚶🏽 Walk on Country', '🧊 Cold water on face', '🫁 5 slow breaths', '🎨 Drawing / art']
+      },
+      {
+        id: 'sp-places',
+        type: 'textarea',
+        label: '4. Safe Places I Can Go',
+        say: 'Where can you go to feel safe? Tap the pictures or press speak.',
+        placeholder: 'e.g. Aunty’s house, Youth Hub, park...',
+        chips: ['🏠 Aunty’s / Uncle’s house', '🏀 Youth Hub', '🏖️ Beach / river', '🏫 Wellbeing room', '🌳 Quiet park']
+      },
+      {
+        id: 'sp-people',
+        type: 'textarea',
+        label: '5. My Safe Mob & Trusted Adults',
+        say: 'Who are the safe people you can yarn with or call? Tap the pictures or press speak.',
+        placeholder: 'e.g. Aunty Sarah, Uncle, Youth Worker...',
+        chips: ['👩🏽 Aunty', '👨🏽 Uncle', '👵🏽 Elder / Nan / Pop', '🧑🏽 Youth Worker', '🩺 Clinic / Counsellor', '📞 13YARN (13 92 76)']
+      },
+      {
+        id: 'sp-strength',
+        type: 'textarea',
+        label: '6. What Makes My Spirit Strong & Keeps Me Going',
+        say: 'What matters to you and keeps your spirit strong? Tap the pictures or press speak.',
+        placeholder: 'e.g. My little siblings, footy, art, my culture...',
+        chips: ['👶🏽 Family / siblings', '🏈 Footy / sport', '🪃 My culture', '🎵 Music', '🐶 Pets / animals', '🌅 My future / dreams']
+      }
     ];
 
     const METAPHOR_COPY = {
@@ -416,37 +445,37 @@
         greeting: 'What now, whatkine! Welcome to your check-in. Nothing you tap here is saved online.',
         step1: 'Step one. Pick your picture: Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap how each part of your life is going — Deadly, Alright for now, or Need Support.',
         k10Intro: 'Step two. Thinking about the last four weeks, tap how often you been feeling this way. You can press the speaker button next to each question to hear it out loud.',
-        safety: 'Step three. Your safety plan. You can write or yarn with someone you trust about your warning signs, healthy ways to calm down, safe places, and safe mob.'
+        safety: 'Step three. Your safety plan. No need to type — you can tap the picture buttons or press Speak to talk your answers in.'
       },
       kriol: {
         greeting: 'Wanim, mob! Yu orait? Diswan na yu check-in. Nobodi can si or seibem diswan online.',
         step1: 'Step wan. Pik yu piksa: Spirit Tree, Bush Garden, o Four Wheel Drive. Afta, tap hau yu filin — Deadly, Alright for now, o Need Support.',
         k10Intro: 'Step tu. Tingkabat las foa wiks, tap hau yu bin filin. Press det spika baten if yu want mi ridim det kwestin.',
-        safety: 'Step tri. Yu seifti plen. Raytim o tok langa seif pipul hau yu kin kam daun an hu yu kin go langa wen tingz get hevi.'
+        safety: 'Step tri. Yu seifti plen. Yu kin tap det piksa baten dem o press Speak blanga tok yu ansa.'
       },
       tsv: {
         greeting: 'Hey mob, how ya goin? Welcome to your safe check-in. Nothing here gets saved or shared online.',
         step1: 'Step one. Choose your picture — Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap Deadly, Alright for now, or Need Support for each circle.',
         k10Intro: 'Step two. Over the past four weeks, how often have you felt this way? Tap the speaker button anytime if you want a question read out.',
-        safety: 'Step three. Build your safety plan. Put down what helps you cool down, your safe spots around town, and the Aunty, Uncle, or mates you trust.'
+        safety: 'Step three. Build your safety plan. Tap the picture buttons or press Speak to put your answers straight in.'
       },
       fnq: {
         greeting: 'Whichway! How you traveling today? Nothing you tap on this page gets saved online.',
         step1: 'Step one. Pick the picture that makes sense to you: Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap Deadly, Alright for now, or Need Support.',
         k10Intro: 'Step two. Thinking back over the last four weeks, tap how often things felt heavy. Tap the speaker button next to any question to hear it.',
-        safety: 'Step three. Your Cultural Safety Plan. Fill in what keeps you steady, where you feel safe, and who you can yarn with when times get rough.'
+        safety: 'Step three. Your Cultural Safety Plan. Tap any picture button or press Speak to talk straight into the boxes.'
       },
       tsi: {
         greeting: 'Wa, ya! You orait? Dis safe check-in jus for you. Nothing save online.',
         step1: 'Step one. Choose your picture — Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap Deadly, Alright for now, or Need Support for each part of your life.',
         k10Intro: 'Step two. Think about last four weeks. Tap how often you feel like that. Press speaker button if you want me to read it out.',
-        safety: 'Step three. Your Safety Plan. Write down what keeps your heart strong, safe places you can go, and safe family you can yarn with.'
+        safety: 'Step three. Your Safety Plan. Tap picture buttons or press Speak to talk your answers in.'
       },
       standard: {
         greeting: 'Welcome to your First Nations Youth check-in. Nothing you enter here is saved online.',
         step1: 'Step one. Choose your picture: Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap how each part of your life feels today.',
         k10Intro: 'Step two. Thinking about the past four weeks, tap how often you have felt each one. Tap the speaker button next to any question to hear it read aloud.',
-        safety: 'Step three. Your Cultural Safety Plan. Add your warning signs, healthy ways to calm down, safe places, and trusted people.'
+        safety: 'Step three. Your Cultural Safety Plan. Tap any picture suggestion chip or press Speak to dictate your answers.'
       }
     };
 
@@ -553,6 +582,101 @@
 
     function stopNarration() {
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    // === VOICE-TO-TEXT TRANSCRIPTION (MICROPHONE) ===
+    let activeRec = null;
+    function startDictation(fieldId, btnEl) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const statusEl = document.getElementById('sp-voice-status');
+      if (!SR) {
+        statusEl.classList.remove('hidden');
+        statusEl.textContent = 'Voice typing is not supported on this browser — you can still tap the picture buttons below or type.';
+        return;
+      }
+      if (activeRec) {
+        try { activeRec.stop(); } catch (_) {}
+        activeRec = null;
+      }
+      stopNarration();
+      const rec = new SR();
+      rec.lang = 'en-AU';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      activeRec = rec;
+
+      const origText = btnEl.textContent;
+      btnEl.textContent = '🔴 Listening...';
+      statusEl.classList.remove('hidden');
+      statusEl.textContent = '🎙️ Listening... speak clearly into your device.';
+
+      rec.onresult = (e) => {
+        const transcript = (e.results[0] && e.results[0][0] ? e.results[0][0].transcript : '').trim();
+        if (transcript) {
+          const el = document.getElementById(fieldId);
+          if (el) {
+            if (el.tagName === 'INPUT') el.value = transcript;
+            else el.value = el.value.trim() ? `${el.value.trim()}, ${transcript}` : transcript;
+          }
+          statusEl.textContent = `✅ Added: "${transcript}"`;
+        }
+      };
+      rec.onerror = () => {
+        statusEl.textContent = 'Could not hear audio — please check microphone permission or tap a picture button.';
+      };
+      rec.onend = () => {
+        btnEl.textContent = origText;
+        activeRec = null;
+      };
+      rec.start();
+    }
+
+    // === ONE-TAP VISUAL SUGGESTION CHIPS ===
+    function toggleChip(fieldId, chipText) {
+      const el = document.getElementById(fieldId);
+      if (!el) return;
+      const current = el.value.trim();
+      const items = current ? current.split(',').map(s => s.trim()).filter(Boolean) : [];
+      const idx = items.indexOf(chipText);
+      if (idx >= 0) {
+        items.splice(idx, 1);
+      } else {
+        items.push(chipText);
+      }
+      el.value = items.join(', ');
+    }
+
+    function renderSafetyFields() {
+      const container = document.getElementById('safety-plan-fields');
+      container.innerHTML = SAFETY_FIELDS.map(f => {
+        const fieldHtml = f.type === 'input'
+          ? `<input id="${f.id}" type="text" placeholder="${escapeHtml(f.placeholder)}" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm" />`
+          : `<textarea id="${f.id}" rows="2" placeholder="${escapeHtml(f.placeholder)}" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>`;
+
+        const chipsHtml = f.chips.length
+          ? `<div class="flex flex-wrap gap-1.5 pt-1">
+               ${f.chips.map(c => `
+                 <button type="button" onclick="toggleChip('${f.id}', '${c.replace(/'/g, "\\'")}')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-full bg-white border border-amber-900/20 text-charcoal hover:bg-eucalyptusLight hover:border-eucalyptus transition">
+                   ${c}
+                 </button>
+               `).join('')}
+             </div>`
+          : '';
+
+        return `
+          <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <label for="${f.id}" class="block font-bold text-sm text-charcoal">${f.label}</label>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="speakText('${f.say.replace(/'/g, "\\'")}')" class="text-xs px-2 py-1 rounded-lg bg-white border border-stone-300" title="Listen">🔊</button>
+                <button type="button" onclick="startDictation('${f.id}', this)" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-eucalyptus text-white hover:opacity-90" title="Speak answer">🎙️ Speak</button>
+              </div>
+            </div>
+            ${fieldHtml}
+            ${chipsHtml}
+          </div>
+        `;
+      }).join('');
     }
 
     function narrateFullOverview() {
@@ -994,7 +1118,6 @@
       `).join('');
     }
 
-    // === BUILD COLLATED 2-PAGE PRINT / PDF REPORT ===
     function buildPrintReport() {
       const dist = getDistressLevel();
       const today = new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -1016,7 +1139,6 @@
 
       const strongList = SEWB_DOMAINS.filter(d => state.sewb[d.id] === 'strong').map(d => `${d.emoji} ${d.name}`);
       const careList = SEWB_DOMAINS.filter(d => state.sewb[d.id] === 'care').map(d => `${d.emoji} ${d.name}`);
-
       const services = [...(SERVICES_BY_REGION[state.region] || []), ...SERVICES_BY_REGION.common];
 
       const optLabels = { 1: 'None', 2: 'A little', 3: 'Some', 4: 'Most', 5: 'All' };
@@ -1028,7 +1150,6 @@
       `).join('');
 
       document.getElementById('print-report').innerHTML = `
-        <!-- PAGE 1: SIMPLE OVERVIEW OF DISTRESS, STRESSORS & VISUAL SEWB -->
         <div class="print-page print-page-break" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif;">
           <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom: 2px solid #241F1C; padding-bottom: 10px; margin-bottom: 14px;">
             <div>
@@ -1042,7 +1163,6 @@
             </div>
           </div>
 
-          <!-- Current Distress Banner -->
           <div style="background:${dist.badgeBg}; color:${dist.badgeFg}; border:1.5px solid ${dist.badgeFg}; border-radius:10px; padding:10px 14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
             <div>
               <div style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Current Distress Level (K10)</div>
@@ -1051,14 +1171,12 @@
             <div style="font-size: 22px; font-weight: 800;">${dist.total} / 50</div>
           </div>
 
-          <!-- Visual SEWB Picture -->
           <div style="border: 1px solid #d6ccc2; border-radius: 12px; padding: 12px; margin-bottom: 14px; text-align:center;">
             <div style="font-size: 12px; font-weight: 700; color:#241F1C; margin-bottom: 4px;">${mInfo.title}</div>
             <div style="font-size: 10px; color:#594D46; margin-bottom: 8px;">${mInfo.conflict}</div>
             <svg viewBox="0 0 360 320" style="width: 100%; max-width: 340px; height: auto; margin: 0 auto; display:block;">${svgInner}</svg>
           </div>
 
-          <!-- 7 SEWB Domain Summary -->
           <div style="margin-bottom: 14px;">
             <h2 style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #3A6B5C; margin-bottom: 6px;">My 7 Life Circles (SEWB)</h2>
             <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 6px;">
@@ -1074,7 +1192,6 @@
             </div>
           </div>
 
-          <!-- Quick Stressors & Strengths Box -->
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
             <div style="background:#FAF5EE; border:1px solid #e5d8c8; border-radius:10px; padding:10px;">
               <div style="font-size:11px; font-weight:700; color:#B54A2C; margin-bottom:4px;">Current Stressors / Warning Signs</div>
@@ -1093,7 +1210,6 @@
           </div>
         </div>
 
-        <!-- PAGE 2: CLINICAL CONTENT, SAFETY PLAN & SUPPORT SERVICES -->
         <div class="print-page" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif;">
           <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom: 2px solid #241F1C; padding-bottom: 8px; margin-bottom: 12px;">
             <div>
@@ -1106,7 +1222,6 @@
             </div>
           </div>
 
-          <!-- Clinical K10 Item Breakdown -->
           <div style="border: 1px solid #d6ccc2; border-radius: 10px; padding: 10px; margin-bottom: 12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
               <h2 style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; color:#241F1C; margin:0;">K10 Clinical Assessment Breakdown (Past 4 Weeks)</h2>
@@ -1117,7 +1232,6 @@
             </table>
           </div>
 
-          <!-- Personal Cultural Safety Plan -->
           <div style="margin-bottom: 12px;">
             <h2 style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; color:#3A6B5C; margin:0 0 6px 0;">My Personal Cultural Safety Plan</h2>
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px;">
@@ -1144,7 +1258,6 @@
             </div>
           </div>
 
-          <!-- Crisis & Local Support Directory -->
           <div style="border: 1.5px solid #B54A2C; border-radius: 10px; padding: 10px; background:#FFFDFB;">
             <div style="font-size: 11px; font-weight: 800; color:#B54A2C; text-transform: uppercase; margin-bottom: 6px;">24/7 Crisis &amp; Regional Support Contacts (${REGION_META[state.region].pill})</div>
             <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 6px; font-size: 10px;">
@@ -1199,10 +1312,16 @@
 
     function clearAllData() {
       stopNarration();
+      if (activeRec) {
+        try { activeRec.stop(); } catch (_) {}
+        activeRec = null;
+      }
       state.k10 = Array(10).fill(1);
-      ['sp-name', 'sp-warning', 'sp-coping', 'sp-places', 'sp-people', 'sp-strength'].forEach(id => {
-        document.getElementById(id).value = '';
+      SAFETY_FIELDS.forEach(f => {
+        const el = document.getElementById(f.id);
+        if (el) el.value = '';
       });
+      document.getElementById('sp-voice-status').classList.add('hidden');
       document.getElementById('compiled-summary').classList.add('hidden');
       renderK10();
       renderWheel();
@@ -1213,6 +1332,7 @@
     setRegionTheme('fnq');
     renderSEWB();
     renderK10();
+    renderSafetyFields();
   </script>
 </body>
 </html>

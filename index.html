@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none';" />
   <title>First Nations Youth SEWB Check-In (K10) &amp; Cultural Safety Plan</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,7 +178,7 @@
       </div>
     </div>
 
-    <!-- REGIONAL ACCENT + VOICE NARRATION BAR -->
+    <!-- REGIONAL ACCENT + NATURAL VOICE NARRATOR BAR -->
     <div class="region-accent-bar text-white text-xs py-2 px-3 sm:px-6">
       <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
@@ -188,6 +188,20 @@
           <button type="button" onclick="stopNarration()" class="bg-black/30 text-white font-bold px-2.5 py-1 rounded-lg hover:bg-black/40">
             ⏹ Stop Voice
           </button>
+          <label class="flex items-center gap-1 bg-black/20 px-2 py-0.5 rounded-lg">
+            <span>🎙️</span>
+            <select id="narrator-voice-select" onchange="onVoiceSelect(this.value)" class="bg-transparent text-white font-semibold text-xs outline-none max-w-[170px] cursor-pointer">
+              <option value="" class="text-charcoal">Auto Australian Voice</option>
+            </select>
+          </label>
+          <label class="flex items-center gap-1 bg-black/20 px-2 py-0.5 rounded-lg">
+            <span>Pace:</span>
+            <select id="narrator-rate-select" onchange="narratorState.rate = parseFloat(this.value)" class="bg-transparent text-white font-semibold text-xs outline-none cursor-pointer">
+              <option value="0.82" class="text-charcoal">Gentle</option>
+              <option value="0.90" class="text-charcoal" selected>Natural</option>
+              <option value="1.00" class="text-charcoal">Normal</option>
+            </select>
+          </label>
         </div>
         <span id="region-pill-label" class="font-semibold bg-black/20 px-3 py-0.5 rounded-full">🌴 Far North QLD Theme</span>
       </div>
@@ -462,38 +476,38 @@
 
     const REGIONAL_VOICE = {
       broome: {
-        greeting: 'What now, whatkine! Welcome to your check-in. Nothing you tap here is saved online.',
-        step1: 'Step one. Pick your picture: Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap how each part of your life is going — Deadly, Alright for now, or Need Support.',
-        k10Intro: 'Step two. Thinking about the last four weeks, tap how often you been feeling this way. You can press the speaker button next to each question to hear it out loud.',
-        safety: 'Step three. Your safety plan. No need to type — you can tap the picture buttons or press Speak to talk your answers in.'
+        greeting: 'What now, whatkine. Welcome to your check-in. Take your time — nothing you tap here is saved online.',
+        step1: 'Step one. Pick the picture that fits you best — Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap how each part of your life is going — Deadly, Alright for now, or Need Support.',
+        k10Intro: 'Step two. Thinking back over the last four weeks, tap how often you been feeling this way. Press the speaker button anytime if you want a question read out loud.',
+        safety: 'Step three. Your safety plan. No need to type if you don’t feel like it — tap the picture buttons or press Speak to talk your answers in.'
       },
       kriol: {
-        greeting: 'Wanim, mob! Yu orait? Diswan na yu check-in. Nobodi can si or seibem diswan online.',
-        step1: 'Step wan. Pik yu piksa: Spirit Tree, Bush Garden, o Four Wheel Drive. Afta, tap hau yu filin — Deadly, Alright for now, o Need Support.',
-        k10Intro: 'Step tu. Tingkabat las foa wiks, tap hau yu bin filin. Press det spika baten if yu want mi ridim det kwestin.',
+        greeting: 'Wanim, mob. Yu orait? Diswan na yu check-in. Take yu time — nobodi can si or seibem diswan online.',
+        step1: 'Step wan. Pik det piksa bla yu — Spirit Tree, Bush Garden, o Four Wheel Drive. Afta, tap hau yu filin — Deadly, Alright for now, o Need Support.',
+        k10Intro: 'Step tu. Tingkabat las foa wiks, tap hau yu bin filin. Press det spika baten enitaim if yu want mi ridim det kwestin.',
         safety: 'Step tri. Yu seifti plen. Yu kin tap det piksa baten dem o press Speak blanga tok yu ansa.'
       },
       tsv: {
-        greeting: 'Hey mob, how ya goin? Welcome to your safe check-in. Nothing here gets saved or shared online.',
+        greeting: 'Hey mob, how ya goin. Welcome to your safe check-in. Take your time — nothing here gets saved or shared online.',
         step1: 'Step one. Choose your picture — Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap Deadly, Alright for now, or Need Support for each circle.',
         k10Intro: 'Step two. Over the past four weeks, how often have you felt this way? Tap the speaker button anytime if you want a question read out.',
         safety: 'Step three. Build your safety plan. Tap the picture buttons or press Speak to put your answers straight in.'
       },
       fnq: {
-        greeting: 'Whichway! How you traveling today? Nothing you tap on this page gets saved online.',
-        step1: 'Step one. Pick the picture that makes sense to you: Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap Deadly, Alright for now, or Need Support.',
+        greeting: 'Whichway. How you traveling today? Take your time — nothing you tap on this page gets saved online.',
+        step1: 'Step one. Pick the picture that makes sense to you — Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap Deadly, Alright for now, or Need Support.',
         k10Intro: 'Step two. Thinking back over the last four weeks, tap how often things felt heavy. Tap the speaker button next to any question to hear it.',
         safety: 'Step three. Your Cultural Safety Plan. Tap any picture button or press Speak to talk straight into the boxes.'
       },
       tsi: {
-        greeting: 'Wa, ya! You orait? Dis safe check-in jus for you. Nothing save online.',
+        greeting: 'Wa, ya. You orait? Dis safe check-in jus for you. Take your time — nothing save online.',
         step1: 'Step one. Choose your picture — Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap Deadly, Alright for now, or Need Support for each part of your life.',
         k10Intro: 'Step two. Think about last four weeks. Tap how often you feel like that. Press speaker button if you want me to read it out.',
         safety: 'Step three. Your Safety Plan. Tap picture buttons or press Speak to talk your answers in.'
       },
       standard: {
-        greeting: 'Welcome to your First Nations Youth check-in. Nothing you enter here is saved online.',
-        step1: 'Step one. Choose your picture: Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap how each part of your life feels today.',
+        greeting: 'Hey, welcome to your First Nations Youth check-in. Take your time — nothing you enter here is saved online.',
+        step1: 'Step one. Choose your picture — Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap how each part of your life feels today.',
         k10Intro: 'Step two. Thinking about the past four weeks, tap how often you have felt each one. Tap the speaker button next to any question to hear it read aloud.',
         safety: 'Step three. Your Cultural Safety Plan. Tap any picture suggestion chip or press Speak to dictate your answers.'
       }
@@ -582,26 +596,123 @@
       k10: Array(10).fill(1)
     };
 
+    // === NATURAL VOICE-OVER NARRATOR ENGINE ===
+    const narratorState = {
+      voiceURI: '',
+      rate: 0.90,
+      pitch: 0.96,
+      queue: [],
+      audioEl: null,
+      speaking: false
+    };
+
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
     }
 
-    // === LOW-LITERACY TEXT-TO-SPEECH (AU VOICE) ===
-    function speakText(text) {
+    function scoreVoice(v) {
+      const n = (v.name || '').toLowerCase();
+      const l = (v.lang || '').toLowerCase();
+      let s = 0;
+      if (l === 'en-au') s += 100;
+      else if (l.startsWith('en-au')) s += 85;
+      else if (l.startsWith('en-nz') || l.startsWith('en-gb')) s += 20;
+      else if (l.startsWith('en')) s += 10;
+
+      // Prefer natural / neural / warm Australian voices
+      if (n.includes('natural') || n.includes('neural') || n.includes('enhanced') || n.includes('premium')) s += 40;
+      if (n.includes('natasha') || n.includes('william') || n.includes('hayley') || n.includes('karen') || n.includes('lee') || n.includes('catherine') || n.includes('google australian')) s += 30;
+      return s;
+    }
+
+    function populateVoices() {
       if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'en-AU';
-      utter.rate = 0.9;
-      utter.pitch = 1.0;
+      const sel = document.getElementById('narrator-voice-select');
+      if (!sel) return;
       const voices = window.speechSynthesis.getVoices();
-      const auVoice = voices.find(v => v.lang === 'en-AU' || v.lang.startsWith('en-AU'));
-      if (auVoice) utter.voice = auVoice;
-      window.speechSynthesis.speak(utter);
+      if (!voices.length) return;
+
+      const sorted = [...voices].filter(v => (v.lang || '').toLowerCase().startsWith('en')).sort((a, b) => scoreVoice(b) - scoreVoice(a));
+      sel.innerHTML = `<option value="" class="text-charcoal">Auto Australian Voice</option>` +
+        sorted.slice(0, 12).map(v => `<option value="${escapeHtml(v.voiceURI)}" class="text-charcoal">${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join('');
+    }
+
+    function onVoiceSelect(uri) {
+      narratorState.voiceURI = uri;
+    }
+
+    function pickBestVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return null;
+      if (narratorState.voiceURI) {
+        const chosen = voices.find(v => v.voiceURI === narratorState.voiceURI);
+        if (chosen) return chosen;
+      }
+      return [...voices].sort((a, b) => scoreVoice(b) - scoreVoice(a))[0] || null;
+    }
+
+    if ('speechSynthesis' in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
     }
 
     function stopNarration() {
+      narratorState.queue = [];
+      narratorState.speaking = false;
+      if (narratorState.audioEl) {
+        try { narratorState.audioEl.pause(); narratorState.audioEl.currentTime = 0; } catch (_) {}
+        narratorState.audioEl = null;
+      }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    // Plays text in natural sentence chunks with warm breathing pauses
+    function speakText(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      stopNarration();
+
+      const chunks = String(text)
+        .replace(/([.!?])\s+/g, '$1|')
+        .split('|')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      narratorState.queue = chunks;
+      narratorState.speaking = true;
+      const voice = pickBestVoice();
+
+      const playNext = () => {
+        if (!narratorState.speaking || !narratorState.queue.length) {
+          narratorState.speaking = false;
+          return;
+        }
+        const chunk = narratorState.queue.shift();
+        const utter = new SpeechSynthesisUtterance(chunk);
+        utter.lang = voice ? voice.lang : 'en-AU';
+        if (voice) utter.voice = voice;
+        utter.rate = narratorState.rate;
+        utter.pitch = narratorState.pitch;
+        utter.onend = () => {
+          setTimeout(playNext, 240); // warm natural pause between sentences
+        };
+        utter.onerror = () => {
+          narratorState.speaking = false;
+        };
+        window.speechSynthesis.speak(utter);
+      };
+      playNext();
+    }
+
+    // Optional hook: if a local recorded voice-over mp3 exists in ./audio/<region>_<key>.mp3, play it; else fall back to natural TTS
+    function playNarration(key, fallbackText) {
+      stopNarration();
+      const audio = new Audio(`audio/${state.region}_${key}.mp3`);
+      narratorState.audioEl = audio;
+      audio.play().catch(() => {
+        narratorState.audioEl = null;
+        speakText(fallbackText);
+      });
     }
 
     // === VOICE-TO-TEXT TRANSCRIPTION ===
@@ -704,23 +815,23 @@
       const extra = strong
         ? ` Right now your score is ${dist.total} out of 50. Your strong parts are ${strong}.`
         : ` Right now your score is ${dist.total} out of 50.`;
-      speakText(`${rv.greeting} ${rv.step1} ${mInfo.conflict} ${mInfo.cope} ${extra}`);
+      playNarration('overview', `${rv.greeting} ${rv.step1} ${mInfo.conflict} ${mInfo.cope}${extra}`);
     }
 
     function narrateStep1() {
       const rv = REGIONAL_VOICE[state.region] || REGIONAL_VOICE.standard;
       const mInfo = METAPHOR_COPY[state.metaphor];
-      speakText(`${rv.step1} ${mInfo.conflict} ${mInfo.cope}`);
+      playNarration('step1', `${rv.step1} ${mInfo.conflict} ${mInfo.cope}`);
     }
 
     function narrateK10Intro() {
       const rv = REGIONAL_VOICE[state.region] || REGIONAL_VOICE.standard;
-      speakText(rv.k10Intro);
+      playNarration('k10', rv.k10Intro);
     }
 
     function narrateSafetyPlan() {
       const rv = REGIONAL_VOICE[state.region] || REGIONAL_VOICE.standard;
-      speakText(rv.safety);
+      playNarration('safety', rv.safety);
     }
 
     function getDistressLevel() {

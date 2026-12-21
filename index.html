@@ -45,11 +45,11 @@
       --region-badge-text: #241F1C;
     }
     body[data-region="broome"] {
-      --region-bg: #F6F1EA;
-      --region-surface: #E3F1F0;
+      --region-bg: #F6EFEA;
+      --region-surface: #DFEFEF;
       --region-accent: #0F766E;
       --region-accent-2: #C25E3B;
-      --region-header-bg: #D9EFEF;
+      --region-header-bg: #D4ECEC;
       --region-badge-bg: #FCE7DC;
       --region-badge-text: #7C2D12;
     }
@@ -81,11 +81,11 @@
       --region-badge-text: #1B5E4A;
     }
     body[data-region="tsi"] {
-      --region-bg: #EFF6F9;
-      --region-surface: #D6EBF2;
+      --region-bg: #ECF6FA;
+      --region-surface: #D0E8F2;
       --region-accent: #0369A1;
       --region-accent-2: #0D9488;
-      --region-header-bg: #CBE7F0;
+      --region-header-bg: #C4E4F2;
       --region-badge-bg: #CCFBF1;
       --region-badge-text: #115E59;
     }
@@ -157,7 +157,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col" data-region="fnq">
+<body class="min-h-screen flex flex-col" data-region="broome">
 
   <!-- INTERACTIVE SCREEN APP -->
   <div id="screen-app" class="min-h-screen flex flex-col">
@@ -203,7 +203,7 @@
             </select>
           </label>
         </div>
-        <span id="region-pill-label" class="font-semibold bg-black/20 px-3 py-0.5 rounded-full">🌴 Far North QLD Theme</span>
+        <span id="region-pill-label" class="font-semibold bg-black/20 px-3 py-0.5 rounded-full">🌅 Broome / Kimberley Theme</span>
       </div>
     </div>
 
@@ -215,14 +215,14 @@
           <div class="space-y-2 max-w-2xl">
             <div class="flex flex-wrap items-center gap-2">
               <span id="region-theme-badge" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                🌏 First Nations Youth SEWB
+                🌅 Broome &amp; Kimberley Youth
               </span>
             </div>
             <h1 class="text-2xl sm:text-4xl font-bold text-charcoal leading-tight">
               First Nations Youth SEWB Check-In &amp; Cultural Safety Plan
             </h1>
             <p id="region-subtitle" class="text-earth text-sm sm:text-base leading-relaxed">
-              Pick your region to tailor the language, voice, and Living SEWB Picture. Region labels are not included on the printed clinical safety plan.
+              Pick your region to tailor the local artwork, visual metaphors, voice, and support services. Region labels stay off the printed clinical plan.
             </p>
           </div>
 
@@ -232,15 +232,15 @@
               📍 Choose Your Region Theme &amp; Voice:
             </label>
             <select id="dialect-selector" onchange="setRegionTheme(this.value)" class="w-full min-h-[44px] text-sm font-bold px-3 py-2 rounded-xl bg-charcoal text-sand border border-black/20 cursor-pointer">
-              <option value="broome">🌅 Broome / Kimberley (Whatnow)</option>
-              <option value="kriol">🪃 Top End / NT (Kriol style)</option>
+              <option value="broome" selected>🌅 Broome / Kimberley (4WD &amp; Boabs)</option>
+              <option value="tsi">🏝️ Torres Strait (Dinghy &amp; Fishing)</option>
+              <option value="kriol">🪃 Top End / NT (Billabong &amp; Rarrk)</option>
               <option value="tsv">⛰️ Townsville / NQ (Castle Hill)</option>
-              <option value="fnq" selected>🌴 FNQ (Whichway)</option>
-              <option value="tsi">🏝️ Torres Strait (Yumplatok feel)</option>
+              <option value="fnq">🌴 FNQ (Rainforest &amp; Reef)</option>
               <option value="standard">🌏 All First Nations Youth (Plain English)</option>
             </select>
             <p id="region-theme-note" class="text-[11px] text-earth">
-              Currently showing: <strong>Rainforest &amp; Reef Spirit Tree</strong>
+              Currently showing: <strong>4WD Pindan Trip &amp; Boab Tree</strong>
             </p>
           </div>
         </div>
@@ -264,7 +264,7 @@
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-eucalyptus">Step 1 • What It Feels Like Inside</span>
             <h2 id="picture-title" class="text-xl sm:text-2xl font-display font-bold text-charcoal">
-              Your Living Spirit Tree
+              Your Living SEWB Picture
             </h2>
           </div>
           <button type="button" onclick="narrateStep1()" class="self-start sm:self-auto bg-eucalyptusLight text-eucalyptus font-bold text-xs px-3 py-2 rounded-xl border border-eucalyptus/30 hover:opacity-90">
@@ -272,18 +272,8 @@
           </button>
         </div>
 
-        <!-- METAPHOR SWITCHER -->
-        <div class="grid grid-cols-3 gap-2 w-full max-w-lg mx-auto bg-sandDark p-1.5 rounded-xl border border-amber-900/10">
-          <button type="button" id="meta-btn-tree" onclick="setMetaphor('tree')" class="min-h-[40px] rounded-lg text-xs sm:text-sm font-bold transition bg-eucalyptus text-white shadow-xs">
-            🌳 Spirit Tree
-          </button>
-          <button type="button" id="meta-btn-garden" onclick="setMetaphor('garden')" class="min-h-[40px] rounded-lg text-xs sm:text-sm font-bold transition text-charcoal hover:bg-white/70">
-            🌺 Bush Garden
-          </button>
-          <button type="button" id="meta-btn-car" onclick="setMetaphor('car')" class="min-h-[40px] rounded-lg text-xs sm:text-sm font-bold transition text-charcoal hover:bg-white/70">
-            🚙 4WD Trip
-          </button>
-        </div>
+        <!-- DYNAMIC REGIONAL METAPHOR SWITCHER -->
+        <div id="metaphor-switcher" class="grid grid-cols-3 gap-2 w-full max-w-xl mx-auto bg-sandDark p-1.5 rounded-xl border border-amber-900/10"></div>
 
         <!-- LIVE INTERNAL STATE BADGE -->
         <div id="visual-distress-banner" class="max-w-3xl mx-auto rounded-xl px-4 py-2 text-xs sm:text-sm font-bold text-center bg-eucalyptusLight text-eucalyptus border border-eucalyptus/30">
@@ -437,20 +427,34 @@
 
     const METAPHOR_COPY = {
       tree: {
-        title: 'Tree: Leaning Under Pressure vs. Deep Anchor Roots',
+        title: 'Spirit Tree: Leaning Under Pressure vs. Deep Anchor Roots',
         conflict: 'When distress builds up inside, it can feel like a leaning trunk with cracks—stretched thin, tangled thoughts, wanting to snap or shut down.',
         cope: 'Strong domains act as green shoots and anchor roots holding you steady so you can bend and breathe instead of breaking.'
       },
       garden: {
-        title: 'Garden: Tangled Weeds vs. One Clear Patch',
+        title: 'Bush Garden: Tangled Weeds vs. One Clear Patch',
         conflict: 'When overwhelm hits, worries grow like thorny brambles and dry clay—making it easy to feel stuck or stop tending to yourself.',
         cope: 'Strong domains stay alive inside a cleared patch of soil—reminding you where to water and care for yourself one small step at a time.'
       },
       car: {
-        title: '4WD: Fogged Screen & Overheating vs. Pulling Over Safely',
-        conflict: 'Internal stress can feel like driving blind with a fogged windscreen, red warning light, and steam under the bonnet—pushing until you bog down.',
-        cope: 'Strong domains act like clear glass, a working UHF radio, and recovery gear so you can pull over, cool the engine, and call mob for a tow.'
+        title: '4WD Pindan Trip: Bogged & Overheating vs. Pulling Over Safely',
+        conflict: 'Internal stress can feel like driving blind with a fogged windscreen, red warning light, and steam under the bonnet—bogged in deep sand.',
+        cope: 'Strong domains act like clear glass, a working UHF radio, and recovery tracks so you can pull over, cool down, and call mob for a tow.'
+      },
+      boat: {
+        title: 'Dinghy & Reef Trip: Rough Swell vs. Dropping Anchor in Calm Water',
+        conflict: 'When worry builds up, it can feel like choppy swells, dark clouds over the reef, and salt spray in your eyes—trying to steer against the tide alone.',
+        cope: 'Strong domains act like your anchor, compass, and radio—helping you drop anchor near the island, steady the boat, and wait out the rough weather with mob.'
       }
+    };
+
+    const REGION_METAPHORS = {
+      broome:   [ { id: 'car', label: '🚙 4WD Pindan' }, { id: 'tree', label: '🌳 Boab Tree' }, { id: 'garden', label: '🌺 Coastal Garden' } ],
+      tsi:      [ { id: 'boat', label: '🚤 Dinghy & Fishing' }, { id: 'tree', label: '🌴 Island Tree' }, { id: 'garden', label: '🐚 Reef Patch' } ],
+      kriol:    [ { id: 'tree', label: '🐊 Billabong Tree' }, { id: 'car', label: '🚙 Floodplain 4WD' }, { id: 'garden', label: '🌿 Bush Tucker' } ],
+      tsv:      [ { id: 'tree', label: '⛰️ Castle Hill Tree' }, { id: 'car', label: '🚙 Track 4WD' }, { id: 'garden', label: '🌺 Coastal Garden' } ],
+      fnq:      [ { id: 'tree', label: '🌴 Rainforest Tree' }, { id: 'garden', label: '🌺 Bush Garden' }, { id: 'car', label: '🚙 Mountain 4WD' } ],
+      standard: [ { id: 'tree', label: '🌳 Spirit Tree' }, { id: 'garden', label: '🌺 Bush Garden' }, { id: 'car', label: '🚙 4WD Trip' } ]
     };
 
     const K10_QUESTIONS = [
@@ -476,34 +480,34 @@
 
     const REGIONAL_VOICE = {
       broome: {
-        greeting: 'What now, whatkine. Welcome to your check-in. Take your time — nothing you tap here is saved online.',
-        step1: 'Step one. Pick the picture that fits you best — Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap how each part of your life is going — Deadly, Alright for now, or Need Support.',
+        greeting: 'What now, whatkine. Welcome to your Broome check-in. Take your time — nothing you tap here is saved online.',
+        step1: 'Step one. Pick your local picture — 4WD Pindan Trip, Boab Spirit Tree, or Coastal Garden. Then tap Deadly, Alright for now, or Need Support.',
         k10Intro: 'Step two. Thinking back over the last four weeks, tap how often you been feeling this way. Press the speaker button anytime if you want a question read out loud.',
         safety: 'Step three. Your safety plan. No need to type if you don’t feel like it — tap the picture buttons or press Speak to talk your answers in.'
       },
+      tsi: {
+        greeting: 'Wa, ya. You orait? Dis safe Torres Strait check-in jus for you. Take your time — nothing save online.',
+        step1: 'Step one. Choose your local picture — Dinghy and Fishing trip, Island Tree, or Reef Patch. Then tap Deadly, Alright for now, or Need Support.',
+        k10Intro: 'Step two. Think about last four weeks. Tap how often you feel like that. Press speaker button if you want me to read it out.',
+        safety: 'Step three. Your Safety Plan. Tap picture buttons or press Speak to talk your answers in.'
+      },
       kriol: {
         greeting: 'Wanim, mob. Yu orait? Diswan na yu check-in. Take yu time — nobodi can si or seibem diswan online.',
-        step1: 'Step wan. Pik det piksa bla yu — Spirit Tree, Bush Garden, o Four Wheel Drive. Afta, tap hau yu filin — Deadly, Alright for now, o Need Support.',
+        step1: 'Step wan. Pik det piksa bla yu — Billabong Tree, Floodplain 4WD, o Bush Tucker. Afta, tap hau yu filin — Deadly, Alright for now, o Need Support.',
         k10Intro: 'Step tu. Tingkabat las foa wiks, tap hau yu bin filin. Press det spika baten enitaim if yu want mi ridim det kwestin.',
         safety: 'Step tri. Yu seifti plen. Yu kin tap det piksa baten dem o press Speak blanga tok yu ansa.'
       },
       tsv: {
         greeting: 'Hey mob, how ya goin. Welcome to your safe check-in. Take your time — nothing here gets saved or shared online.',
-        step1: 'Step one. Choose your picture — Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap Deadly, Alright for now, or Need Support for each circle.',
+        step1: 'Step one. Choose your picture — Castle Hill Tree, Track 4WD, or Coastal Garden. Then tap Deadly, Alright for now, or Need Support.',
         k10Intro: 'Step two. Over the past four weeks, how often have you felt this way? Tap the speaker button anytime if you want a question read out.',
         safety: 'Step three. Build your safety plan. Tap the picture buttons or press Speak to put your answers straight in.'
       },
       fnq: {
         greeting: 'Whichway. How you traveling today? Take your time — nothing you tap on this page gets saved online.',
-        step1: 'Step one. Pick the picture that makes sense to you — Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap Deadly, Alright for now, or Need Support.',
+        step1: 'Step one. Pick the picture that makes sense to you — Rainforest Tree, Bush Garden, or Mountain 4WD. Then tap Deadly, Alright for now, or Need Support.',
         k10Intro: 'Step two. Thinking back over the last four weeks, tap how often things felt heavy. Tap the speaker button next to any question to hear it.',
         safety: 'Step three. Your Cultural Safety Plan. Tap any picture button or press Speak to talk straight into the boxes.'
-      },
-      tsi: {
-        greeting: 'Wa, ya. You orait? Dis safe check-in jus for you. Take your time — nothing save online.',
-        step1: 'Step one. Choose your picture — Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap Deadly, Alright for now, or Need Support for each part of your life.',
-        k10Intro: 'Step two. Think about last four weeks. Tap how often you feel like that. Press speaker button if you want me to read it out.',
-        safety: 'Step three. Your Safety Plan. Tap picture buttons or press Speak to talk your answers in.'
       },
       standard: {
         greeting: 'Hey, welcome to your First Nations Youth check-in. Take your time — nothing you enter here is saved online.',
@@ -548,15 +552,22 @@
       broome: {
         pill: '🌅 Broome / Kimberley Theme',
         badge: '🌅 Broome & Kimberley Youth',
-        pictureTitle: 'Your Broome Boab Spirit Tree & Beach',
-        note: 'Currently showing: Boab Tree, Pindan red sand & turquoise Broome beach.',
+        pictureTitle: 'Your Broome 4WD Pindan Trip & Boab Tree',
+        note: 'Currently showing: Pindan red dirt track, turquoise Cable Beach & Boab Tree.',
         subtitle: 'What now, whatkine! Tap Deadly, Alright for now, or Need Support for your 7 circles below.'
+      },
+      tsi: {
+        pill: '🏝️ Torres Strait Theme',
+        badge: '🏝️ Torres Strait Youth (Yumplatok)',
+        pictureTitle: 'Your Torres Strait Dinghy & Fishing Trip',
+        note: 'Currently showing: Coral sea swells, fishing dinghy, anchor & island motif.',
+        subtitle: 'Wa, ya! Tap Deadly, Alright for now, or Need Support for your 7 circles today.'
       },
       kriol: {
         pill: '🪃 Top End / NT Theme',
         badge: '🪃 Top End & NT Youth',
         pictureTitle: 'Your Billabong Spirit Tree, Crocs & Rarrk Art',
-        note: 'Currently showing: Top End billabong, saltwater croc silhouettes & cross-hatched rarrk art.',
+        note: 'Currently showing: Top End billabong, saltwater croc silhouettes & rarrk cross-hatching.',
         subtitle: 'Wanim, mob! Tap Deadly, Alright for now, or Need Support for your 7 life circles below.'
       },
       tsv: {
@@ -573,13 +584,6 @@
         note: 'Currently showing: Lush rainforest canopy hills & clear coastal reef water.',
         subtitle: 'Whichway! Tap Deadly, Alright for now, or Need Support for your 7 circles today.'
       },
-      tsi: {
-        pill: '🏝️ Torres Strait Theme',
-        badge: '🏝️ Torres Strait Youth (Yumplatok)',
-        pictureTitle: 'Your Island & Saltwater Spirit Tree',
-        note: 'Currently showing: Torres Strait islands, coral sea & palm silhouettes.',
-        subtitle: 'Wa, ya! Tap Deadly, Alright for now, or Need Support for your 7 circles today.'
-      },
       standard: {
         pill: '🌏 All First Nations Youth',
         badge: '🌏 First Nations Youth SEWB',
@@ -590,8 +594,8 @@
     };
 
     const state = {
-      region: 'fnq',
-      metaphor: 'tree',
+      region: 'broome',
+      metaphor: 'car',
       sewb: { body: 'steady', mind: 'strong', family: 'strong', community: 'steady', culture: 'strong', country: 'steady', spirit: 'steady' },
       k10: Array(10).fill(1)
     };
@@ -619,7 +623,6 @@
       else if (l.startsWith('en-nz') || l.startsWith('en-gb')) s += 20;
       else if (l.startsWith('en')) s += 10;
 
-      // Prefer natural / neural / warm Australian voices
       if (n.includes('natural') || n.includes('neural') || n.includes('enhanced') || n.includes('premium')) s += 40;
       if (n.includes('natasha') || n.includes('william') || n.includes('hayley') || n.includes('karen') || n.includes('lee') || n.includes('catherine') || n.includes('google australian')) s += 30;
       return s;
@@ -667,7 +670,6 @@
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     }
 
-    // Plays text in natural sentence chunks with warm breathing pauses
     function speakText(text) {
       if (!('speechSynthesis' in window) || !text) return;
       stopNarration();
@@ -694,7 +696,7 @@
         utter.rate = narratorState.rate;
         utter.pitch = narratorState.pitch;
         utter.onend = () => {
-          setTimeout(playNext, 240); // warm natural pause between sentences
+          setTimeout(playNext, 240);
         };
         utter.onerror = () => {
           narratorState.speaking = false;
@@ -704,7 +706,6 @@
       playNext();
     }
 
-    // Optional hook: if a local recorded voice-over mp3 exists in ./audio/<region>_<key>.mp3, play it; else fall back to natural TTS
     function playNarration(key, fallbackText) {
       stopNarration();
       const audio = new Audio(`audio/${state.region}_${key}.mp3`);
@@ -762,7 +763,6 @@
       rec.start();
     }
 
-    // === ONE-TAP VISUAL SUGGESTION CHIPS ===
     function toggleChip(fieldId, chipText) {
       const el = document.getElementById(fieldId);
       if (!el) return;
@@ -842,15 +842,19 @@
       return { key: 'low', total, label: 'Low Distress / Going Well', badgeBg: '#DCEBE5', badgeFg: '#2E5A4C', band: 'Likely to be Well (10–19)' };
     }
 
+    function renderMetaphorSwitcher() {
+      const opts = REGION_METAPHORS[state.region] || REGION_METAPHORS.standard;
+      const container = document.getElementById('metaphor-switcher');
+      container.innerHTML = opts.map(o => `
+        <button type="button" onclick="setMetaphor('${o.id}')" class="min-h-[40px] rounded-lg text-xs sm:text-sm font-bold transition ${state.metaphor === o.id ? 'bg-eucalyptus text-white shadow-xs' : 'text-charcoal hover:bg-white/70'}">
+          ${o.label}
+        </button>
+      `).join('');
+    }
+
     function setMetaphor(m) {
       state.metaphor = m;
-      ['tree', 'garden', 'car'].forEach(k => {
-        const btn = document.getElementById('meta-btn-' + k);
-        if (!btn) return;
-        btn.className = k === m
-          ? 'min-h-[40px] rounded-lg text-xs sm:text-sm font-bold transition bg-eucalyptus text-white shadow-xs'
-          : 'min-h-[40px] rounded-lg text-xs sm:text-sm font-bold transition text-charcoal hover:bg-white/70';
-      });
+      renderMetaphorSwitcher();
       renderWheel();
     }
 
@@ -863,6 +867,12 @@
       document.getElementById('picture-title').textContent = info.pictureTitle;
       document.getElementById('region-theme-note').innerHTML = info.note;
       document.getElementById('region-subtitle').textContent = info.subtitle;
+
+      // Default to each region's flagship local metaphor
+      const opts = REGION_METAPHORS[region] || REGION_METAPHORS.standard;
+      state.metaphor = opts[0].id;
+
+      renderMetaphorSwitcher();
       renderWheel();
       renderServices();
     }
@@ -920,6 +930,7 @@
       `;
     }
 
+    // === REGIONAL ART: SPIRIT TREE (WITH BOAB, RARRk, CASTLE HILL, ISLAND) ===
     function buildRegionalTreeSVG(dist) {
       const r = state.region;
       const s = state.sewb;
@@ -930,6 +941,7 @@
       if (r === 'broome') {
         bg = `
           <rect x="0" y="0" width="360" height="165" fill="${isHigh ? '#C9D0D4' : '#DDF3F5'}"/>
+          <circle cx="300" cy="48" r="22" fill="#F4A261" opacity="0.85"/>
           <rect x="0" y="150" width="360" height="52" fill="${isHigh ? '#4E6B6E' : '#26A69A'}"/>
           <path d="M0 198 Q180 190 360 202 L360 320 L0 320 Z" fill="#C96F4B"/>
         `;
@@ -937,8 +949,9 @@
         bg = `
           <rect x="0" y="0" width="360" height="205" fill="${isHigh ? '#C2B9AA' : '#F2E6CE'}"/>
           <rect x="0" y="195" width="360" height="125" fill="${isHigh ? '#455748' : '#4D7C5D'}"/>
-          <g transform="translate(18, 224) scale(0.8)" opacity="0.9"><path d="M0 12 Q22 2 54 10 L76 6 L84 10 L76 14 L54 16 Q22 22 0 12 Z" fill="#2F3E2E" stroke="#FDE68A" stroke-width="1.2"/></g>
-          <g transform="translate(342, 224) scale(-0.8, 0.8)" opacity="0.9"><path d="M0 12 Q22 2 54 10 L76 6 L84 10 L76 14 L54 16 Q22 22 0 12 Z" fill="#2F3E2E" stroke="#FDE68A" stroke-width="1.2"/></g>
+          <line x1="0" y1="205" x2="360" y2="205" stroke="#FDE68A" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <g transform="translate(18, 224) scale(0.85)" opacity="0.9"><path d="M0 12 Q22 2 54 10 L76 6 L84 10 L76 14 L54 16 Q22 22 0 12 Z" fill="#2F3E2E" stroke="#FDE68A" stroke-width="1.2"/></g>
+          <g transform="translate(342, 224) scale(-0.85, 0.85)" opacity="0.9"><path d="M0 12 Q22 2 54 10 L76 6 L84 10 L76 14 L54 16 Q22 22 0 12 Z" fill="#2F3E2E" stroke="#FDE68A" stroke-width="1.2"/></g>
         `;
       } else if (r === 'tsv') {
         bg = `
@@ -946,16 +959,23 @@
           <path d="M0 205 L0 148 Q55 110 110 92 L162 72 Q205 64 240 82 Q295 108 360 158 L360 205 Z" fill="#B86B4B" stroke="#7C3F28" stroke-width="2"/>
           <rect x="0" y="205" width="360" height="115" fill="#8D6E4C"/>
         `;
+      } else if (r === 'tsi') {
+        bg = `
+          <rect x="0" y="0" width="360" height="175" fill="${isHigh ? '#B8CBD4' : '#C9ECFA'}"/>
+          <path d="M0 175 Q90 165 180 175 T360 175 L360 320 L0 320 Z" fill="${isHigh ? '#3B6E82' : '#0EA5E9'}"/>
+          <ellipse cx="180" cy="212" rx="115" ry="20" fill="#FDE68A"/>
+          <path d="M35 280 Q95 270 155 280 T275 280 T360 280" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6"/>
+        `;
       } else {
         bg = `
-          <rect x="0" y="0" width="360" height="205" fill="${isHigh ? '#C7CED2' : r === 'tsi' ? '#CBEAF5' : '#DCEEF3'}"/>
-          <rect x="0" y="205" width="360" height="115" fill="${r === 'tsi' ? '#1E88A8' : '#7D5A3B'}"/>
+          <rect x="0" y="0" width="360" height="205" fill="${isHigh ? '#C7CED2' : '#DCEEF3'}"/>
+          <rect x="0" y="205" width="360" height="115" fill="#7D5A3B"/>
         `;
       }
 
       const lean = isHigh ? 'rotate(-9 180 212)' : isMod ? 'rotate(-4 180 212)' : '';
       const trunkShape = r === 'broome'
-        ? `<path d="M132 216 C122 178, 128 140, 158 118 L128 96 L136 88 L168 106 L178 66 L186 66 L194 106 L226 88 L234 96 L204 118 C234 140, 240 180, 228 216 Z" fill="#7D6250" stroke="#423127" stroke-width="2.2"/>`
+        ? `<path d="M128 216 C116 176, 124 138, 156 116 L126 94 L136 86 L168 106 L178 64 L186 64 L194 106 L226 86 L236 94 L204 116 C236 138, 244 176, 232 216 Z" fill="#7D6250" stroke="#423127" stroke-width="2.2"/>`
         : `<path d="M156 216 Q163 165 165 122 L114 88 L122 80 L169 112 L177 60 L185 60 L191 112 L238 80 L246 88 L195 122 Q197 165 204 216 Z" fill="#5C3D28" stroke="#362215" stroke-width="2"/>`;
 
       const trunkCrack = (isHigh || isMod)
@@ -972,23 +992,11 @@
         return `<ellipse cx="${cx}" cy="${cy}" rx="${rx-4}" ry="${ry-4}" fill="#8A824F" stroke="#544E2D" stroke-width="1.5"/>`;
       };
 
-      const groundCracks = isHigh
-        ? `<path d="M18 232 L54 242 L72 234 M276 236 L308 244 L340 232 M122 252 L144 268 L138 286" fill="none" stroke="#3E2A1E" stroke-width="2" opacity="0.65"/>`
-        : '';
-
-      const fallen = (isHigh || isMod)
-        ? `<ellipse cx="118" cy="222" rx="6" ry="2.5" fill="#9E5B32" transform="rotate(14 118 222)"/>
-           <ellipse cx="238" cy="228" rx="6" ry="2.5" fill="#8C4A32" transform="rotate(-18 238 228)"/>
-           <ellipse cx="196" cy="218" rx="5" ry="2" fill="#A66E3E"/>`
-        : '';
-
       const rootCol = (id) => s[id] === 'strong' ? '#2E6F52' : '#4A3525';
       const rootW = (id) => s[id] === 'strong' ? 6 : 3;
 
       return `
         ${bg}
-        ${groundCracks}
-        ${fallen}
         <path d="M168 216 Q125 236 68 256" fill="none" stroke="${rootCol('country')}" stroke-width="${rootW('country')}" stroke-linecap="round"/>
         <path d="M180 216 Q180 250 180 284" fill="none" stroke="${rootCol('spirit')}" stroke-width="${rootW('spirit')}" stroke-linecap="round"/>
         <path d="M192 216 Q235 236 292 256" fill="none" stroke="${rootCol('culture')}" stroke-width="${rootW('culture')}" stroke-linecap="round"/>
@@ -1006,6 +1014,57 @@
         ${tag(68,  256, s.country,   '🌿 Country')}
         ${tag(292, 256, s.culture,   '🪃 Culture')}
         ${tag(180, 286, s.spirit,    '✨ Spirit')}
+      `;
+    }
+
+    // === REGIONAL ART: BOAT & FISHING (TORRES STRAIT) ===
+    function buildBoatSVG(dist) {
+      const s = state.sewb;
+      const isHigh = dist.key === 'high';
+      const isMod = dist.key === 'mod';
+
+      const sky = isHigh ? '#9EB1BC' : isMod ? '#C7DBE6' : '#CDEEFB';
+      const sea = isHigh ? '#1E4359' : isMod ? '#1D6B8C' : '#0284C7';
+      const tilt = isHigh ? 'rotate(-10 180 180)' : isMod ? 'rotate(-4 180 180)' : 'rotate(1 180 180)';
+
+      const waves = isHigh
+        ? `<path d="M0 198 Q45 170 90 198 T180 198 T270 198 T360 198" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.8"/>`
+        : `<path d="M0 202 Q60 192 120 202 T240 202 T360 202" fill="none" stroke="#E0F2FE" stroke-width="2" opacity="0.7"/>`;
+
+      return `
+        <rect x="0" y="0" width="360" height="198" fill="${sky}"/>
+        <circle cx="52" cy="52" r="22" fill="${isHigh ? '#CBD5E1' : '#FDE047'}" opacity="0.9"/>
+        <!-- Distant Island -->
+        <path d="M220 198 Q270 156 320 198 Z" fill="#166534"/>
+        <rect x="0" y="198" width="360" height="122" fill="${sea}"/>
+        ${waves}
+
+        <!-- Fishing Dinghy -->
+        <g transform="${tilt}">
+          <!-- Outboard Motor -->
+          <rect x="92" y="176" width="12" height="26" rx="2" fill="#334155"/>
+          <!-- Hull -->
+          <path d="M100 170 L256 170 L236 204 L112 204 Z" fill="${s.body === 'strong' ? '#0F766E' : '#F59E0B'}" stroke="#1E293B" stroke-width="2.2"/>
+          <!-- Canopy / Shade -->
+          <rect x="136" y="138" width="76" height="6" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+          <line x1="142" y1="144" x2="142" y2="170" stroke="#334155" stroke-width="2"/>
+          <line x1="206" y1="144" x2="206" y2="170" stroke="#334155" stroke-width="2"/>
+          <!-- Fishing Rod -->
+          <line x1="224" y1="170" x2="288" y2="128" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="288" y1="128" x2="288" y2="232" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="3 3"/>
+        </g>
+
+        <!-- Anchor Line -->
+        <line x1="180" y1="204" x2="180" y2="270" stroke="#1E293B" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="180" cy="272" r="5" fill="#475569"/>
+
+        ${tag(180, 44,  s.spirit,    '✨ Stars / Spirit')}
+        ${tag(78,  86,  s.culture,   '🪃 Culture / Sea')}
+        ${tag(282, 86,  s.community, '📡 Radio: Mob')}
+        ${tag(180, 122, s.mind,      '🧭 Compass: Mind')}
+        ${tag(180, 232, s.body,      '🚤 Boat: Body')}
+        ${tag(76,  270, s.family,    '👨🏽‍👩🏽‍👧🏽 Crew: Family')}
+        ${tag(284, 270, s.country,   '⚓ Anchor: Reef')}
       `;
     }
 
@@ -1030,12 +1089,8 @@
       ];
 
       const brambles = isHigh
-        ? `<path d="M90 155 Q125 130 152 152 Q180 185 210 140 Q245 120 272 162" fill="none" stroke="#5E4633" stroke-width="3.5" stroke-linecap="round"/>
-           <path d="M122 212 L114 190 M122 212 L134 194 M236 218 L226 196 M236 218 L248 198 M150 112 L144 96 M212 118 L222 100" stroke="#5E4633" stroke-width="2.5" stroke-linecap="round"/>
-           <path d="M40 245 L72 238 M290 242 L322 250 M158 292 L176 280" stroke="#705A46" stroke-width="2" opacity="0.65"/>`
-        : isMod
-          ? `<path d="M130 202 L124 184 M234 202 L242 186" stroke="#6B563E" stroke-width="2.2" stroke-linecap="round"/>`
-          : '';
+        ? `<path d="M90 155 Q125 130 152 152 Q180 185 210 140 Q245 120 272 162" fill="none" stroke="#5E4633" stroke-width="3.5" stroke-linecap="round"/>`
+        : '';
 
       const plants = plots.map(p => {
         const st = s[p.id] || 'steady';
@@ -1044,13 +1099,6 @@
             <circle cx="${p.x}" cy="${p.y-8}" r="26" fill="#D5EBDD" stroke="#2E6F52" stroke-width="1.5" stroke-dasharray="3 2"/>
             <line x1="${p.x}" y1="${p.y+2}" x2="${p.x}" y2="${p.y-18}" stroke="#1E4D37" stroke-width="3.5"/>
             <circle cx="${p.x}" cy="${p.y-20}" r="8" fill="${p.bloom}" stroke="#1E4D37" stroke-width="1.8"/>
-            ${tag(p.x, p.y+18, st, p.label)}
-          `;
-        }
-        if (isHigh || st === 'care') {
-          return `
-            <path d="M${p.x} ${p.y+4} Q${p.x-6} ${p.y-12} ${p.x+16} ${p.y-4}" fill="none" stroke="#6E5238" stroke-width="3" stroke-linecap="round"/>
-            <ellipse cx="${p.x+17}" cy="${p.y-2}" rx="5" ry="2.5" fill="#9E6B43"/>
             ${tag(p.x, p.y+18, st, p.label)}
           `;
         }
@@ -1073,38 +1121,33 @@
 
     function buildCarSVG(dist) {
       const s = state.sewb;
+      const isBroome = state.region === 'broome';
       const isHigh = dist.key === 'high';
       const isMod = dist.key === 'mod';
 
-      const sky = isHigh ? '#B9BEC2' : isMod ? '#E6DED3' : '#EAF4F4';
-      const track = isHigh ? '#8B5E3C' : isMod ? '#B8875A' : '#C99B6D';
-      const bodyCol = isHigh ? '#6F584A' : isMod ? '#B87434' : '#3A6B5C';
+      const sky = isHigh ? '#B9BEC2' : isBroome ? '#DDF3F5' : isMod ? '#E6DED3' : '#EAF4F4';
+      const track = isBroome ? '#C96F4B' : isHigh ? '#8B5E3C' : '#B8875A';
+      const bodyCol = isHigh ? '#6F584A' : isBroome ? '#0F766E' : '#3A6B5C';
       const tilt = isHigh ? 'rotate(4 180 185)' : '';
-
-      const winCol = isHigh ? '#CBD5E1' : '#FAF5EE';
-      const winFog = (isHigh || isMod)
-        ? `<line x1="184" y1="125" x2="202" y2="125" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
-           <line x1="180" y1="133" x2="204" y2="133" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>`
-        : '';
 
       const bonnetAndSteam = isHigh
         ? `<line x1="216" y1="150" x2="274" y2="136" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
-           <path d="M250 132 Q242 114 256 102 Q264 88 250 74" fill="none" stroke="#6B7280" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
-           <path d="M262 128 Q272 110 260 96" fill="none" stroke="#9CA3AF" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>`
-        : isMod
-          ? `<path d="M252 142 Q258 128 248 118" fill="none" stroke="#9CA3AF" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>`
-          : '';
-
-      const mud = isHigh
-        ? `<ellipse cx="124" cy="206" rx="34" ry="10" fill="#5C3D28"/><ellipse cx="236" cy="206" rx="32" ry="9" fill="#5C3D28"/>`
+           <path d="M250 132 Q242 114 256 102 Q264 88 250 74" fill="none" stroke="#6B7280" stroke-width="6" stroke-linecap="round" opacity="0.65"/>`
         : '';
 
       const gaugeCol = isHigh ? '#DC2626' : isMod ? '#D97706' : '#16A34A';
       const gaugePct = isHigh ? 86 : isMod ? 58 : 26;
       const gaugeLabel = isHigh ? 'OVERHEATING' : isMod ? 'RUNNING WARM' : 'RUNNING COOL';
 
+      // Broome Boab silhouette in the background
+      const boabBg = isBroome
+        ? `<path d="M48 218 C42 192, 46 170, 56 156 L42 146 L50 140 L60 150 L66 132 L72 132 L76 150 L86 140 L94 146 L80 156 C90 170, 94 192, 88 218 Z" fill="#7D6250" opacity="0.45"/>`
+        : '';
+
       return `
         <rect x="0" y="0" width="360" height="218" fill="${sky}"/>
+        ${isBroome ? '<rect x="0" y="182" width="360" height="36" fill="#26A69A" opacity="0.55"/>' : ''}
+        ${boabBg}
         <rect x="0" y="218" width="360" height="102" fill="${track}"/>
         <path d="${isHigh ? 'M0 222 L38 230 L76 218 L114 232 L152 218 L190 232 L228 218 L266 232 L304 218 L360 228' : 'M0 220 Q180 216 360 220'}" fill="none" stroke="#6E4A2E" stroke-width="4"/>
 
@@ -1117,13 +1160,11 @@
 
         <g transform="${tilt}">
           <rect x="86" y="111" width="128" height="46" rx="10" fill="${bodyCol}" stroke="#241F1C" stroke-width="2"/>
-          <rect x="96" y="119" width="34" height="23" rx="4" fill="${winCol}"/>
-          <rect x="136" y="119" width="34" height="23" rx="4" fill="${winCol}"/>
-          <polygon points="176,119 204,119 210,142 176,142" fill="${winCol}"/>
-          ${winFog}
+          <rect x="96" y="119" width="34" height="23" rx="4" fill="#FAF5EE"/>
+          <rect x="136" y="119" width="34" height="23" rx="4" fill="#FAF5EE"/>
+          <polygon points="176,119 204,119 210,142 176,142" fill="#FAF5EE"/>
           <rect x="78" y="151" width="196" height="36" rx="10" fill="${bodyCol}" stroke="#241F1C" stroke-width="2.5"/>
           ${bonnetAndSteam}
-          ${mud}
           <circle cx="122" cy="192" r="20" fill="#1F2937"/><circle cx="122" cy="192" r="8" fill="#FAF5EE" stroke="${bodyCol}" stroke-width="2"/>
           <circle cx="236" cy="192" r="20" fill="#1F2937"/><circle cx="236" cy="192" r="8" fill="#FAF5EE" stroke="${bodyCol}" stroke-width="2"/>
         </g>
@@ -1132,19 +1173,20 @@
         ${tag(290, 62,  s.spirit,    '🔦 Lights: Spirit')}
         ${tag(72,  82,  s.culture,   '🪃 Map: Culture')}
         ${tag(180, 248, s.body,      isHigh ? '⛽ Pull Over & Rest' : '⛽ Fuel: Body')}
-        ${tag(180, 286, s.country,   '🛤️ Track: Country')}
+        ${tag(180, 286, s.country,   isBroome ? '🛤️ Track: Pindan' : '🛤️ Track: Country')}
       `;
     }
 
     function renderWheel() {
       const dist = getDistressLevel();
       const svg = document.getElementById('sewb-wheel');
-      if (state.metaphor === 'garden') svg.innerHTML = buildGardenSVG(dist);
+      if (state.metaphor === 'boat') svg.innerHTML = buildBoatSVG(dist);
+      else if (state.metaphor === 'garden') svg.innerHTML = buildGardenSVG(dist);
       else if (state.metaphor === 'car') svg.innerHTML = buildCarSVG(dist);
       else svg.innerHTML = buildRegionalTreeSVG(dist);
 
       const banner = document.getElementById('visual-distress-banner');
-      const mInfo = METAPHOR_COPY[state.metaphor];
+      const mInfo = METAPHOR_COPY[state.metaphor] || METAPHOR_COPY.tree;
 
       if (dist.key === 'high') {
         banner.className = 'max-w-3xl mx-auto rounded-xl px-4 py-2 text-xs sm:text-sm font-bold text-center bg-terracottaLight text-terracotta border border-terracotta';
@@ -1254,7 +1296,7 @@
       const people = escapeHtml(document.getElementById('sp-people').value.trim()) || 'None entered yet';
       const strength = escapeHtml(document.getElementById('sp-strength').value.trim()) || 'None entered yet';
 
-      const mInfo = METAPHOR_COPY[state.metaphor];
+      const mInfo = METAPHOR_COPY[state.metaphor] || METAPHOR_COPY.tree;
       const svgInner = document.getElementById('sewb-wheel').innerHTML;
 
       const labelMap = {
@@ -1460,7 +1502,7 @@
 
     window.addEventListener('beforeprint', buildPrintReport);
 
-    setRegionTheme('fnq');
+    setRegionTheme('broome');
     renderSEWB();
     renderK10();
     renderSafetyFields();

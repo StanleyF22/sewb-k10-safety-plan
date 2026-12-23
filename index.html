@@ -73,7 +73,7 @@
       background-image: radial-gradient(var(--c-accent2) 1.25px, transparent 1.25px);
       background-size: 18px 18px;
     }
-    /* === 3-PAGE A4 PRINT PACKET === */
+    /* === 2-PAGE A4 PRINT PACKET === */
     #print-report { display: none; }
     @media print {
       @page { size: A4 portrait; margin: 9mm; }
@@ -181,7 +181,7 @@
           <a href="#step-safety" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">3. Safety Plan</a>
           <a href="#step-shared-safety" class="bg-amber-100 text-amber-950 text-xs font-bold px-3 py-2 rounded-xl border border-amber-300">4. Shared Safety, Risk Triage &amp; Clinical</a>
           <a href="#step-services" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">5. Support Lines</a>
-          <button onclick="printSafetyPlan()" class="ml-auto bg-charcoal text-white text-xs font-bold px-3.5 py-2 rounded-xl hover:opacity-90">🖨️ Print / Save 3-Page Clinic PDF</button>
+          <button onclick="printSafetyPlan()" class="ml-auto bg-charcoal text-white text-xs font-bold px-3.5 py-2 rounded-xl hover:opacity-90">🖨️ Print / Save 2-Page Clinic PDF</button>
         </nav>
       </div>
     </header>
@@ -339,7 +339,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
-          <button onclick="printSafetyPlan()" class="bg-charcoal text-white font-bold text-sm px-5 py-2.5 rounded-xl hover:opacity-90">🖨️ Print / Save 3-Page Clinic PDF</button>
+          <button onclick="printSafetyPlan()" class="bg-charcoal text-white font-bold text-sm px-5 py-2.5 rounded-xl hover:opacity-90">🖨️ Print / Save 2-Page Clinic PDF</button>
           <button onclick="clearAllData()" class="bg-stone-200 text-charcoal font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-stone-300">🧹 Clear Screen &amp; Reset</button>
         </div>
       </section>
@@ -352,7 +352,7 @@
     </main>
   </div>
 
-  <!-- 3-PAGE A4 PRINT REPORT -->
+  <!-- 2-PAGE A4 PRINT REPORT -->
   <div id="print-report"></div>
 
   <script>
@@ -987,138 +987,183 @@
       const optLabels = { 1: 'None', 2: 'A little', 3: 'Some', 4: 'Most', 5: 'All' };
       const k10Rows = K10_QUESTIONS.map((q, i) => `
         <tr style="border-bottom:1px solid #e5e7eb;">
-          <td style="padding:3px 6px; font-size:9px;">${i+1}. ${q.text}</td>
-          <td style="padding:3px 6px; font-size:9px; font-weight:700; text-align:right;">${optLabels[state.k10[i]]} (${state.k10[i]}/5)</td>
+          <td style="padding:2px 5px; font-size:8px;">${i+1}. ${q.text}</td>
+          <td style="padding:2px 5px; font-size:8px; font-weight:700; text-align:right; white-space:nowrap;">${optLabels[state.k10[i]]} (${state.k10[i]}/5)</td>
         </tr>
       `).join('');
-      const carerRows = CARER_ITEMS.map(item => `
-        <div style="font-size:8.8px; margin-bottom:2px;">${state.carerChecks[item.id] ? '☑' : '☐'} ${item.label}</div>
-      `).join('');
+      const carerStatus = id => state.carerChecks[id] ? '☑' : '☐';
       const riskRows = RISK_ITEMS.map(item => `
-        <div style="font-size:9px; margin-bottom:2px; ${state.riskChecks[item.id] && item.critical ? 'color:#991B1B; font-weight:700;' : ''}">${state.riskChecks[item.id] ? '☑' : '☐'} ${item.label}</div>
+        <div style="font-size:8px; margin-bottom:1.5px; ${state.riskChecks[item.id] && item.critical ? 'color:#991B1B; font-weight:700;' : ''}">${state.riskChecks[item.id] ? '☑' : '☐'} ${item.label}</div>
       `).join('');
 
       document.getElementById('print-report').innerHTML = `
-        <!-- PAGE 1: YOUTH SAFETY PLAN + PARENT/CARER HOME SAFETY AGREEMENT -->
+        <!-- PAGE 1: YOUNG PERSON & FAMILY TAKE-HOME (SAFETY PLAN + GENTLE HOME SAFETY) -->
         <div class="print-page print-page-break" style="font-family:'Plus Jakarta Sans',sans-serif;">
           <div>
-            <div style="display:flex; justify-content:space-between; border-bottom:2px solid #241F1C; padding-bottom:6px; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #241F1C; padding-bottom:6px; margin-bottom:8px;">
               <div>
-                <div style="font-size:9px; font-weight:700; text-transform:uppercase; color:#3A6B5C;">Page 1 of 3 • Youth &amp; Family Safety Plan</div>
-                <h1 style="font-family:'Fraunces',serif; font-size:19px; font-weight:700; margin:1px 0 0 0;">My Cultural Safety Plan</h1>
+                <div style="font-size:9px; font-weight:700; text-transform:uppercase; color:#3A6B5C;">Page 1 of 2 • Take-Home Copy for Young Person &amp; Family</div>
+                <h1 style="font-family:'Fraunces',serif; font-size:20px; font-weight:700; margin:1px 0 0 0;">My Cultural Safety Plan &amp; Safe Home</h1>
               </div>
               <div style="text-align:right; font-size:9.5px; color:#594D46;">
                 <div><strong>Name:</strong> ${val('sp-name')}</div>
                 <div><strong>Date:</strong> ${today}</div>
               </div>
             </div>
+
+            <!-- BRIEF ASSESSMENT SNAPSHOT FOR YOUNG PERSON & FAMILY (WARM, PLAIN-LANGUAGE) -->
+            <div style="border:1px solid #cce0d4; background:#F2F7F4; border-radius:8px; padding:7px 10px; margin-bottom:7px; font-size:8.7px; line-height:1.35;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+                <strong style="color:#2E5A4C; font-size:9.2px;">How You're Travelling Today (Brief Check-In Snapshot)</strong>
+                <span style="background:${dist.badgeBg}; color:${dist.badgeFg}; border:1px solid ${dist.badgeFg}; font-weight:700; padding:1px 7px; border-radius:99px; font-size:8px;">${dist.label}</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px 12px;">
+                <div><strong>Strong right now:</strong> ${domains.filter(d => state.sewb[d.id] === 'strong').map(d => d.name).join(', ') || 'Building strengths together'}</div>
+                <div><strong>Where we're lending extra support:</strong> ${domains.filter(d => state.sewb[d.id] === 'care').map(d => d.name).join(', ') || 'Keeping things steady'}</div>
+              </div>
+              <div style="margin-top:2px; color:#594D46;"><strong>Next check-in / follow-up:</strong> ${val('clin-plan-notes') !== '—' ? val('clin-plan-notes') : 'Stay connected with your safe mob &amp; local clinic team.'}</div>
+            </div>
+
             <div style="border:1px solid #d6ccc2; border-radius:10px; padding:5px; margin-bottom:7px; text-align:center;">
-              <svg viewBox="0 0 360 320" style="width:100%; max-width:230px; height:auto; margin:0 auto; display:block;">${svgInner}</svg>
+              <svg viewBox="0 0 360 320" style="width:100%; max-width:225px; height:auto; margin:0 auto; display:block;">${svgInner}</svg>
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:9px; margin-bottom:7px;">
-              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:6px; padding:6px;"><strong style="color:#B54A2C;">1. Warning Signs</strong><div style="margin-top:2px;">${val('sp-warning')}</div></div>
-              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:6px; padding:6px;"><strong style="color:#2E5A4C;">2. Ways I Stay Steady</strong><div style="margin-top:2px;">${val('sp-coping')}</div></div>
-              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:6px; padding:6px;"><strong>3. Safe Places</strong><div style="margin-top:2px;">${val('sp-places')}</div></div>
-              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:6px; padding:6px;"><strong>4. My Safe Mob &amp; Adults</strong><div style="margin-top:2px;">${val('sp-people')}</div></div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; font-size:9.2px; margin-bottom:8px;">
+              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:7px; padding:7px;">
+                <strong style="color:#B54A2C;">1. When Things Feel Heavy (Warning Signs)</strong>
+                <div style="margin-top:3px;">${val('sp-warning')}</div>
+              </div>
+              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:7px; padding:7px;">
+                <strong style="color:#2E5A4C;">2. Ways I Stay Steady</strong>
+                <div style="margin-top:3px;">${val('sp-coping')}</div>
+              </div>
+              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:7px; padding:7px;">
+                <strong>3. Safe Places I Can Go</strong>
+                <div style="margin-top:3px;">${val('sp-places')}</div>
+              </div>
+              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:7px; padding:7px;">
+                <strong>4. My Safe Mob &amp; Adults</strong>
+                <div style="margin-top:3px;">${val('sp-people')}</div>
+              </div>
             </div>
-            <div style="border:1px solid #cce0d4; background:#F2F7F4; border-radius:6px; padding:6px; font-size:9px; margin-bottom:7px;">
+
+            <div style="border:1px solid #cce0d4; background:#F2F7F4; border-radius:7px; padding:7px; font-size:9.2px; margin-bottom:8px;">
               <strong style="color:#2E5A4C;">5. What Keeps My Spirit Strong:</strong> ${val('sp-strength')}
             </div>
-            <div style="border:1.5px solid #D97706; background:#FFFBEB; border-radius:8px; padding:7px;">
-              <div style="font-size:9.5px; font-weight:800; color:#92400E; margin-bottom:3px;">PARENT / CARER HOME SAFETY AGREEMENT</div>
-              <div style="font-size:8.8px; margin-bottom:4px;"><strong>Carer:</strong> ${val('carer-name')} (${val('carer-rel')}) &nbsp;|&nbsp; <strong>Phone:</strong> ${val('carer-phone')}</div>
-              ${carerRows}
-              <div style="font-size:8.8px; margin-top:4px;"><strong>Home Actions:</strong> ${val('carer-notes')}</div>
-              <div style="display:flex; justify-content:space-between; font-size:8.5px; margin-top:10px; border-top:1px dashed #D97706; padding-top:4px;">
-                <span>Carer Signature: __________________________</span>
+
+            <!-- GENTLE, LOW-DETAIL HOME SAFETY / LETHAL MEANS BOX (SAFE FOR CURIOUS MINDS) -->
+            <div style="border:1.5px solid #D97706; background:#FFFBEB; border-radius:8px; padding:9px;">
+              <div style="font-size:10px; font-weight:800; color:#92400E; margin-bottom:3px;">KEEPING OUR HOME SAFE &amp; SUPPORTIVE (FOR PARENTS / CARERS)</div>
+              <div style="font-size:8.8px; color:#594D46; margin-bottom:5px;">
+                <strong>Trusted Adult:</strong> ${val('carer-name')} (${val('carer-rel')}) &nbsp;|&nbsp; <strong>Phone:</strong> ${val('carer-phone')}
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; font-size:8.8px; line-height:1.35;">
+                <div>${carerStatus('c_meds')} Keep all medicines &amp; household products stored safely away.</div>
+                <div>${carerStatus('c_sharps')} Put away tools or everyday items that could cause harm.</div>
+                <div>${carerStatus('c_supervision')} Keep close, calm check-ins and stay nearby during tough moments.</div>
+                <div>${carerStatus('c_calm')} Listen with a calm voice and help try the steps in Box 2 first.</div>
+                <div>${carerStatus('c_crisis')} Save 13YARN, Kids Helpline &amp; 000 in phone for quick support.</div>
+                <div>${carerStatus('c_followup')} Support getting to the next clinic / yarning check-in.</div>
+              </div>
+              <div style="font-size:8.8px; margin-top:6px;"><strong>Our Family Check-In Notes:</strong> ${val('carer-notes')}</div>
+              <div style="display:flex; justify-content:space-between; font-size:8.5px; margin-top:12px; border-top:1px dashed #D97706; padding-top:5px;">
+                <span>Parent / Carer Signature: ___________________________</span>
                 <span>Date: ____ / ____ / 20____</span>
               </div>
             </div>
           </div>
-          <div style="border:1.5px solid #B54A2C; border-radius:6px; padding:6px; font-size:9px; display:flex; justify-content:space-between;">
-            <span><strong>24/7 Support:</strong> 13YARN (13 92 76) • Kids Helpline (1800 55 1800) • Lifeline (13 11 14)</span>
+
+          <div style="border:1.5px solid #B54A2C; border-radius:7px; padding:7px 9px; font-size:9.2px; display:flex; justify-content:space-between; align-items:center;">
+            <span><strong>24/7 Free Support:</strong> 13YARN (13 92 76) • Kids Helpline (1800 55 1800) • Lifeline (13 11 14)</span>
             <strong style="color:#B54A2C;">Emergency: 000</strong>
           </div>
         </div>
 
-        <!-- PAGE 2: K10, SEWB PROFILE & STRUCTURED RISK TRIAGE -->
-        <div class="print-page print-page-break" style="font-family:'Plus Jakarta Sans',sans-serif;">
-          <div>
-            <div style="display:flex; justify-content:space-between; border-bottom:2px solid #241F1C; padding-bottom:6px; margin-bottom:10px;">
-              <div>
-                <div style="font-size:9px; font-weight:700; text-transform:uppercase; color:#B54A2C;">Page 2 of 3 • Clinic / ED Triage Summary</div>
-                <h1 style="font-family:'Fraunces',serif; font-size:19px; font-weight:700; margin:1px 0 0 0;">K10, SEWB &amp; Risk Assessment</h1>
-              </div>
-              <div style="text-align:right; font-size:9.5px; color:#594D46;">
-                <div><strong>Name:</strong> ${val('sp-name')} (${val('clin-age')})</div>
-                <div><strong>Setting:</strong> ${val('clin-setting')} | ${today}</div>
-              </div>
-            </div>
-            <div style="background:${risk.bg}; color:${risk.fg}; border:2px solid ${risk.border}; border-radius:8px; padding:8px 12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
-              <div>
-                <div style="font-size:8.5px; font-weight:800; text-transform:uppercase;">${risk.ats}</div>
-                <div style="font-size:13px; font-weight:800;">Risk Tier: ${risk.tier}</div>
-              </div>
-              <div style="text-align:right;">
-                <div style="font-size:8.5px;">K10 Total</div>
-                <div style="font-size:17px; font-weight:800;">${dist.total} / 50</div>
-              </div>
-            </div>
-            <div style="border:1px solid #d6ccc2; border-radius:8px; padding:8px; margin-bottom:8px;">
-              <strong style="font-size:9.5px; text-transform:uppercase; display:block; margin-bottom:4px;">Structured Youth Mental Health &amp; Child Safety Risk Screen</strong>
-              ${riskRows}
-            </div>
-            <table style="width:100%; border-collapse:collapse; border:1px solid #d6ccc2; margin-bottom:8px;">${k10Rows}</table>
-            <div style="border:1px solid #d6ccc2; border-radius:8px; padding:8px; font-size:9px;">
-              <strong style="text-transform:uppercase; font-size:9.5px;">SEWB Domain Status</strong>
-              <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:3px; margin-top:4px;">
-                ${domains.map(d => `<div><strong>${d.name}:</strong> ${state.sewb[d.id] === 'strong' ? 'Strong / Deadly' : state.sewb[d.id] === 'care' ? 'Needs Support' : 'Steady / Alright'}</div>`).join('')}
-              </div>
-            </div>
-          </div>
-          <div style="font-size:8.5px; color:#594D46; display:flex; justify-content:space-between; border-top:1px dashed #d6ccc2; padding-top:5px;">
-            <span>Decision-support aid only — does not replace clinical judgment.</span>
-            <span>Clinician: ${val('clin-worker')}</span>
-          </div>
-        </div>
-
-        <!-- PAGE 3: IN-DEPTH CLINICAL FORMULATION & GUIDELINE NEXT STEPS -->
+        <!-- PAGE 2: DEDICATED CLINICAL INFORMATION (WHOLE ASSESSMENT) -->
         <div class="print-page" style="font-family:'Plus Jakarta Sans',sans-serif;">
           <div>
-            <div style="display:flex; justify-content:space-between; border-bottom:2px solid #241F1C; padding-bottom:6px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #241F1C; padding-bottom:5px; margin-bottom:7px;">
               <div>
-                <div style="font-size:9px; font-weight:700; text-transform:uppercase; color:#B54A2C;">Page 3 of 3 • Clinical Formulation &amp; Action Plan</div>
-                <h1 style="font-family:'Fraunces',serif; font-size:19px; font-weight:700; margin:1px 0 0 0;">Formulation &amp; Next Steps</h1>
+                <div style="font-size:8.5px; font-weight:700; text-transform:uppercase; color:#B54A2C;">Page 2 of 2 • Clinical Record Only (Do Not Hand to Young Person)</div>
+                <h1 style="font-family:'Fraunces',serif; font-size:17px; font-weight:700; margin:1px 0 0 0;">Clinical Assessment, Risk Triage &amp; Formulation</h1>
               </div>
-              <div style="text-align:right; font-size:9.5px; color:#594D46;">
-                <div><strong>Referral/With:</strong> ${val('clin-referral')}</div>
-                <div><strong>Date:</strong> ${today}</div>
+              <div style="text-align:right; font-size:8.3px; color:#594D46; line-height:1.3;">
+                <div><strong>Name:</strong> ${val('sp-name')} (${val('clin-age')}) &nbsp;|&nbsp; <strong>Date:</strong> ${today}</div>
+                <div><strong>Setting:</strong> ${val('clin-setting')} &nbsp;|&nbsp; <strong>With:</strong> ${val('clin-referral')}</div>
               </div>
             </div>
-            <div style="border:1px solid #d6ccc2; background:#F8FAFC; border-radius:8px; padding:10px; margin-bottom:10px; font-size:9.5px; line-height:1.45;">
-              <strong style="font-size:10px; text-transform:uppercase; display:block; margin-bottom:4px;">In-Depth Clinical Formulation</strong>
-              <p style="margin:0 0 5px 0;"><strong>Presenting Distress Profile:</strong> ${escapeHtml(form.presenting)}</p>
-              <p style="margin:0 0 5px 0;"><strong>Cultural &amp; SEWB Balance:</strong> ${escapeHtml(form.sewb)}</p>
-              <p style="margin:0 0 5px 0;"><strong>Risk &amp; Safety Formulation:</strong> ${escapeHtml(form.risk)}</p>
+
+            <!-- TRIAGE BANNER -->
+            <div style="background:${risk.bg}; color:${risk.fg}; border:2px solid ${risk.border}; border-radius:7px; padding:6px 10px; margin-bottom:7px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-size:7.8px; font-weight:800; text-transform:uppercase;">${risk.ats}</div>
+                <div style="font-size:11.5px; font-weight:800;">Suggested Risk Tier: ${risk.tier}</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:7.8px;">K10 Distress Total</div>
+                <div style="font-size:14px; font-weight:800;">${dist.total} / 50</div>
+              </div>
+            </div>
+
+            <!-- TWO-COLUMN CLINICAL DATA: K10 TABLE + RISK SCREEN & SEWB -->
+            <div style="display:grid; grid-template-columns:1fr 1.05fr; gap:7px; margin-bottom:7px;">
+              <div style="border:1px solid #d6ccc2; border-radius:6px; padding:6px;">
+                <strong style="font-size:8.3px; text-transform:uppercase; display:block; margin-bottom:3px;">K10 Item Responses (Past 4 Weeks)</strong>
+                <table style="width:100%; border-collapse:collapse;">${k10Rows}</table>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <div style="border:1px solid #d6ccc2; border-radius:6px; padding:6px;">
+                  <strong style="font-size:8.3px; text-transform:uppercase; display:block; margin-bottom:3px;">Structured Risk &amp; Child Safety Screen</strong>
+                  ${riskRows}
+                </div>
+                <div style="border:1px solid #d6ccc2; border-radius:6px; padding:6px; font-size:8px;">
+                  <strong style="font-size:8.3px; text-transform:uppercase; display:block; margin-bottom:2px;">SEWB Domain Status</strong>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:2px;">
+                    ${domains.map(d => `<div><strong>${d.name}:</strong> ${state.sewb[d.id] === 'strong' ? 'Strong' : state.sewb[d.id] === 'care' ? 'Needs Support' : 'Steady'}</div>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- LETHAL MEANS COUNSELLING RECORD (CLINICAL) -->
+            <div style="border:1px solid #D97706; background:#FFFBEB; border-radius:6px; padding:5px 7px; margin-bottom:7px; font-size:8px;">
+              <strong style="color:#92400E; text-transform:uppercase;">Lethal Means Counselling &amp; Home Safety Confirmed (Clinical Record):</strong>
+              Meds locked: ${state.carerChecks['c_meds'] ? 'Yes' : 'Pending'} &nbsp;|&nbsp;
+              Sharps/cords secured: ${state.carerChecks['c_sharps'] ? 'Yes' : 'Pending'} &nbsp;|&nbsp;
+              Active supervision: ${state.carerChecks['c_supervision'] ? 'Yes' : 'Pending'} &nbsp;|&nbsp;
+              Crisis contacts given: ${state.carerChecks['c_crisis'] ? 'Yes' : 'Pending'}
+            </div>
+
+            <!-- CLINICAL FORMULATION -->
+            <div style="border:1px solid #d6ccc2; background:#F8FAFC; border-radius:6px; padding:7px; margin-bottom:7px; font-size:8.4px; line-height:1.38;">
+              <strong style="font-size:8.8px; text-transform:uppercase; display:block; margin-bottom:3px;">In-Depth Clinical Formulation</strong>
+              <p style="margin:0 0 3px 0;"><strong>Presenting Distress Profile:</strong> ${escapeHtml(form.presenting)}</p>
+              <p style="margin:0 0 3px 0;"><strong>Cultural &amp; SEWB Balance:</strong> ${escapeHtml(form.sewb)}</p>
+              <p style="margin:0 0 3px 0;"><strong>Risk &amp; Safety Formulation:</strong> ${escapeHtml(form.risk)}</p>
               <p style="margin:0;"><strong>Additional MSE / Observations:</strong> ${val('clin-extra-formulation')}</p>
             </div>
-            <div style="border:1.5px solid ${risk.border}; background:#fff; border-radius:8px; padding:10px; margin-bottom:10px; font-size:9.5px;">
-              <strong style="font-size:10px; text-transform:uppercase; color:${risk.fg}; display:block; margin-bottom:4px;">Guideline-Aligned Recommended Next Steps (${risk.tier})</strong>
-              <ul style="margin:0; padding-left:16px; line-height:1.5;">
+
+            <!-- GUIDELINE NEXT STEPS -->
+            <div style="border:1.5px solid ${risk.border}; background:#fff; border-radius:6px; padding:7px; margin-bottom:7px; font-size:8.3px;">
+              <strong style="font-size:8.6px; text-transform:uppercase; color:${risk.fg}; display:block; margin-bottom:2px;">Guideline-Aligned Next Steps (${risk.tier})</strong>
+              <ul style="margin:0; padding-left:15px; line-height:1.38;">
                 ${risk.actions.map(a => `<li>${escapeHtml(a)}</li>`).join('')}
               </ul>
             </div>
-            <div style="border:1px solid #d6ccc2; border-radius:8px; padding:10px; font-size:9.5px; min-height:70mm;">
-              <strong style="font-size:10px; text-transform:uppercase; display:block; margin-bottom:4px;">Handover, Referral &amp; Follow-Up Plan</strong>
-              <div style="line-height:1.6;">${val('clin-plan-notes')}</div>
+
+            <!-- HANDOVER & FOLLOW-UP -->
+            <div style="border:1px solid #d6ccc2; border-radius:6px; padding:7px; font-size:8.4px; min-height:24mm;">
+              <strong style="font-size:8.6px; text-transform:uppercase; display:block; margin-bottom:2px;">Agreed Handover, Referral &amp; Follow-Up Plan</strong>
+              <div style="line-height:1.45;">${val('clin-plan-notes')}</div>
             </div>
           </div>
-          <div style="font-size:9px; color:#241F1C; border-top:1.5px solid #241F1C; padding-top:8px;">
+
+          <div style="font-size:8.3px; color:#241F1C; border-top:1.5px solid #241F1C; padding-top:5px;">
             <div style="display:flex; justify-content:space-between;">
-              <span>Clinician / SEWB Worker Signature: ___________________________</span>
+              <span>Clinician / SEWB Worker: ${val('clin-worker')} &nbsp; Sig: ______________________</span>
               <span>Review Date: ____ / ____ / 20____</span>
             </div>
-            <div style="font-size:8px; color:#594D46; margin-top:4px;">Zero-Storage Privacy: Generated locally in browser RAM. Aligned with Australian Privacy Principles (APPs).</div>
+            <div style="font-size:7.5px; color:#594D46; margin-top:2px;">Decision-support aid only — does not replace clinical judgment. Zero-storage RAM-only (APP aligned).</div>
           </div>
         </div>
       `;

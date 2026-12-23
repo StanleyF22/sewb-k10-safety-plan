@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none';" />
-  <title>First Nations Youth SEWB Check-In (K10) &amp; Cultural Safety Plan</title>
+  <title>First Nations Youth SEWB Check-In &amp; Cultural Safety Plan</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,14 +14,13 @@
       theme: {
         extend: {
           colors: {
-            sand: '#FAF5EE',
-            sandDark: '#EFE6D8',
-            ochre: '#C87D32',
-            ochreLight: '#F4E3CE',
+            bg: 'var(--c-bg)',
+            surface: 'var(--c-surface)',
+            accent: 'var(--c-accent)',
+            accent2: 'var(--c-accent2)',
+            accentLight: 'var(--c-accent-light)',
             terracotta: '#B54A2C',
             terracottaLight: '#F6DFD8',
-            eucalyptus: '#3A6B5C',
-            eucalyptusLight: '#DCEBE5',
             charcoal: '#241F1C',
             earth: '#594D46'
           },
@@ -36,109 +34,53 @@
   </script>
   <style>
     :root {
-      --region-bg: #FAF5EE;
-      --region-surface: #EFE6D8;
-      --region-accent: #3A6B5C;
-      --region-accent-2: #C87D32;
-      --region-header-bg: #EFE6D8;
-      --region-badge-bg: #DCEBE5;
-      --region-badge-text: #241F1C;
+      --c-bg: #F6EFEA;
+      --c-surface: #DFEFEF;
+      --c-accent: #0F766E;
+      --c-accent2: #C25E3B;
+      --c-accent-light: #DCEBE5;
     }
-    body[data-region="broome"] {
-      --region-bg: #F6EFEA;
-      --region-surface: #DFEFEF;
-      --region-accent: #0F766E;
-      --region-accent-2: #C25E3B;
-      --region-header-bg: #D4ECEC;
-      --region-badge-bg: #FCE7DC;
-      --region-badge-text: #7C2D12;
-    }
-    body[data-region="kriol"] {
-      --region-bg: #F4EFE6;
-      --region-surface: #E7DFC9;
-      --region-accent: #854D0E;
-      --region-accent-2: #3F6212;
-      --region-header-bg: #E5D9BE;
-      --region-badge-bg: #FEF08A;
-      --region-badge-text: #422006;
-    }
-    body[data-region="tsv"] {
-      --region-bg: #F5F2EB;
-      --region-surface: #E6ECF2;
-      --region-accent: #1D4E89;
-      --region-accent-2: #B45309;
-      --region-header-bg: #DCE7F2;
-      --region-badge-bg: #FDE68A;
-      --region-badge-text: #78350F;
+    body[data-region="kimberley"] {
+      --c-bg: #F6EFEA;
+      --c-surface: #DFEFEF;
+      --c-accent: #0F766E;
+      --c-accent2: #C25E3B;
+      --c-accent-light: #DCEBE5;
     }
     body[data-region="fnq"] {
-      --region-bg: #F2F7F4;
-      --region-surface: #DCEBE5;
-      --region-accent: #1B5E4A;
-      --region-accent-2: #C87D32;
-      --region-header-bg: #D2E8DE;
-      --region-badge-bg: #FEF3C7;
-      --region-badge-text: #1B5E4A;
+      --c-bg: #F2F7F4;
+      --c-surface: #DCEBE5;
+      --c-accent: #1B5E4A;
+      --c-accent2: #C87D32;
+      --c-accent-light: #DCEBE5;
     }
     body[data-region="tsi"] {
-      --region-bg: #ECF6FA;
-      --region-surface: #D0E8F2;
-      --region-accent: #0369A1;
-      --region-accent-2: #0D9488;
-      --region-header-bg: #C4E4F2;
-      --region-badge-bg: #CCFBF1;
-      --region-badge-text: #115E59;
+      --c-bg: #ECF6FA;
+      --c-surface: #D0E8F2;
+      --c-accent: #0369A1;
+      --c-accent2: #0D9488;
+      --c-accent-light: #CCFBF1;
     }
-
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      background-color: var(--region-bg);
+      background-color: var(--c-bg);
       color: #241F1C;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-      transition: background-color 0.35s ease;
-    }
-    #region-header {
-      background-color: var(--region-header-bg) !important;
-      transition: background-color 0.35s ease;
-    }
-    #region-theme-badge {
-      background-color: var(--region-badge-bg);
-      color: var(--region-badge-text);
-    }
-    .region-accent-bar {
-      background-color: var(--region-accent) !important;
-      transition: background-color 0.35s ease;
+      transition: background-color 0.3s ease;
     }
     h1, h2, h3, .font-display { font-family: 'Fraunces', Georgia, serif; }
-    .dot-pattern {
-      background-image: radial-gradient(var(--region-accent-2) 1.25px, transparent 1.25px);
+    .motif-bg {
+      background-image: radial-gradient(var(--c-accent2) 1.25px, transparent 1.25px);
       background-size: 18px 18px;
     }
-
-    /* === DEDICATED 2-PAGE A4 PRINT LAYOUT (NO REGION LABELS) === */
+    /* === 2-PAGE A4 PRINT LAYOUT (PAGE 1: USER & FAMILY | PAGE 2: CLINICAL, NO REGION LABELS) === */
     #print-report { display: none; }
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 10mm;
-      }
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      html, body {
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #ffffff !important;
-        width: 100% !important;
-      }
+      @page { size: A4 portrait; margin: 10mm; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; width: 100% !important; }
       #screen-app { display: none !important; }
-      #print-report {
-        display: block !important;
-        width: 100% !important;
-        color: #241F1C !important;
-      }
+      #print-report { display: block !important; width: 100% !important; color: #241F1C !important; }
       .print-page {
         box-sizing: border-box;
         width: 100%;
@@ -150,313 +92,171 @@
         page-break-inside: avoid;
         break-inside: avoid;
       }
-      .print-page-break {
-        page-break-after: always;
-        break-after: page;
-      }
+      .print-page-break { page-break-after: always; break-after: page; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col" data-region="broome">
+<body class="min-h-screen flex flex-col" data-region="kimberley">
 
-  <!-- INTERACTIVE SCREEN APP -->
   <div id="screen-app" class="min-h-screen flex flex-col">
-
     <!-- TOP 24/7 BANNER -->
-    <div class="bg-charcoal text-sand text-xs sm:text-sm py-2 px-3 sm:px-6 sticky top-0 z-50 shadow-md">
+    <div class="bg-charcoal text-white text-xs sm:text-sm py-2 px-3 sm:px-6 sticky top-0 z-50 shadow-md">
       <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5 font-semibold">
-          <span class="inline-block w-2 h-2 rounded-full bg-ochre animate-pulse"></span>
-          <span>24/7 First Nations Youth Support:</span>
-        </div>
+        <span class="font-semibold">24/7 Support:</span>
         <div class="flex flex-wrap items-center gap-1.5">
-          <a href="tel:139276" class="bg-ochre text-white font-bold px-2.5 py-1 rounded-lg">📞 13YARN (13 92 76)</a>
-          <a href="tel:1800551800" class="bg-sky-700 text-white font-semibold px-2.5 py-1 rounded-lg">🧒 Kids Helpline</a>
+          <a href="tel:139276" class="bg-accent2 text-white font-bold px-2.5 py-1 rounded-lg">13YARN (13 92 76)</a>
+          <a href="tel:1800551800" class="bg-sky-700 text-white font-semibold px-2.5 py-1 rounded-lg">Kids Helpline</a>
           <a href="tel:131114" class="bg-stone-700 text-white font-semibold px-2.5 py-1 rounded-lg">Lifeline (13 11 14)</a>
-          <a href="tel:000" class="bg-terracotta text-white font-bold px-2.5 py-1 rounded-lg">🚨 000</a>
+          <a href="tel:000" class="bg-terracotta text-white font-bold px-2.5 py-1 rounded-lg">000</a>
         </div>
       </div>
     </div>
 
-    <!-- REGIONAL ACCENT + NATURAL VOICE NARRATOR BAR -->
-    <div class="region-accent-bar text-white text-xs py-2 px-3 sm:px-6">
+    <!-- NATURAL VOICE NARRATOR BAR -->
+    <div class="bg-accent text-white text-xs py-2 px-3 sm:px-6 transition-colors">
       <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="narrateFullOverview()" class="bg-white text-charcoal font-bold px-3 py-1 rounded-lg hover:opacity-90 flex items-center gap-1">
+          <button type="button" onclick="narrateFullOverview()" class="bg-white text-charcoal font-bold px-3 py-1 rounded-lg hover:opacity-90">
             🔊 Read This Page To Me
           </button>
           <button type="button" onclick="stopNarration()" class="bg-black/30 text-white font-bold px-2.5 py-1 rounded-lg hover:bg-black/40">
-            ⏹ Stop Voice
+            ⏹ Stop
           </button>
           <label class="flex items-center gap-1 bg-black/20 px-2 py-0.5 rounded-lg">
             <span>🎙️</span>
-            <select id="narrator-voice-select" onchange="onVoiceSelect(this.value)" class="bg-transparent text-white font-semibold text-xs outline-none max-w-[170px] cursor-pointer">
-              <option value="" class="text-charcoal">Auto Australian Voice</option>
+            <select id="narrator-voice-select" onchange="narratorState.voiceURI = this.value" class="bg-transparent text-white font-semibold text-xs outline-none max-w-[160px] cursor-pointer">
+              <option value="" class="text-charcoal">Auto AU Voice</option>
             </select>
           </label>
           <label class="flex items-center gap-1 bg-black/20 px-2 py-0.5 rounded-lg">
             <span>Pace:</span>
-            <select id="narrator-rate-select" onchange="narratorState.rate = parseFloat(this.value)" class="bg-transparent text-white font-semibold text-xs outline-none cursor-pointer">
+            <select onchange="narratorState.rate = parseFloat(this.value)" class="bg-transparent text-white font-semibold text-xs outline-none cursor-pointer">
               <option value="0.82" class="text-charcoal">Gentle</option>
               <option value="0.90" class="text-charcoal" selected>Natural</option>
               <option value="1.00" class="text-charcoal">Normal</option>
             </select>
           </label>
         </div>
-        <span id="region-pill-label" class="font-semibold bg-black/20 px-3 py-0.5 rounded-full">🌅 Broome / Kimberley Theme</span>
+        <span class="font-semibold bg-black/20 px-3 py-0.5 rounded-full">🔒 Zero-Storage Private Check-In</span>
       </div>
     </div>
 
-    <!-- HEADER WITH DISTINCT REGIONAL THEME SELECTOR -->
-    <header id="region-header" class="relative border-b border-amber-900/10 overflow-hidden">
-      <div class="dot-pattern opacity-15 absolute inset-0 pointer-events-none"></div>
+    <!-- HEADER WITH ONE-TAP REGION SWITCHER -->
+    <header class="relative bg-surface border-b border-black/10 overflow-hidden transition-colors">
+      <div class="motif-bg opacity-15 absolute inset-0 pointer-events-none"></div>
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 relative space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
           <div class="space-y-2 max-w-2xl">
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="region-theme-badge" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                🌅 Broome &amp; Kimberley Youth
-              </span>
-            </div>
-            <h1 class="text-2xl sm:text-4xl font-bold text-charcoal leading-tight">
-              First Nations Youth SEWB Check-In &amp; Cultural Safety Plan
+            <span id="region-badge" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white text-charcoal border border-black/10">
+              🌅 Kimberley Youth • 4WD &amp; Boab Edition
+            </span>
+            <h1 id="region-heading" class="text-2xl sm:text-4xl font-bold text-charcoal leading-tight">
+              Kimberley Youth SEWB Check-In &amp; Safety Plan
             </h1>
-            <p id="region-subtitle" class="text-earth text-sm sm:text-base leading-relaxed">
-              Pick your region to tailor the local artwork, visual metaphors, voice, and support services. Region labels stay off the printed clinical plan.
+            <p id="region-subtitle" class="text-earth text-sm sm:text-base">
+              What now, whatkine! Your 4WD reflects how you're travelling — the lower a score, the more wear and tear shows on the body, glass, tyres, and engine.
             </p>
           </div>
 
-          <!-- REGIONAL THEME PICKER -->
-          <div class="bg-white/95 rounded-2xl p-3.5 border border-black/10 shadow-sm space-y-2 w-full md:w-auto min-w-[260px]">
-            <label for="dialect-selector" class="block text-xs font-bold text-charcoal">
-              📍 Choose Your Region Theme &amp; Voice:
-            </label>
-            <select id="dialect-selector" onchange="setRegionTheme(this.value)" class="w-full min-h-[44px] text-sm font-bold px-3 py-2 rounded-xl bg-charcoal text-sand border border-black/20 cursor-pointer">
-              <option value="broome" selected>🌅 Broome / Kimberley (4WD &amp; Boabs)</option>
-              <option value="tsi">🏝️ Torres Strait (Dinghy &amp; Fishing)</option>
-              <option value="kriol">🪃 Top End / NT (Billabong &amp; Rarrk)</option>
-              <option value="tsv">⛰️ Townsville / NQ (Castle Hill)</option>
-              <option value="fnq">🌴 FNQ (Rainforest &amp; Reef)</option>
-              <option value="standard">🌏 All First Nations Youth (Plain English)</option>
-            </select>
-            <p id="region-theme-note" class="text-[11px] text-earth">
-              Currently showing: <strong>4WD Pindan Trip &amp; Boab Tree</strong>
-            </p>
+          <!-- 3-REGION SWITCHER -->
+          <div class="bg-white/95 rounded-2xl p-3 border border-black/10 shadow-sm space-y-2 w-full md:w-auto min-w-[260px]">
+            <div class="text-xs font-bold text-charcoal">📍 Switch Region Version:</div>
+            <div class="grid grid-cols-1 gap-1.5" id="region-switcher">
+              <button type="button" onclick="setRegion('kimberley')" data-btn="kimberley" class="region-btn text-left text-xs font-bold px-3 py-2.5 rounded-xl border transition">
+                🌅 Kimberley Youth (4WD &amp; Boabs)
+              </button>
+              <button type="button" onclick="setRegion('fnq')" data-btn="fnq" class="region-btn text-left text-xs font-bold px-3 py-2.5 rounded-xl border transition">
+                🌴 Far North QLD (Spirit Tree)
+              </button>
+              <button type="button" onclick="setRegion('tsi')" data-btn="tsi" class="region-btn text-left text-xs font-bold px-3 py-2.5 rounded-xl border transition">
+                🏝️ Torres Strait (Dinghy &amp; Fishing)
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- STEP NAV -->
-        <nav class="flex flex-wrap gap-2 pt-2">
-          <a href="#step-sewb" class="bg-white/90 hover:bg-white text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">1. 🌳 Living SEWB</a>
-          <a href="#step-k10" class="bg-white/90 hover:bg-white text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">2. 💬 K10 Check-In</a>
-          <a href="#step-safety" class="bg-white/90 hover:bg-white text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">3. 🛡️ My Safety Plan</a>
-          <a href="#step-services" class="bg-white/90 hover:bg-white text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">4. 📞 Support Lines</a>
-          <button onclick="printSafetyPlan()" class="ml-auto bg-charcoal text-sand text-xs font-bold px-3.5 py-2 rounded-xl hover:opacity-90">🖨️ Print / Save 2-Page PDF</button>
+        <nav class="flex flex-wrap gap-2 pt-1">
+          <a href="#step-sewb" id="nav-metaphor" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">1. 4WD Pindan Trip</a>
+          <a href="#step-k10" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">2. K10 Check-In</a>
+          <a href="#step-safety" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">3. My Safety Plan</a>
+          <a href="#step-services" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">4. Support Lines</a>
+          <button onclick="printSafetyPlan()" class="ml-auto bg-charcoal text-white text-xs font-bold px-3.5 py-2 rounded-xl hover:opacity-90">🖨️ Print / Save 2-Page PDF</button>
         </nav>
       </div>
     </header>
 
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-      <!-- STEP 1: LIVING SEWB PICTURE + 7 DOMAINS -->
-      <section id="step-sewb" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-amber-900/10 space-y-6">
+      <!-- STEP 1: LIVING SEWB PICTURE -->
+      <section id="step-sewb" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-black/10 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-eucalyptus">Step 1 • What It Feels Like Inside</span>
-            <h2 id="picture-title" class="text-xl sm:text-2xl font-display font-bold text-charcoal">
-              Your Living SEWB Picture
-            </h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-accent">Step 1 • How Things Are Going Inside</span>
+            <h2 id="metaphor-title" class="text-xl sm:text-2xl font-display font-bold text-charcoal">Your 4WD Pindan Trip &amp; Boab Country</h2>
           </div>
-          <button type="button" onclick="narrateStep1()" class="self-start sm:self-auto bg-eucalyptusLight text-eucalyptus font-bold text-xs px-3 py-2 rounded-xl border border-eucalyptus/30 hover:opacity-90">
-            🔊 Listen to Step 1
-          </button>
+          <button type="button" onclick="narrateStep1()" class="self-start sm:self-auto bg-accentLight text-accent font-bold text-xs px-3 py-2 rounded-xl border border-accent/30">🔊 Listen to Step 1</button>
         </div>
 
-        <!-- DYNAMIC REGIONAL METAPHOR SWITCHER -->
-        <div id="metaphor-switcher" class="grid grid-cols-3 gap-2 w-full max-w-xl mx-auto bg-sandDark p-1.5 rounded-xl border border-amber-900/10"></div>
-
-        <!-- LIVE INTERNAL STATE BADGE -->
-        <div id="visual-distress-banner" class="max-w-3xl mx-auto rounded-xl px-4 py-2 text-xs sm:text-sm font-bold text-center bg-eucalyptusLight text-eucalyptus border border-eucalyptus/30">
+        <div id="visual-distress-banner" class="max-w-3xl mx-auto rounded-xl px-4 py-2 text-xs sm:text-sm font-bold text-center bg-accentLight text-accent border border-accent/30">
           Steady Inside (K10: 10/50)
         </div>
 
-        <!-- DYNAMIC INTERNAL-STATE SVG CANVAS -->
-        <div class="w-full max-w-3xl mx-auto bg-white rounded-2xl border border-amber-900/15 p-2 sm:p-4 shadow-inner overflow-hidden">
-          <svg id="sewb-wheel" viewBox="0 0 360 320" class="w-full h-auto max-h-[430px] mx-auto"></svg>
+        <div class="w-full max-w-3xl mx-auto bg-white rounded-2xl border border-black/10 p-2 sm:p-4 shadow-inner">
+          <svg id="sewb-visual" viewBox="0 0 360 320" class="w-full h-auto max-h-[420px] mx-auto"></svg>
         </div>
 
-        <!-- COMBINED INTERNAL CONFLICT + SELF-SOOTHING GUIDANCE BOX -->
-        <div id="strengths-guidance" class="max-w-3xl mx-auto rounded-2xl p-4 sm:p-5 bg-amber-50/90 border border-amber-400/50 text-sm text-charcoal space-y-2.5 shadow-xs"></div>
+        <div id="strengths-guidance" class="max-w-3xl mx-auto rounded-2xl p-4 bg-amber-50 border border-amber-300 text-sm text-charcoal space-y-1.5"></div>
 
-        <p id="metaphor-caption" class="text-sm text-center text-earth max-w-2xl mx-auto"></p>
-
-        <!-- 7 SEWB DOMAIN CARDS -->
         <div id="sewb-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </section>
 
-      <!-- STEP 2: K10 CHECK-IN -->
-      <section id="step-k10" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-amber-900/10 space-y-5">
+      <!-- STEP 2: K10 -->
+      <section id="step-k10" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-black/10 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-ochre">Step 2 • Past 4 Weeks</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-accent2">Step 2 • Past 4 Weeks</span>
             <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">K10 Yarning Check-In</h2>
-            <p class="text-xs sm:text-sm text-earth">Tap 🔊 next to any question to hear it read out in your region's voice.</p>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="narrateK10Intro()" class="bg-ochreLight text-charcoal font-bold text-xs px-3 py-2 rounded-xl border border-ochre/40 hover:opacity-90">
-              🔊 Listen to Step 2
-            </button>
-            <div id="k10-score-pill" class="bg-sand border border-amber-900/15 px-4 py-2 rounded-xl text-sm font-bold text-charcoal">
+            <button type="button" onclick="narrateK10Intro()" class="bg-surface text-charcoal font-bold text-xs px-3 py-2 rounded-xl border border-black/10">🔊 Listen</button>
+            <div class="bg-bg border border-black/15 px-4 py-2 rounded-xl text-sm font-bold text-charcoal">
               Score: <span id="k10-total">10</span> / 50
             </div>
           </div>
         </div>
-
         <div id="k10-list" class="space-y-3"></div>
-        <div id="k10-feedback" class="p-4 rounded-xl bg-eucalyptusLight border border-eucalyptus/30 text-sm text-charcoal"></div>
+        <div id="k10-feedback" class="p-4 rounded-xl bg-accentLight border border-accent/30 text-sm text-charcoal"></div>
       </section>
 
-      <!-- STEP 3: CULTURAL SAFETY PLAN (VOICE + VISUAL SUGGESTION CHIPS) -->
-      <section id="step-safety" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-amber-900/10 space-y-6">
+      <!-- STEP 3: SAFETY PLAN -->
+      <section id="step-safety" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-black/10 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Step 3 • My Personal Plan</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Step 3 • My Safety Plan</span>
             <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">My Cultural Safety Plan</h2>
-            <p class="text-xs sm:text-sm text-earth">No need to type if it's hard — tap the <strong>picture buttons</strong> or press <strong>🎙️ Speak</strong> to talk your answers in.</p>
+            <p class="text-xs sm:text-sm text-earth">Tap the <strong>picture buttons</strong> or press <strong>🎙️ Speak</strong> to add answers without typing.</p>
           </div>
-          <button type="button" onclick="narrateSafetyPlan()" class="self-start sm:self-auto bg-terracottaLight text-terracotta font-bold text-xs px-3 py-2 rounded-xl border border-terracotta/40 hover:opacity-90">
-            🔊 Listen to Step 3
-          </button>
+          <button type="button" onclick="narrateSafetyPlan()" class="bg-terracottaLight text-terracotta font-bold text-xs px-3 py-2 rounded-xl border border-terracotta/40">🔊 Listen</button>
         </div>
-
         <div id="sp-voice-status" class="hidden text-xs font-bold text-center py-2 px-3 rounded-xl bg-amber-100 text-amber-900 border border-amber-300"></div>
-
         <div id="safety-plan-fields" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-
         <div class="flex flex-wrap items-center gap-3 pt-2">
-          <button onclick="generateSafetySummary()" class="bg-eucalyptus text-white font-bold text-sm px-5 py-2.5 rounded-xl hover:opacity-90">
-            📄 Preview Summary
-          </button>
-          <button onclick="printSafetyPlan()" class="bg-charcoal text-sand font-bold text-sm px-5 py-2.5 rounded-xl hover:opacity-90">
-            🖨️ Print / Save 2-Page PDF
-          </button>
-          <button onclick="clearAllData()" class="bg-stone-200 text-charcoal font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-stone-300">
-            🧹 Clear Screen (Zero-Storage)
-          </button>
+          <button onclick="printSafetyPlan()" class="bg-charcoal text-white font-bold text-sm px-5 py-2.5 rounded-xl hover:opacity-90">🖨️ Print / Save 2-Page PDF</button>
+          <button onclick="clearAllData()" class="bg-stone-200 text-charcoal font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-stone-300">🧹 Clear Screen</button>
         </div>
-
-        <div id="compiled-summary" class="hidden p-5 rounded-xl bg-sandDark border border-amber-900/20 space-y-2 text-sm text-charcoal"></div>
       </section>
 
-      <!-- STEP 4: REGIONAL SUPPORT DIRECTORY -->
-      <section id="step-services" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-amber-900/10 space-y-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-eucalyptus">Step 4 • Reach Out Anytime</span>
-          <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">Support Services for Your Region</h2>
-        </div>
+      <!-- STEP 4: SERVICES -->
+      <section id="step-services" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-black/10 space-y-4">
+        <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">24/7 &amp; Local Support</h2>
         <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </section>
-
     </main>
   </div>
 
-  <!-- DEDICATED 2-PAGE PRINTABLE SAFETY PLAN (NO REGION LABELS) -->
+  <!-- 2-PAGE PRINT REPORT (PAGE 1: USER & FAMILY | PAGE 2: CLINICAL, NO REGION LABELS) -->
   <div id="print-report"></div>
 
   <script>
-    const SEWB_DOMAINS = [
-      { id: 'body', emoji: '🏃🏽', name: 'Body', desc: 'Sleep, tucker & strong energy', soothe: 'Move gently, drink cold water, or have a feed to calm your nervous system.' },
-      { id: 'mind', emoji: '🧠', name: 'Mind & Feelings', desc: 'Thoughts, worries & staying steady', soothe: 'Notice the warning signs early and name what hurts instead of bottling it up.' },
-      { id: 'family', emoji: '👨🏽‍👩🏽‍👧🏽‍👦🏽', name: 'Family & Mob', desc: 'Aunty, Uncle, parents, cousins & mob', soothe: 'Yarn with a safe Aunty, Uncle, or sibling so you aren’t carrying the weight alone.' },
-      { id: 'community', emoji: '🏘️', name: 'Community & Mates', desc: 'School, footy, youth hub & mates', soothe: 'Drop into a youth hub, training, or text a safe mate instead of disappearing.' },
-      { id: 'culture', emoji: '🪃', name: 'Culture & Pride', desc: 'Stories, language, art & identity', soothe: 'Use art, music, language, or stories from mob to steady yourself.' },
-      { id: 'country', emoji: '🌿', name: 'Country', desc: 'Land, saltwater, river & bush', soothe: 'Step outside—bare feet on dirt or sand, watch the water or sky—to reset.' },
-      { id: 'spirit', emoji: '✨', name: 'Spirit & Old People', desc: 'Inner peace & ancestors watching over', soothe: 'Take 5 slow breaths and know your Old People are backing you through this.' }
-    ];
-
-    const SAFETY_FIELDS = [
-      {
-        id: 'sp-name',
-        type: 'input',
-        label: '1. My Name / Preferred Name (optional)',
-        say: 'Your name, or the name you like to be called. You can leave this blank if you want.',
-        placeholder: 'e.g. Jarrah, Maya...',
-        chips: []
-      },
-      {
-        id: 'sp-warning',
-        type: 'textarea',
-        label: '2. My Warning Signs & Current Stressors',
-        say: 'What happens when things start getting heavy? Tap the pictures or press speak.',
-        placeholder: 'e.g. Staying in my room, not sleeping, school stress...',
-        chips: ['🛏️ Staying in bed', '😡 Getting angry fast', '😶 Feeling numb', '💔 Heart racing', '🙈 Pulling away from mob', '🌙 Can’t sleep']
-      },
-      {
-        id: 'sp-coping',
-        type: 'textarea',
-        label: '3. Healthy Ways I Self-Soothe',
-        say: 'What healthy things help you calm down when you feel heavy? Tap the pictures or press speak.',
-        placeholder: 'e.g. Music, walking on Country, cold water...',
-        chips: ['🎧 Music', '🌊 Beach / saltwater', '🚶🏽 Walk on Country', '🧊 Cold water on face', '🫁 5 slow breaths', '🎨 Drawing / art']
-      },
-      {
-        id: 'sp-places',
-        type: 'textarea',
-        label: '4. Safe Places I Can Go',
-        say: 'Where can you go to feel safe? Tap the pictures or press speak.',
-        placeholder: 'e.g. Aunty’s house, Youth Hub, park...',
-        chips: ['🏠 Aunty’s / Uncle’s house', '🏀 Youth Hub', '🏖️ Beach / river', '🏫 Wellbeing room', '🌳 Quiet park']
-      },
-      {
-        id: 'sp-people',
-        type: 'textarea',
-        label: '5. My Safe Mob & Trusted Adults',
-        say: 'Who are the safe people you can yarn with or call? Tap the pictures or press speak.',
-        placeholder: 'e.g. Aunty Sarah, Uncle, Youth Worker...',
-        chips: ['👩🏽 Aunty', '👨🏽 Uncle', '👵🏽 Elder / Nan / Pop', '🧑🏽 Youth Worker', '🩺 Clinic / Counsellor', '📞 13YARN (13 92 76)']
-      },
-      {
-        id: 'sp-strength',
-        type: 'textarea',
-        label: '6. What Makes My Spirit Strong & Keeps Me Going',
-        say: 'What matters to you and keeps your spirit strong? Tap the pictures or press speak.',
-        placeholder: 'e.g. My little siblings, footy, art, my culture...',
-        chips: ['👶🏽 Family / siblings', '🏈 Footy / sport', '🪃 My culture', '🎵 Music', '🐶 Pets / animals', '🌅 My future / dreams']
-      }
-    ];
-
-    const METAPHOR_COPY = {
-      tree: {
-        title: 'Spirit Tree: Leaning Under Pressure vs. Deep Anchor Roots',
-        conflict: 'When distress builds up inside, it can feel like a leaning trunk with cracks—stretched thin, tangled thoughts, wanting to snap or shut down.',
-        cope: 'Strong domains act as green shoots and anchor roots holding you steady so you can bend and breathe instead of breaking.'
-      },
-      garden: {
-        title: 'Bush Garden: Tangled Weeds vs. One Clear Patch',
-        conflict: 'When overwhelm hits, worries grow like thorny brambles and dry clay—making it easy to feel stuck or stop tending to yourself.',
-        cope: 'Strong domains stay alive inside a cleared patch of soil—reminding you where to water and care for yourself one small step at a time.'
-      },
-      car: {
-        title: '4WD Pindan Trip: Bogged & Overheating vs. Pulling Over Safely',
-        conflict: 'Internal stress can feel like driving blind with a fogged windscreen, red warning light, and steam under the bonnet—bogged in deep sand.',
-        cope: 'Strong domains act like clear glass, a working UHF radio, and recovery tracks so you can pull over, cool down, and call mob for a tow.'
-      },
-      boat: {
-        title: 'Dinghy & Reef Trip: Rough Swell vs. Dropping Anchor in Calm Water',
-        conflict: 'When worry builds up, it can feel like choppy swells, dark clouds over the reef, and salt spray in your eyes—trying to steer against the tide alone.',
-        cope: 'Strong domains act like your anchor, compass, and radio—helping you drop anchor near the island, steady the boat, and wait out the rough weather with mob.'
-      }
-    };
-
-    const REGION_METAPHORS = {
-      broome:   [ { id: 'car', label: '🚙 4WD Pindan' }, { id: 'tree', label: '🌳 Boab Tree' }, { id: 'garden', label: '🌺 Coastal Garden' } ],
-      tsi:      [ { id: 'boat', label: '🚤 Dinghy & Fishing' }, { id: 'tree', label: '🌴 Island Tree' }, { id: 'garden', label: '🐚 Reef Patch' } ],
-      kriol:    [ { id: 'tree', label: '🐊 Billabong Tree' }, { id: 'car', label: '🚙 Floodplain 4WD' }, { id: 'garden', label: '🌿 Bush Tucker' } ],
-      tsv:      [ { id: 'tree', label: '⛰️ Castle Hill Tree' }, { id: 'car', label: '🚙 Track 4WD' }, { id: 'garden', label: '🌺 Coastal Garden' } ],
-      fnq:      [ { id: 'tree', label: '🌴 Rainforest Tree' }, { id: 'garden', label: '🌺 Bush Garden' }, { id: 'car', label: '🚙 Mountain 4WD' } ],
-      standard: [ { id: 'tree', label: '🌳 Spirit Tree' }, { id: 'garden', label: '🌺 Bush Garden' }, { id: 'car', label: '🚙 4WD Trip' } ]
-    };
-
     const K10_QUESTIONS = [
       'Tired out for no good reason?',
       'Feeling nervous or worried?',
@@ -470,368 +270,203 @@
       'Feeling worthless?'
     ];
 
-    const K10_OPTIONS = [
-      { val: 1, label: 'None' },
-      { val: 2, label: 'A little' },
-      { val: 3, label: 'Some' },
-      { val: 4, label: 'Most' },
-      { val: 5, label: 'All' }
+    const SAFETY_FIELDS = [
+      { id: 'sp-name', type: 'input', label: '1. My Name (optional)', say: 'Your name or nickname.', placeholder: 'e.g. Jarrah, Maya...', chips: [] },
+      { id: 'sp-warning', type: 'textarea', label: '2. Warning Signs & Stressors', say: 'What happens when things get heavy?', placeholder: 'Staying in room, angry fast...', chips: ['🛏️ Staying in bed', '😡 Getting angry fast', '😶 Feeling numb', '🙈 Pulling away', '🌙 Can’t sleep'] },
+      { id: 'sp-coping', type: 'textarea', label: '3. Healthy Ways I Self-Soothe', say: 'What helps you calm down?', placeholder: 'Music, water, breathing...', chips: ['🎧 Music', '🌊 Beach / water', '🚶🏽 Walk on Country', '🧊 Cold water', '🫁 5 slow breaths', '🎨 Art'] },
+      { id: 'sp-places', type: 'textarea', label: '4. Safe Places I Can Go', say: 'Where can you go to feel safe?', placeholder: 'Aunty house, Youth Hub...', chips: ['🏠 Aunty/Uncle house', '🏀 Youth Hub', '🏖️ Beach / river', '🏫 Wellbeing room'] },
+      { id: 'sp-people', type: 'textarea', label: '5. My Safe Mob & Adults', say: 'Who can you yarn with?', placeholder: 'Aunty, Uncle, Youth Worker...', chips: ['👩🏽 Aunty', '👨🏽 Uncle', '👵🏽 Elder / Nan / Pop', '🧑🏽 Youth Worker', '📞 13YARN (13 92 76)'] },
+      { id: 'sp-strength', type: 'textarea', label: '6. What Keeps My Spirit Strong', say: 'What keeps you going?', placeholder: 'Family, culture, sport...', chips: ['👶🏽 Family / siblings', '🏈 Footy / sport', '🪃 My culture', '🎵 Music', '🌅 My future'] }
     ];
 
-    const REGIONAL_VOICE = {
-      broome: {
-        greeting: 'What now, whatkine. Welcome to your Broome check-in. Take your time — nothing you tap here is saved online.',
-        step1: 'Step one. Pick your local picture — 4WD Pindan Trip, Boab Spirit Tree, or Coastal Garden. Then tap Deadly, Alright for now, or Need Support.',
-        k10Intro: 'Step two. Thinking back over the last four weeks, tap how often you been feeling this way. Press the speaker button anytime if you want a question read out loud.',
-        safety: 'Step three. Your safety plan. No need to type if you don’t feel like it — tap the picture buttons or press Speak to talk your answers in.'
-      },
-      tsi: {
-        greeting: 'Wa, ya. You orait? Dis safe Torres Strait check-in jus for you. Take your time — nothing save online.',
-        step1: 'Step one. Choose your local picture — Dinghy and Fishing trip, Island Tree, or Reef Patch. Then tap Deadly, Alright for now, or Need Support.',
-        k10Intro: 'Step two. Think about last four weeks. Tap how often you feel like that. Press speaker button if you want me to read it out.',
-        safety: 'Step three. Your Safety Plan. Tap picture buttons or press Speak to talk your answers in.'
-      },
-      kriol: {
-        greeting: 'Wanim, mob. Yu orait? Diswan na yu check-in. Take yu time — nobodi can si or seibem diswan online.',
-        step1: 'Step wan. Pik det piksa bla yu — Billabong Tree, Floodplain 4WD, o Bush Tucker. Afta, tap hau yu filin — Deadly, Alright for now, o Need Support.',
-        k10Intro: 'Step tu. Tingkabat las foa wiks, tap hau yu bin filin. Press det spika baten enitaim if yu want mi ridim det kwestin.',
-        safety: 'Step tri. Yu seifti plen. Yu kin tap det piksa baten dem o press Speak blanga tok yu ansa.'
-      },
-      tsv: {
-        greeting: 'Hey mob, how ya goin. Welcome to your safe check-in. Take your time — nothing here gets saved or shared online.',
-        step1: 'Step one. Choose your picture — Castle Hill Tree, Track 4WD, or Coastal Garden. Then tap Deadly, Alright for now, or Need Support.',
-        k10Intro: 'Step two. Over the past four weeks, how often have you felt this way? Tap the speaker button anytime if you want a question read out.',
-        safety: 'Step three. Build your safety plan. Tap the picture buttons or press Speak to put your answers straight in.'
-      },
-      fnq: {
-        greeting: 'Whichway. How you traveling today? Take your time — nothing you tap on this page gets saved online.',
-        step1: 'Step one. Pick the picture that makes sense to you — Rainforest Tree, Bush Garden, or Mountain 4WD. Then tap Deadly, Alright for now, or Need Support.',
-        k10Intro: 'Step two. Thinking back over the last four weeks, tap how often things felt heavy. Tap the speaker button next to any question to hear it.',
-        safety: 'Step three. Your Cultural Safety Plan. Tap any picture button or press Speak to talk straight into the boxes.'
-      },
-      standard: {
-        greeting: 'Hey, welcome to your First Nations Youth check-in. Take your time — nothing you enter here is saved online.',
-        step1: 'Step one. Choose your picture — Spirit Tree, Bush Garden, or Four Wheel Drive. Then tap how each part of your life feels today.',
-        k10Intro: 'Step two. Thinking about the past four weeks, tap how often you have felt each one. Tap the speaker button next to any question to hear it read aloud.',
-        safety: 'Step three. Your Cultural Safety Plan. Tap any picture suggestion chip or press Speak to dictate your answers.'
-      }
-    };
-
-    const SERVICES_BY_REGION = {
-      common: [
-        { name: '13YARN (Aboriginal & TSI Crisis)', phone: '13 92 76', note: '24/7 free & confidential yarning with mob.' },
-        { name: 'Kids Helpline (Ages 5–25)', phone: '1800 55 1800', note: '24/7 free phone & webchat support.' },
-        { name: 'Lifeline Australia', phone: '13 11 14', note: '24/7 crisis support.' }
-      ],
-      broome: [
-        { name: 'BRAMS (Broome Regional Aboriginal Medical Service)', phone: '(08) 9194 4800', note: 'SEWB & youth health support in Broome.' },
-        { name: 'headspace Broome', phone: '(08) 9193 6222', note: 'Free youth mental health support (12–25).' }
-      ],
-      kriol: [
-        { name: 'Danila Dilba Health Service (Darwin)', phone: '(08) 8942 5400', note: 'Aboriginal health & SEWB team.' },
-        { name: 'headspace Darwin / Alice Springs', phone: '1800 650 890', note: 'Youth wellbeing & yarning support.' }
-      ],
-      tsv: [
-        { name: 'TAIHS (Townsville Aboriginal & Islander Health)', phone: '(07) 4431 1400', note: 'Youth & SEWB wellbeing services in Townsville.' },
-        { name: 'headspace Townsville', phone: '(07) 4799 1799', note: 'Free & confidential support for ages 12–25.' }
-      ],
-      fnq: [
-        { name: 'Wuchopperen Health Service (Cairns)', phone: '(07) 4080 1000', note: 'Aboriginal & TSI health and SEWB.' },
-        { name: 'headspace Cairns', phone: '(07) 4041 3780', note: 'Free youth mental health support.' }
-      ],
-      tsi: [
-        { name: 'Torres & Cape Hospital & Health Service', phone: '(07) 4030 6100', note: 'Regional health & SEWB support.' },
-        { name: 'headspace (National Online / Phone)', phone: '1800 650 890', note: 'eheadspace yarn anytime.' }
-      ],
-      standard: [
-        { name: 'headspace National', phone: '1800 650 890', note: 'Free support for ages 12–25 across Australia.' }
-      ]
-    };
-
-    const REGION_META = {
-      broome: {
-        pill: '🌅 Broome / Kimberley Theme',
-        badge: '🌅 Broome & Kimberley Youth',
-        pictureTitle: 'Your Broome 4WD Pindan Trip & Boab Tree',
-        note: 'Currently showing: Pindan red dirt track, turquoise Cable Beach & Boab Tree.',
-        subtitle: 'What now, whatkine! Tap Deadly, Alright for now, or Need Support for your 7 circles below.'
-      },
-      tsi: {
-        pill: '🏝️ Torres Strait Theme',
-        badge: '🏝️ Torres Strait Youth (Yumplatok)',
-        pictureTitle: 'Your Torres Strait Dinghy & Fishing Trip',
-        note: 'Currently showing: Coral sea swells, fishing dinghy, anchor & island motif.',
-        subtitle: 'Wa, ya! Tap Deadly, Alright for now, or Need Support for your 7 circles today.'
-      },
-      kriol: {
-        pill: '🪃 Top End / NT Theme',
-        badge: '🪃 Top End & NT Youth',
-        pictureTitle: 'Your Billabong Spirit Tree, Crocs & Rarrk Art',
-        note: 'Currently showing: Top End billabong, saltwater croc silhouettes & rarrk cross-hatching.',
-        subtitle: 'Wanim, mob! Tap Deadly, Alright for now, or Need Support for your 7 life circles below.'
-      },
-      tsv: {
-        pill: '⛰️ Townsville / NQ Theme',
-        badge: '⛰️ Townsville & NQ Youth',
-        pictureTitle: 'Your Spirit Tree with Castle Hill (Cudtheringa)',
-        note: 'Currently showing: Iconic red granite slopes of Castle Hill behind your Spirit Tree.',
-        subtitle: 'Hey mob, how ya goin? Tap Deadly, Alright for now, or Need Support below.'
+    const REGIONS = {
+      kimberley: {
+        badge: '🌅 Kimberley Youth • 4WD & Boab Edition',
+        heading: 'Kimberley Youth SEWB Check-In & Safety Plan',
+        subtitle: "What now, whatkine! Your 4WD reflects how you're travelling — the lower a score, the more wear and tear shows on the body, glass, tyres, and engine.",
+        navMetaphor: '1. 4WD Pindan Trip',
+        metaphorTitle: 'Your 4WD Pindan Trip & Boab Country',
+        voice: {
+          greeting: 'What now, whatkine. Welcome to your Kimberley check-in. Nothing here is saved online.',
+          step1: 'Step one. Tap how each part of your life is travelling. Your 4WD shows wear on the body, windscreen, radio, and track when things feel heavy.',
+          k10Intro: 'Step two. Over the past four weeks, tap how often things felt heavy. Press the speaker button anytime.',
+          safety: 'Step three. Your safety plan. Tap the picture buttons or press Speak.'
+        },
+        domains: [
+          { id: 'body', emoji: '🚙', name: 'Body', mapLabel: 'Car body & panels (dents/rust when low)' },
+          { id: 'mind', emoji: '🧠', name: 'Mind & Feelings', mapLabel: 'Windscreen (cracks & fog when low)' },
+          { id: 'family', emoji: '👨🏽‍👩🏽‍👧🏽', name: 'Family & Mob', mapLabel: 'Seats & crew inside' },
+          { id: 'community', emoji: '📡', name: 'Community & Mates', mapLabel: 'UHF radio antenna' },
+          { id: 'culture', emoji: '🪃', name: 'Culture & Pride', mapLabel: 'Map & compass' },
+          { id: 'country', emoji: '🛤️', name: 'Country', mapLabel: 'Pindan track & tyres' },
+          { id: 'spirit', emoji: '🔦', name: 'Spirit & Old People', mapLabel: 'Headlights & beacon' }
+        ],
+        services: [
+          { name: 'BRAMS (Broome Regional Aboriginal Medical Service)', phone: '(08) 9194 4800', note: 'SEWB & youth support in Broome.' },
+          { name: 'headspace Broome', phone: '(08) 9193 6222', note: 'Free youth mental health (12–25).' },
+          { name: '13YARN', phone: '13 92 76', note: '24/7 confidential First Nations crisis line.' },
+          { name: 'Kids Helpline', phone: '1800 55 1800', note: '24/7 support (ages 5–25).' },
+          { name: 'Lifeline', phone: '13 11 14', note: '24/7 crisis support.' }
+        ]
       },
       fnq: {
-        pill: '🌴 Far North QLD Theme',
-        badge: '🌴 FNQ Youth (Cairns / Cape)',
-        pictureTitle: 'Your Rainforest & Reef Spirit Tree',
-        note: 'Currently showing: Lush rainforest canopy hills & clear coastal reef water.',
-        subtitle: 'Whichway! Tap Deadly, Alright for now, or Need Support for your 7 circles today.'
+        badge: '🌴 Far North QLD Youth • Spirit Tree Edition',
+        heading: 'FNQ Youth SEWB Check-In & Safety Plan',
+        subtitle: "Whichway! Your Rainforest Spirit Tree shows how each part of life is going — when a circle needs support, you'll see cracks, bare branches, or dry roots.",
+        navMetaphor: '1. Spirit Tree',
+        metaphorTitle: 'Your Rainforest & Reef Spirit Tree',
+        voice: {
+          greeting: 'Whichway! Welcome to your Far North Queensland check-in. Nothing here is saved online.',
+          step1: 'Step one. Tap how each part of your life feels. Your Spirit Tree shows wear on the trunk, branches, and roots when things feel heavy.',
+          k10Intro: 'Step two. Over the past four weeks, tap how often things felt heavy. Press the speaker button anytime.',
+          safety: 'Step three. Your safety plan. Tap the picture buttons or press Speak.'
+        },
+        domains: [
+          { id: 'body', emoji: '🪵', name: 'Body', mapLabel: 'Tree trunk (cracks & lean when low)' },
+          { id: 'mind', emoji: '🧠', name: 'Mind & Feelings', mapLabel: 'Top canopy (bare when low)' },
+          { id: 'family', emoji: '👨🏽‍👩🏽‍👧🏽', name: 'Family & Mob', mapLabel: 'Left branches' },
+          { id: 'community', emoji: '🏘️', name: 'Community & Mates', mapLabel: 'Right branches' },
+          { id: 'culture', emoji: '🪃', name: 'Culture & Pride', mapLabel: 'Right roots' },
+          { id: 'country', emoji: '🌿', name: 'Country', mapLabel: 'Left roots & soil' },
+          { id: 'spirit', emoji: '✨', name: 'Spirit & Old People', mapLabel: 'Deep taproot' }
+        ],
+        services: [
+          { name: 'Wuchopperen Health Service (Cairns)', phone: '(07) 4080 1000', note: 'Aboriginal & TSI health and SEWB.' },
+          { name: 'headspace Cairns', phone: '(07) 4041 3780', note: 'Free youth mental health support.' },
+          { name: '13YARN', phone: '13 92 76', note: '24/7 confidential First Nations crisis line.' },
+          { name: 'Kids Helpline', phone: '1800 55 1800', note: '24/7 support (ages 5–25).' },
+          { name: 'Lifeline', phone: '13 11 14', note: '24/7 crisis support.' }
+        ]
       },
-      standard: {
-        pill: '🌏 All First Nations Youth',
-        badge: '🌏 First Nations Youth SEWB',
-        pictureTitle: 'Your Living Spirit Tree',
-        note: 'Currently showing: National eucalyptus Spirit Tree on Country.',
-        subtitle: 'Pick your region above to switch the theme, language style, and Living SEWB Picture.'
+      tsi: {
+        badge: '🏝️ Torres Strait Youth • Dinghy & Reef Edition',
+        heading: 'Torres Strait Youth SEWB Check-In & Safety Plan',
+        subtitle: "Wa, ya! Your fishing dinghy shows how you're travelling across the reef — the lower a score, the rougher the swell and the more wear shows on the boat hull.",
+        navMetaphor: '1. Dinghy & Fishing',
+        metaphorTitle: 'Your Dinghy, Anchor & Reef Trip',
+        voice: {
+          greeting: 'Wa, ya. You orait? Dis safe Torres Strait check-in jus for you. Nothing save online.',
+          step1: 'Step one. Tap how each part of your life feel. Your dinghy show wear on the hull and rougher waves when things feel heavy.',
+          k10Intro: 'Step two. Think about last four weeks. Tap how often you feel like that. Press speaker button if you want me to read it.',
+          safety: 'Step three. Your safety plan. Tap picture buttons or press Speak.'
+        },
+        domains: [
+          { id: 'body', emoji: '🚤', name: 'Body', mapLabel: 'Boat hull (scuffs & wear when low)' },
+          { id: 'mind', emoji: '🧭', name: 'Mind & Feelings', mapLabel: 'Compass & clear view' },
+          { id: 'family', emoji: '👨🏽‍👩🏽‍👧🏽', name: 'Family & Mob', mapLabel: 'Crew on board' },
+          { id: 'community', emoji: '📡', name: 'Community & Mates', mapLabel: 'VHF radio' },
+          { id: 'culture', emoji: '🪃', name: 'Culture & Pride', mapLabel: 'Dhari / sea heritage' },
+          { id: 'country', emoji: '⚓', name: 'Country / Sea', mapLabel: 'Anchor & reef' },
+          { id: 'spirit', emoji: '✨', name: 'Spirit & Old People', mapLabel: 'Stars & nav light' }
+        ],
+        services: [
+          { name: 'Torres & Cape Hospital & Health Service', phone: '(07) 4030 6100', note: 'Regional health & SEWB support.' },
+          { name: 'headspace National / eheadspace', phone: '1800 650 890', note: 'Free online & phone support (12–25).' },
+          { name: '13YARN', phone: '13 92 76', note: '24/7 confidential First Nations crisis line.' },
+          { name: 'Kids Helpline', phone: '1800 55 1800', note: '24/7 support (ages 5–25).' },
+          { name: 'Lifeline', phone: '13 11 14', note: '24/7 crisis support.' }
+        ]
       }
     };
 
     const state = {
-      region: 'broome',
-      metaphor: 'car',
+      region: 'kimberley',
       sewb: { body: 'steady', mind: 'strong', family: 'strong', community: 'steady', culture: 'strong', country: 'steady', spirit: 'steady' },
       k10: Array(10).fill(1)
     };
-
-    // === NATURAL VOICE-OVER NARRATOR ENGINE ===
-    const narratorState = {
-      voiceURI: '',
-      rate: 0.90,
-      pitch: 0.96,
-      queue: [],
-      audioEl: null,
-      speaking: false
-    };
+    const narratorState = { voiceURI: '', rate: 0.90, pitch: 0.96, queue: [], speaking: false };
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
     }
 
+    function setRegion(r) {
+      state.region = r;
+      document.body.setAttribute('data-region', r);
+      const cfg = REGIONS[r];
+      document.getElementById('region-badge').textContent = cfg.badge;
+      document.getElementById('region-heading').textContent = cfg.heading;
+      document.getElementById('region-subtitle').textContent = cfg.subtitle;
+      document.getElementById('nav-metaphor').textContent = cfg.navMetaphor;
+      document.getElementById('metaphor-title').textContent = cfg.metaphorTitle;
+
+      document.querySelectorAll('.region-btn').forEach(btn => {
+        if (btn.getAttribute('data-btn') === r) {
+          btn.className = 'region-btn text-left text-xs font-bold px-3 py-2.5 rounded-xl border bg-charcoal text-white border-charcoal transition';
+        } else {
+          btn.className = 'region-btn text-left text-xs font-bold px-3 py-2.5 rounded-xl border bg-white text-charcoal border-stone-300 hover:bg-stone-100 transition';
+        }
+      });
+
+      renderSEWB();
+      renderServices();
+    }
+
     function scoreVoice(v) {
       const n = (v.name || '').toLowerCase();
       const l = (v.lang || '').toLowerCase();
-      let s = 0;
-      if (l === 'en-au') s += 100;
-      else if (l.startsWith('en-au')) s += 85;
-      else if (l.startsWith('en-nz') || l.startsWith('en-gb')) s += 20;
-      else if (l.startsWith('en')) s += 10;
-
+      let s = l === 'en-au' ? 100 : l.startsWith('en-au') ? 85 : l.startsWith('en') ? 10 : 0;
       if (n.includes('natural') || n.includes('neural') || n.includes('enhanced') || n.includes('premium')) s += 40;
-      if (n.includes('natasha') || n.includes('william') || n.includes('hayley') || n.includes('karen') || n.includes('lee') || n.includes('catherine') || n.includes('google australian')) s += 30;
       return s;
     }
-
     function populateVoices() {
       if (!('speechSynthesis' in window)) return;
       const sel = document.getElementById('narrator-voice-select');
-      if (!sel) return;
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices.length) return;
-
-      const sorted = [...voices].filter(v => (v.lang || '').toLowerCase().startsWith('en')).sort((a, b) => scoreVoice(b) - scoreVoice(a));
-      sel.innerHTML = `<option value="" class="text-charcoal">Auto Australian Voice</option>` +
-        sorted.slice(0, 12).map(v => `<option value="${escapeHtml(v.voiceURI)}" class="text-charcoal">${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join('');
+      const voices = window.speechSynthesis.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith('en')).sort((a,b) => scoreVoice(b)-scoreVoice(a));
+      if (!voices.length || !sel) return;
+      sel.innerHTML = `<option value="" class="text-charcoal">Auto AU Voice</option>` + voices.slice(0,12).map(v => `<option value="${escapeHtml(v.voiceURI)}" class="text-charcoal">${escapeHtml(v.name)}</option>`).join('');
     }
-
-    function onVoiceSelect(uri) {
-      narratorState.voiceURI = uri;
-    }
-
-    function pickBestVoice() {
-      if (!('speechSynthesis' in window)) return null;
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices.length) return null;
-      if (narratorState.voiceURI) {
-        const chosen = voices.find(v => v.voiceURI === narratorState.voiceURI);
-        if (chosen) return chosen;
-      }
-      return [...voices].sort((a, b) => scoreVoice(b) - scoreVoice(a))[0] || null;
-    }
-
-    if ('speechSynthesis' in window) {
-      populateVoices();
-      window.speechSynthesis.onvoiceschanged = populateVoices;
-    }
-
-    function stopNarration() {
-      narratorState.queue = [];
-      narratorState.speaking = false;
-      if (narratorState.audioEl) {
-        try { narratorState.audioEl.pause(); narratorState.audioEl.currentTime = 0; } catch (_) {}
-        narratorState.audioEl = null;
-      }
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    }
-
+    if ('speechSynthesis' in window) { populateVoices(); window.speechSynthesis.onvoiceschanged = populateVoices; }
+    function stopNarration() { narratorState.queue = []; narratorState.speaking = false; if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
     function speakText(text) {
       if (!('speechSynthesis' in window) || !text) return;
       stopNarration();
-
-      const chunks = String(text)
-        .replace(/([.!?])\s+/g, '$1|')
-        .split('|')
-        .map(s => s.trim())
-        .filter(Boolean);
-
-      narratorState.queue = chunks;
-      narratorState.speaking = true;
-      const voice = pickBestVoice();
-
-      const playNext = () => {
-        if (!narratorState.speaking || !narratorState.queue.length) {
-          narratorState.speaking = false;
-          return;
-        }
-        const chunk = narratorState.queue.shift();
-        const utter = new SpeechSynthesisUtterance(chunk);
-        utter.lang = voice ? voice.lang : 'en-AU';
-        if (voice) utter.voice = voice;
-        utter.rate = narratorState.rate;
-        utter.pitch = narratorState.pitch;
-        utter.onend = () => {
-          setTimeout(playNext, 240);
-        };
-        utter.onerror = () => {
-          narratorState.speaking = false;
-        };
-        window.speechSynthesis.speak(utter);
+      const chunks = String(text).replace(/([.!?])\s+/g, '$1|').split('|').map(s => s.trim()).filter(Boolean);
+      narratorState.queue = chunks; narratorState.speaking = true;
+      const voices = window.speechSynthesis.getVoices();
+      const voice = narratorState.voiceURI ? voices.find(v => v.voiceURI === narratorState.voiceURI) : [...voices].sort((a,b) => scoreVoice(b)-scoreVoice(a))[0];
+      const next = () => {
+        if (!narratorState.speaking || !narratorState.queue.length) return;
+        const u = new SpeechSynthesisUtterance(narratorState.queue.shift());
+        u.lang = voice ? voice.lang : 'en-AU'; if (voice) u.voice = voice;
+        u.rate = narratorState.rate; u.pitch = narratorState.pitch;
+        u.onend = () => setTimeout(next, 240);
+        window.speechSynthesis.speak(u);
       };
-      playNext();
+      next();
     }
+    function narrateFullOverview() { const v = REGIONS[state.region].voice; speakText(v.greeting + ' ' + v.step1); }
+    function narrateStep1() { speakText(REGIONS[state.region].voice.step1); }
+    function narrateK10Intro() { speakText(REGIONS[state.region].voice.k10Intro); }
+    function narrateSafetyPlan() { speakText(REGIONS[state.region].voice.safety); }
 
-    function playNarration(key, fallbackText) {
-      stopNarration();
-      const audio = new Audio(`audio/${state.region}_${key}.mp3`);
-      narratorState.audioEl = audio;
-      audio.play().catch(() => {
-        narratorState.audioEl = null;
-        speakText(fallbackText);
-      });
-    }
-
-    // === VOICE-TO-TEXT TRANSCRIPTION ===
     let activeRec = null;
     function startDictation(fieldId, btnEl) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       const statusEl = document.getElementById('sp-voice-status');
-      if (!SR) {
-        statusEl.classList.remove('hidden');
-        statusEl.textContent = 'Voice typing is not supported on this browser — you can still tap the picture buttons below or type.';
-        return;
-      }
-      if (activeRec) {
-        try { activeRec.stop(); } catch (_) {}
-        activeRec = null;
-      }
+      if (!SR) { statusEl.classList.remove('hidden'); statusEl.textContent = 'Voice typing not supported on this browser — tap the picture buttons instead.'; return; }
+      if (activeRec) { try { activeRec.stop(); } catch(_) {} }
       stopNarration();
-      const rec = new SR();
-      rec.lang = 'en-AU';
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
-      activeRec = rec;
-
-      const origText = btnEl.textContent;
-      btnEl.textContent = '🔴 Listening...';
-      statusEl.classList.remove('hidden');
-      statusEl.textContent = '🎙️ Listening... speak clearly into your device.';
-
+      const rec = new SR(); rec.lang = 'en-AU'; rec.interimResults = false; activeRec = rec;
+      const orig = btnEl.textContent; btnEl.textContent = '🔴 Listening...';
+      statusEl.classList.remove('hidden'); statusEl.textContent = '🎙️ Listening...';
       rec.onresult = (e) => {
-        const transcript = (e.results[0] && e.results[0][0] ? e.results[0][0].transcript : '').trim();
-        if (transcript) {
-          const el = document.getElementById(fieldId);
-          if (el) {
-            if (el.tagName === 'INPUT') el.value = transcript;
-            else el.value = el.value.trim() ? `${el.value.trim()}, ${transcript}` : transcript;
-          }
-          statusEl.textContent = `✅ Added: "${transcript}"`;
-        }
+        const t = (e.results[0] && e.results[0][0] ? e.results[0][0].transcript : '').trim();
+        const el = document.getElementById(fieldId);
+        if (t && el) el.value = el.tagName === 'INPUT' ? t : (el.value.trim() ? `${el.value.trim()}, ${t}` : t);
+        statusEl.textContent = `✅ Added: "${t}"`;
       };
-      rec.onerror = () => {
-        statusEl.textContent = 'Could not hear audio — please check microphone permission or tap a picture button.';
-      };
-      rec.onend = () => {
-        btnEl.textContent = origText;
-        activeRec = null;
-      };
+      rec.onend = () => { btnEl.textContent = orig; activeRec = null; };
       rec.start();
     }
 
-    function toggleChip(fieldId, chipText) {
+    function toggleChip(fieldId, chip) {
       const el = document.getElementById(fieldId);
       if (!el) return;
-      const current = el.value.trim();
-      const items = current ? current.split(',').map(s => s.trim()).filter(Boolean) : [];
-      const idx = items.indexOf(chipText);
-      if (idx >= 0) items.splice(idx, 1);
-      else items.push(chipText);
+      const items = el.value.trim() ? el.value.split(',').map(s => s.trim()).filter(Boolean) : [];
+      const idx = items.indexOf(chip);
+      if (idx >= 0) items.splice(idx, 1); else items.push(chip);
       el.value = items.join(', ');
-    }
-
-    function renderSafetyFields() {
-      const container = document.getElementById('safety-plan-fields');
-      container.innerHTML = SAFETY_FIELDS.map(f => {
-        const fieldHtml = f.type === 'input'
-          ? `<input id="${f.id}" type="text" placeholder="${escapeHtml(f.placeholder)}" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm" />`
-          : `<textarea id="${f.id}" rows="2" placeholder="${escapeHtml(f.placeholder)}" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>`;
-
-        const chipsHtml = f.chips.length
-          ? `<div class="flex flex-wrap gap-1.5 pt-1">
-               ${f.chips.map(c => `
-                 <button type="button" onclick="toggleChip('${f.id}', '${c.replace(/'/g, "\\'")}')" class="text-[11px] font-bold px-2.5 py-1.5 rounded-full bg-white border border-amber-900/20 text-charcoal hover:bg-eucalyptusLight hover:border-eucalyptus transition">
-                   ${c}
-                 </button>
-               `).join('')}
-             </div>`
-          : '';
-
-        return `
-          <div class="p-4 rounded-xl bg-sand border border-amber-900/10 space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <label for="${f.id}" class="block font-bold text-sm text-charcoal">${f.label}</label>
-              <div class="flex items-center gap-1 shrink-0">
-                <button type="button" onclick="speakText('${f.say.replace(/'/g, "\\'")}')" class="text-xs px-2 py-1 rounded-lg bg-white border border-stone-300" title="Listen">🔊</button>
-                <button type="button" onclick="startDictation('${f.id}', this)" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-eucalyptus text-white hover:opacity-90" title="Speak answer">🎙️ Speak</button>
-              </div>
-            </div>
-            ${fieldHtml}
-            ${chipsHtml}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function narrateFullOverview() {
-      const rv = REGIONAL_VOICE[state.region] || REGIONAL_VOICE.standard;
-      const mInfo = METAPHOR_COPY[state.metaphor];
-      const dist = getDistressLevel();
-      const strong = SEWB_DOMAINS.filter(d => state.sewb[d.id] === 'strong').map(d => d.name).join(', ');
-      const extra = strong
-        ? ` Right now your score is ${dist.total} out of 50. Your strong parts are ${strong}.`
-        : ` Right now your score is ${dist.total} out of 50.`;
-      playNarration('overview', `${rv.greeting} ${rv.step1} ${mInfo.conflict} ${mInfo.cope}${extra}`);
-    }
-
-    function narrateStep1() {
-      const rv = REGIONAL_VOICE[state.region] || REGIONAL_VOICE.standard;
-      const mInfo = METAPHOR_COPY[state.metaphor];
-      playNarration('step1', `${rv.step1} ${mInfo.conflict} ${mInfo.cope}`);
-    }
-
-    function narrateK10Intro() {
-      const rv = REGIONAL_VOICE[state.region] || REGIONAL_VOICE.standard;
-      playNarration('k10', rv.k10Intro);
-    }
-
-    function narrateSafetyPlan() {
-      const rv = REGIONAL_VOICE[state.region] || REGIONAL_VOICE.standard;
-      playNarration('safety', rv.safety);
     }
 
     function getDistressLevel() {
@@ -842,668 +477,322 @@
       return { key: 'low', total, label: 'Low Distress / Going Well', badgeBg: '#DCEBE5', badgeFg: '#2E5A4C', band: 'Likely to be Well (10–19)' };
     }
 
-    function renderMetaphorSwitcher() {
-      const opts = REGION_METAPHORS[state.region] || REGION_METAPHORS.standard;
-      const container = document.getElementById('metaphor-switcher');
-      container.innerHTML = opts.map(o => `
-        <button type="button" onclick="setMetaphor('${o.id}')" class="min-h-[40px] rounded-lg text-xs sm:text-sm font-bold transition ${state.metaphor === o.id ? 'bg-eucalyptus text-white shadow-xs' : 'text-charcoal hover:bg-white/70'}">
-          ${o.label}
-        </button>
-      `).join('');
-    }
-
-    function setMetaphor(m) {
-      state.metaphor = m;
-      renderMetaphorSwitcher();
-      renderWheel();
-    }
-
-    function setRegionTheme(region) {
-      state.region = region;
-      document.body.setAttribute('data-region', region);
-      const info = REGION_META[region] || REGION_META.standard;
-      document.getElementById('region-pill-label').textContent = info.pill;
-      document.getElementById('region-theme-badge').textContent = info.badge;
-      document.getElementById('picture-title').textContent = info.pictureTitle;
-      document.getElementById('region-theme-note').innerHTML = info.note;
-      document.getElementById('region-subtitle').textContent = info.subtitle;
-
-      // Default to each region's flagship local metaphor
-      const opts = REGION_METAPHORS[region] || REGION_METAPHORS.standard;
-      state.metaphor = opts[0].id;
-
-      renderMetaphorSwitcher();
-      renderWheel();
-      renderServices();
-    }
-
-    function setSEWBDomain(id, lvl) {
-      state.sewb[id] = lvl;
-      renderSEWB();
-    }
-
-    function renderSEWB() {
-      const container = document.getElementById('sewb-cards');
-      container.innerHTML = SEWB_DOMAINS.map(d => {
-        const cur = state.sewb[d.id] || 'steady';
-        return `
-          <div class="p-3.5 rounded-xl bg-sand border border-amber-900/10 flex flex-col justify-between gap-2.5">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <span class="text-2xl">${d.emoji}</span>
-                <div>
-                  <div class="font-bold text-sm sm:text-base text-charcoal">${d.name}</div>
-                  <div class="text-xs text-earth">${d.desc}</div>
-                </div>
-              </div>
-              <button type="button" onclick="speakText('${d.name}. ${d.desc}. Tap Deadly if strong, Alright for now if okay, or Need Support if heavy.')" class="text-xs px-2 py-1 rounded-lg bg-white border border-stone-300" title="Listen">🔊</button>
-            </div>
-            <div class="grid grid-cols-3 gap-1.5 pt-1">
-              ${['strong', 'steady', 'care'].map(lvl => {
-                const labels = { strong: '👍 Deadly', steady: '🙂 Alright for now', care: '❤️‍🩹 Need Support' };
-                const active = {
-                  strong: 'bg-eucalyptus text-white border-eucalyptus',
-                  steady: 'bg-ochre text-white border-ochre',
-                  care: 'bg-terracotta text-white border-terracotta'
-                };
-                return `<button onclick="setSEWBDomain('${d.id}','${lvl}')" class="text-[11px] sm:text-xs font-bold py-2 px-1.5 rounded-lg border transition ${cur === lvl ? active[lvl] : 'bg-white text-charcoal border-stone-300 hover:bg-sandDark'}">${labels[lvl]}</button>`;
-              }).join('')}
-            </div>
-          </div>
-        `;
-      }).join('');
-      renderWheel();
-    }
-
     function tag(x, y, st, text) {
-      const colors = {
+      const c = {
         strong: { bg: '#E6F4EC', stroke: '#1F5C44', fg: '#153F2F' },
         steady: { bg: '#F7EBD8', stroke: '#B86E24', fg: '#5C340C' },
         care:   { bg: '#F8E1DC', stroke: '#A63A1E', fg: '#68200D' }
-      };
-      const c = colors[st || 'steady'];
-      return `
-        <g>
-          <rect x="${x-48}" y="${y-10}" width="96" height="20" rx="10" fill="${c.bg}" stroke="${c.stroke}" stroke-width="${st === 'strong' ? 2.2 : 1.4}"/>
-          <text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="8.8" font-weight="800" fill="${c.fg}">${text}</text>
-        </g>
-      `;
+      }[st || 'steady'];
+      return `<g><rect x="${x-50}" y="${y-10}" width="100" height="20" rx="10" fill="${c.bg}" stroke="${c.stroke}" stroke-width="1.8"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="8.6" font-weight="800" fill="${c.fg}">${text}</text></g>`;
     }
 
-    // === REGIONAL ART: SPIRIT TREE (WITH BOAB, RARRk, CASTLE HILL, ISLAND) ===
-    function buildRegionalTreeSVG(dist) {
-      const r = state.region;
+    function buildKimberleySVG(dist) {
       const s = state.sewb;
       const isHigh = dist.key === 'high';
       const isMod = dist.key === 'mod';
-
-      let bg = '';
-      if (r === 'broome') {
-        bg = `
-          <rect x="0" y="0" width="360" height="165" fill="${isHigh ? '#C9D0D4' : '#DDF3F5'}"/>
-          <circle cx="300" cy="48" r="22" fill="#F4A261" opacity="0.85"/>
-          <rect x="0" y="150" width="360" height="52" fill="${isHigh ? '#4E6B6E' : '#26A69A'}"/>
-          <path d="M0 198 Q180 190 360 202 L360 320 L0 320 Z" fill="#C96F4B"/>
-        `;
-      } else if (r === 'kriol') {
-        bg = `
-          <rect x="0" y="0" width="360" height="205" fill="${isHigh ? '#C2B9AA' : '#F2E6CE'}"/>
-          <rect x="0" y="195" width="360" height="125" fill="${isHigh ? '#455748' : '#4D7C5D'}"/>
-          <line x1="0" y1="205" x2="360" y2="205" stroke="#FDE68A" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <g transform="translate(18, 224) scale(0.85)" opacity="0.9"><path d="M0 12 Q22 2 54 10 L76 6 L84 10 L76 14 L54 16 Q22 22 0 12 Z" fill="#2F3E2E" stroke="#FDE68A" stroke-width="1.2"/></g>
-          <g transform="translate(342, 224) scale(-0.85, 0.85)" opacity="0.9"><path d="M0 12 Q22 2 54 10 L76 6 L84 10 L76 14 L54 16 Q22 22 0 12 Z" fill="#2F3E2E" stroke="#FDE68A" stroke-width="1.2"/></g>
-        `;
-      } else if (r === 'tsv') {
-        bg = `
-          <rect x="0" y="0" width="360" height="205" fill="${isHigh ? '#C5CCD2' : '#DCE9F5'}"/>
-          <path d="M0 205 L0 148 Q55 110 110 92 L162 72 Q205 64 240 82 Q295 108 360 158 L360 205 Z" fill="#B86B4B" stroke="#7C3F28" stroke-width="2"/>
-          <rect x="0" y="205" width="360" height="115" fill="#8D6E4C"/>
-        `;
-      } else if (r === 'tsi') {
-        bg = `
-          <rect x="0" y="0" width="360" height="175" fill="${isHigh ? '#B8CBD4' : '#C9ECFA'}"/>
-          <path d="M0 175 Q90 165 180 175 T360 175 L360 320 L0 320 Z" fill="${isHigh ? '#3B6E82' : '#0EA5E9'}"/>
-          <ellipse cx="180" cy="212" rx="115" ry="20" fill="#FDE68A"/>
-          <path d="M35 280 Q95 270 155 280 T275 280 T360 280" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.6"/>
-        `;
-      } else {
-        bg = `
-          <rect x="0" y="0" width="360" height="205" fill="${isHigh ? '#C7CED2' : '#DCEEF3'}"/>
-          <rect x="0" y="205" width="360" height="115" fill="#7D5A3B"/>
-        `;
-      }
-
-      const lean = isHigh ? 'rotate(-9 180 212)' : isMod ? 'rotate(-4 180 212)' : '';
-      const trunkShape = r === 'broome'
-        ? `<path d="M128 216 C116 176, 124 138, 156 116 L126 94 L136 86 L168 106 L178 64 L186 64 L194 106 L226 86 L236 94 L204 116 C236 138, 244 176, 232 216 Z" fill="#7D6250" stroke="#423127" stroke-width="2.2"/>`
-        : `<path d="M156 216 Q163 165 165 122 L114 88 L122 80 L169 112 L177 60 L185 60 L191 112 L238 80 L246 88 L195 122 Q197 165 204 216 Z" fill="#5C3D28" stroke="#362215" stroke-width="2"/>`;
-
-      const trunkCrack = (isHigh || isMod)
-        ? `<path d="M180 128 L174 148 L184 166 L176 190" fill="none" stroke="#241F1C" stroke-width="${isHigh ? 3 : 2}" stroke-linecap="round"/>`
+      const bodyCol = s.body === 'care' ? '#7C4F3E' : s.body === 'steady' ? '#B87434' : '#0F766E';
+      const bodyWear = s.body === 'care'
+        ? `<path d="M98 164 L112 170 L106 178" fill="none" stroke="#3B231A" stroke-width="2.5"/><ellipse cx="165" cy="176" rx="14" ry="5" fill="#5C3D28" opacity="0.7"/>`
+        : s.body === 'steady'
+          ? `<ellipse cx="150" cy="178" rx="8" ry="3" fill="#7D5A3B" opacity="0.5"/>`
+          : '';
+      const winCrack = s.mind === 'care'
+        ? `<path d="M186 122 L194 132 L188 140 M194 132 L204 128" fill="none" stroke="#475569" stroke-width="1.8"/>`
         : '';
-
-      const branch = (cx, cy, id, rx, ry) => {
-        if (s[id] === 'strong') {
-          return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#2E6F52" stroke="#1A4230" stroke-width="1.8"/>`;
-        }
-        if (isHigh || s[id] === 'care') {
-          return `<path d="M${cx-28} ${cy+6} Q${cx-6} ${cy-14} ${cx+26} ${cy-2} M${cx-12} ${cy-4} L${cx-20} ${cy-18} M${cx+10} ${cy-3} L${cx+20} ${cy-16}" fill="none" stroke="#5A4232" stroke-width="3" stroke-linecap="round"/>`;
-        }
-        return `<ellipse cx="${cx}" cy="${cy}" rx="${rx-4}" ry="${ry-4}" fill="#8A824F" stroke="#544E2D" stroke-width="1.5"/>`;
-      };
-
-      const rootCol = (id) => s[id] === 'strong' ? '#2E6F52' : '#4A3525';
-      const rootW = (id) => s[id] === 'strong' ? 6 : 3;
-
+      const steam = isHigh
+        ? `<path d="M250 132 Q242 114 256 102 Q264 88 250 74" fill="none" stroke="#6B7280" stroke-width="6" stroke-linecap="round" opacity="0.65"/>`
+        : '';
+      const gaugeCol = isHigh ? '#DC2626' : isMod ? '#D97706' : '#16A34A';
+      const gaugePct = isHigh ? 86 : isMod ? 58 : 26;
       return `
-        ${bg}
-        <path d="M168 216 Q125 236 68 256" fill="none" stroke="${rootCol('country')}" stroke-width="${rootW('country')}" stroke-linecap="round"/>
-        <path d="M180 216 Q180 250 180 284" fill="none" stroke="${rootCol('spirit')}" stroke-width="${rootW('spirit')}" stroke-linecap="round"/>
-        <path d="M192 216 Q235 236 292 256" fill="none" stroke="${rootCol('culture')}" stroke-width="${rootW('culture')}" stroke-linecap="round"/>
+        <rect x="0" y="0" width="360" height="218" fill="${isHigh ? '#B9BEC2' : '#DDF3F5'}"/>
+        <circle cx="308" cy="48" r="20" fill="#F4A261" opacity="0.85"/>
+        <rect x="0" y="182" width="360" height="36" fill="#26A69A" opacity="0.55"/>
+        <path d="M44 218 C38 192, 42 170, 52 156 L38 146 L46 140 L56 150 L62 132 L68 132 L72 150 L82 140 L90 146 L76 156 C86 170, 90 192, 84 218 Z" fill="#7D6250" opacity="0.55"/>
+        <rect x="0" y="218" width="360" height="102" fill="#C96F4B"/>
+        <g transform="translate(14,14)">
+          <rect x="0" y="0" width="112" height="26" rx="8" fill="#FFF" stroke="#D6CCC2"/>
+          <rect x="8" y="13" width="96" height="6" rx="3" fill="#E5E7EB"/>
+          <rect x="8" y="13" width="${gaugePct}" height="6" rx="3" fill="${gaugeCol}"/>
+          <text x="8" y="10" font-size="7.5" font-weight="800" fill="${gaugeCol}">${isHigh ? 'OVERHEATING' : isMod ? 'WARM' : 'RUNNING COOL'}</text>
+        </g>
+        <g transform="${isHigh ? 'rotate(4 180 185)' : ''}">
+          <rect x="86" y="111" width="128" height="46" rx="10" fill="${bodyCol}" stroke="#241F1C" stroke-width="2"/>
+          <rect x="96" y="119" width="34" height="23" rx="4" fill="#FAF5EE"/>
+          <rect x="136" y="119" width="34" height="23" rx="4" fill="#FAF5EE"/>
+          <polygon points="176,119 204,119 210,142 176,142" fill="#FAF5EE"/>
+          ${winCrack}
+          <rect x="78" y="151" width="196" height="36" rx="10" fill="${bodyCol}" stroke="#241F1C" stroke-width="2.5"/>
+          ${bodyWear}
+          ${steam}
+          <circle cx="122" cy="192" r="20" fill="#1F2937"/><circle cx="122" cy="192" r="8" fill="#FAF5EE"/>
+          <circle cx="236" cy="192" r="20" fill="#1F2937"/><circle cx="236" cy="192" r="8" fill="#FAF5EE"/>
+        </g>
+        ${tag(180, 44,  s.community, '📡 UHF: Mob')}
+        ${tag(290, 62,  s.spirit,    '🔦 Lights: Spirit')}
+        ${tag(72,  82,  s.culture,   '🪃 Map: Culture')}
+        ${tag(180, 248, s.body,      '🚙 Body: ' + s.body)}
+        ${tag(180, 286, s.country,   '🛤️ Track: Pindan')}
+      `;
+    }
+
+    function buildFNQSVG(dist) {
+      const s = state.sewb;
+      const isHigh = dist.key === 'high';
+      const isMod = dist.key === 'mod';
+      const lean = isHigh ? 'rotate(-9 180 212)' : isMod ? 'rotate(-4 180 212)' : '';
+      const trunkCrack = (s.body === 'care' || isHigh)
+        ? `<path d="M180 128 L173 148 L185 166 L175 194" fill="none" stroke="#1F1612" stroke-width="3" stroke-linecap="round"/>`
+        : '';
+      const canopy = (cx, cy, id, rx, ry) => s[id] === 'strong'
+        ? `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#2E6F52" stroke="#1A4230" stroke-width="1.8"/>`
+        : s[id] === 'care'
+          ? `<path d="M${cx-26} ${cy+6} Q${cx-6} ${cy-14} ${cx+26} ${cy-2}" fill="none" stroke="#5A4232" stroke-width="3" stroke-linecap="round"/>`
+          : `<ellipse cx="${cx}" cy="${cy}" rx="${rx-4}" ry="${ry-4}" fill="#8A824F" stroke="#544E2D" stroke-width="1.5"/>`;
+      return `
+        <rect x="0" y="0" width="360" height="205" fill="${isHigh ? '#C7CED2' : '#DCEEF3'}"/>
+        <path d="M0 205 Q90 140 180 175 Q270 130 360 205 Z" fill="#3A6B5C" opacity="0.28"/>
+        <rect x="0" y="205" width="360" height="115" fill="#7D5A3B"/>
+        <path d="M168 216 Q125 236 68 256" fill="none" stroke="${s.country === 'strong' ? '#2E6F52' : '#4A3525'}" stroke-width="${s.country === 'strong' ? 6 : 3}"/>
+        <path d="M180 216 Q180 250 180 284" fill="none" stroke="${s.spirit === 'strong' ? '#2E6F52' : '#4A3525'}" stroke-width="${s.spirit === 'strong' ? 6 : 3}"/>
+        <path d="M192 216 Q235 236 292 256" fill="none" stroke="${s.culture === 'strong' ? '#2E6F52' : '#4A3525'}" stroke-width="${s.culture === 'strong' ? 6 : 3}"/>
         <g transform="${lean}">
-          ${trunkShape}
+          <path d="M156 216 Q163 165 165 122 L114 88 L122 80 L169 112 L177 60 L185 60 L191 112 L238 80 L246 88 L195 122 Q197 165 204 216 Z" fill="#5C3D28" stroke="#362215" stroke-width="2"/>
           ${trunkCrack}
-          ${branch(180, 54, 'mind', 42, 24)}
-          ${branch(96,  90, 'family', 38, 22)}
-          ${branch(264, 90, 'community', 38, 22)}
+          ${canopy(180, 54, 'mind', 42, 24)}
+          ${canopy(96, 90, 'family', 38, 22)}
+          ${canopy(264, 90, 'community', 38, 22)}
         </g>
         ${tag(180, 54,  s.mind,      '🧠 Mind')}
         ${tag(96,  90,  s.family,    '👨🏽‍👩🏽‍👧🏽 Family')}
         ${tag(264, 90,  s.community, '🏘️ Mob')}
-        ${tag(180, 174, s.body,      '🏃🏽 Body')}
+        ${tag(180, 174, s.body,      '🪵 Trunk: Body')}
         ${tag(68,  256, s.country,   '🌿 Country')}
         ${tag(292, 256, s.culture,   '🪃 Culture')}
         ${tag(180, 286, s.spirit,    '✨ Spirit')}
       `;
     }
 
-    // === REGIONAL ART: BOAT & FISHING (TORRES STRAIT) ===
-    function buildBoatSVG(dist) {
+    function buildTSISVG(dist) {
       const s = state.sewb;
       const isHigh = dist.key === 'high';
       const isMod = dist.key === 'mod';
-
-      const sky = isHigh ? '#9EB1BC' : isMod ? '#C7DBE6' : '#CDEEFB';
-      const sea = isHigh ? '#1E4359' : isMod ? '#1D6B8C' : '#0284C7';
+      const hullCol = s.body === 'care' ? '#92400E' : s.body === 'steady' ? '#D97706' : '#0F766E';
+      const hullWear = s.body === 'care'
+        ? `<line x1="128" y1="184" x2="156" y2="194" stroke="#1E293B" stroke-width="2.5"/><rect x="190" y="182" width="16" height="8" fill="#475569"/>`
+        : '';
       const tilt = isHigh ? 'rotate(-10 180 180)' : isMod ? 'rotate(-4 180 180)' : 'rotate(1 180 180)';
-
-      const waves = isHigh
-        ? `<path d="M0 198 Q45 170 90 198 T180 198 T270 198 T360 198" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.8"/>`
-        : `<path d="M0 202 Q60 192 120 202 T240 202 T360 202" fill="none" stroke="#E0F2FE" stroke-width="2" opacity="0.7"/>`;
-
       return `
-        <rect x="0" y="0" width="360" height="198" fill="${sky}"/>
+        <rect x="0" y="0" width="360" height="198" fill="${isHigh ? '#9EB1BC' : '#CDEEFB'}"/>
         <circle cx="52" cy="52" r="22" fill="${isHigh ? '#CBD5E1' : '#FDE047'}" opacity="0.9"/>
-        <!-- Distant Island -->
         <path d="M220 198 Q270 156 320 198 Z" fill="#166534"/>
-        <rect x="0" y="198" width="360" height="122" fill="${sea}"/>
-        ${waves}
-
-        <!-- Fishing Dinghy -->
+        <rect x="0" y="198" width="360" height="122" fill="${isHigh ? '#1E4359' : '#0284C7'}"/>
+        <path d="M0 198 Q45 ${isHigh ? 172 : 192} 90 198 T180 198 T270 198 T360 198" fill="none" stroke="#FFFFFF" stroke-width="${isHigh ? 3 : 2}" opacity="0.8"/>
         <g transform="${tilt}">
-          <!-- Outboard Motor -->
           <rect x="92" y="176" width="12" height="26" rx="2" fill="#334155"/>
-          <!-- Hull -->
-          <path d="M100 170 L256 170 L236 204 L112 204 Z" fill="${s.body === 'strong' ? '#0F766E' : '#F59E0B'}" stroke="#1E293B" stroke-width="2.2"/>
-          <!-- Canopy / Shade -->
-          <rect x="136" y="138" width="76" height="6" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+          <path d="M100 170 L256 170 L236 204 L112 204 Z" fill="${hullCol}" stroke="#1E293B" stroke-width="2.2"/>
+          ${hullWear}
+          <rect x="136" y="138" width="76" height="6" rx="3" fill="#FFF" stroke="#334155" stroke-width="1.5"/>
           <line x1="142" y1="144" x2="142" y2="170" stroke="#334155" stroke-width="2"/>
           <line x1="206" y1="144" x2="206" y2="170" stroke="#334155" stroke-width="2"/>
-          <!-- Fishing Rod -->
-          <line x1="224" y1="170" x2="288" y2="128" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="224" y1="170" x2="288" y2="128" stroke="#78350F" stroke-width="2.5"/>
           <line x1="288" y1="128" x2="288" y2="232" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="3 3"/>
         </g>
-
-        <!-- Anchor Line -->
         <line x1="180" y1="204" x2="180" y2="270" stroke="#1E293B" stroke-width="2" stroke-dasharray="4 3"/>
         <circle cx="180" cy="272" r="5" fill="#475569"/>
-
         ${tag(180, 44,  s.spirit,    '✨ Stars / Spirit')}
         ${tag(78,  86,  s.culture,   '🪃 Culture / Sea')}
         ${tag(282, 86,  s.community, '📡 Radio: Mob')}
         ${tag(180, 122, s.mind,      '🧭 Compass: Mind')}
-        ${tag(180, 232, s.body,      '🚤 Boat: Body')}
+        ${tag(180, 232, s.body,      '🚤 Hull: Body')}
         ${tag(76,  270, s.family,    '👨🏽‍👩🏽‍👧🏽 Crew: Family')}
         ${tag(284, 270, s.country,   '⚓ Anchor: Reef')}
       `;
     }
 
-    function buildGardenSVG(dist) {
-      const s = state.sewb;
-      const isHigh = dist.key === 'high';
-      const isMod = dist.key === 'mod';
+    function buildVisualSVG(dist) {
+      if (state.region === 'fnq') return buildFNQSVG(dist);
+      if (state.region === 'tsi') return buildTSISVG(dist);
+      return buildKimberleySVG(dist);
+    }
 
-      const earthBg = isHigh ? '#C9BCB0' : isMod ? '#DDD0C0' : '#EBF2E6';
-      const soil = isHigh ? '#B59B82' : isMod ? '#CDB89F' : '#C8DEC2';
-      const waterR = isHigh ? 22 : isMod ? 30 : 40;
-      const waterCol = isHigh ? '#78634E' : isMod ? '#538682' : '#2B7A78';
-
-      const plots = [
-        { id: 'spirit',    label: '✨ Spirit',  x: 180, y: 48,  bloom: '#F4A261' },
-        { id: 'family',    label: '👨🏽‍👩🏽‍👧🏽 Family',  x: 78,  y: 92,  bloom: '#E76F51' },
-        { id: 'community', label: '🏘️ Mob',     x: 282, y: 92,  bloom: '#E9C46A' },
-        { id: 'mind',      label: '🧠 Mind',    x: 68,  y: 184, bloom: '#6D9DC5' },
-        { id: 'body',      label: '🏃🏽 Body',    x: 292, y: 184, bloom: '#D64550' },
-        { id: 'country',   label: '🌿 Country', x: 112, y: 264, bloom: '#4A9375' },
-        { id: 'culture',   label: '🪃 Culture', x: 248, y: 264, bloom: '#D97724' }
-      ];
-
-      const brambles = isHigh
-        ? `<path d="M90 155 Q125 130 152 152 Q180 185 210 140 Q245 120 272 162" fill="none" stroke="#5E4633" stroke-width="3.5" stroke-linecap="round"/>`
-        : '';
-
-      const plants = plots.map(p => {
-        const st = s[p.id] || 'steady';
-        if (st === 'strong') {
-          return `
-            <circle cx="${p.x}" cy="${p.y-8}" r="26" fill="#D5EBDD" stroke="#2E6F52" stroke-width="1.5" stroke-dasharray="3 2"/>
-            <line x1="${p.x}" y1="${p.y+2}" x2="${p.x}" y2="${p.y-18}" stroke="#1E4D37" stroke-width="3.5"/>
-            <circle cx="${p.x}" cy="${p.y-20}" r="8" fill="${p.bloom}" stroke="#1E4D37" stroke-width="1.8"/>
-            ${tag(p.x, p.y+18, st, p.label)}
-          `;
-        }
+    function setSEWBDomain(id, lvl) { state.sewb[id] = lvl; renderSEWB(); }
+    function renderSEWB() {
+      const domains = REGIONS[state.region].domains;
+      document.getElementById('sewb-cards').innerHTML = domains.map(d => {
+        const cur = state.sewb[d.id];
         return `
-          <line x1="${p.x}" y1="${p.y+4}" x2="${p.x}" y2="${p.y-16}" stroke="#4E7358" stroke-width="2.8"/>
-          <circle cx="${p.x}" cy="${p.y-18}" r="6" fill="${p.bloom}" stroke="#3B5943" stroke-width="1.4"/>
-          ${tag(p.x, p.y+18, st, p.label)}
+          <div class="p-3.5 rounded-xl bg-bg border border-black/10 flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div><div class="font-bold text-sm text-charcoal">${d.emoji} ${d.name}</div><div class="text-xs text-earth">${d.mapLabel}</div></div>
+              <button type="button" onclick="speakText('${d.name}. ${d.mapLabel}.')" class="text-xs px-2 py-1 rounded bg-white border border-stone-300">🔊</button>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              ${['strong','steady','care'].map(lvl => {
+                const lbl = { strong: '👍 Deadly', steady: '🙂 Alright', care: '❤️‍🩹 Need Support' }[lvl];
+                const act = { strong: 'bg-accent text-white border-accent', steady: 'bg-accent2 text-white border-accent2', care: 'bg-terracotta text-white border-terracotta' }[lvl];
+                return `<button onclick="setSEWBDomain('${d.id}','${lvl}')" class="text-[11px] font-bold py-2 px-1 rounded-lg border ${cur === lvl ? act : 'bg-white text-charcoal border-stone-300'}">${lbl}</button>`;
+              }).join('')}
+            </div>
+          </div>
         `;
       }).join('');
-
-      return `
-        <rect x="0" y="0" width="360" height="320" fill="${earthBg}"/>
-        <circle cx="180" cy="158" r="134" fill="${soil}" stroke="#7A5E45" stroke-width="1.5" stroke-dasharray="5 4"/>
-        <circle cx="180" cy="158" r="${waterR}" fill="${waterCol}" stroke="#3A6B5C" stroke-width="2"/>
-        <text x="180" y="161" text-anchor="middle" font-size="8" font-weight="800" fill="#FAF5EE">${isHigh ? 'LOW WATER' : 'WATER'}</text>
-        ${brambles}
-        ${plants}
-      `;
-    }
-
-    function buildCarSVG(dist) {
-      const s = state.sewb;
-      const isBroome = state.region === 'broome';
-      const isHigh = dist.key === 'high';
-      const isMod = dist.key === 'mod';
-
-      const sky = isHigh ? '#B9BEC2' : isBroome ? '#DDF3F5' : isMod ? '#E6DED3' : '#EAF4F4';
-      const track = isBroome ? '#C96F4B' : isHigh ? '#8B5E3C' : '#B8875A';
-      const bodyCol = isHigh ? '#6F584A' : isBroome ? '#0F766E' : '#3A6B5C';
-      const tilt = isHigh ? 'rotate(4 180 185)' : '';
-
-      const bonnetAndSteam = isHigh
-        ? `<line x1="216" y1="150" x2="274" y2="136" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
-           <path d="M250 132 Q242 114 256 102 Q264 88 250 74" fill="none" stroke="#6B7280" stroke-width="6" stroke-linecap="round" opacity="0.65"/>`
-        : '';
-
-      const gaugeCol = isHigh ? '#DC2626' : isMod ? '#D97706' : '#16A34A';
-      const gaugePct = isHigh ? 86 : isMod ? 58 : 26;
-      const gaugeLabel = isHigh ? 'OVERHEATING' : isMod ? 'RUNNING WARM' : 'RUNNING COOL';
-
-      // Broome Boab silhouette in the background
-      const boabBg = isBroome
-        ? `<path d="M48 218 C42 192, 46 170, 56 156 L42 146 L50 140 L60 150 L66 132 L72 132 L76 150 L86 140 L94 146 L80 156 C90 170, 94 192, 88 218 Z" fill="#7D6250" opacity="0.45"/>`
-        : '';
-
-      return `
-        <rect x="0" y="0" width="360" height="218" fill="${sky}"/>
-        ${isBroome ? '<rect x="0" y="182" width="360" height="36" fill="#26A69A" opacity="0.55"/>' : ''}
-        ${boabBg}
-        <rect x="0" y="218" width="360" height="102" fill="${track}"/>
-        <path d="${isHigh ? 'M0 222 L38 230 L76 218 L114 232 L152 218 L190 232 L228 218 L266 232 L304 218 L360 228' : 'M0 220 Q180 216 360 220'}" fill="none" stroke="#6E4A2E" stroke-width="4"/>
-
-        <g transform="translate(14,14)">
-          <rect x="0" y="0" width="112" height="26" rx="8" fill="#FFFFFF" stroke="#D6CCC2" stroke-width="1.5"/>
-          <rect x="8" y="13" width="96" height="6" rx="3" fill="#E5E7EB"/>
-          <rect x="8" y="13" width="${gaugePct}" height="6" rx="3" fill="${gaugeCol}"/>
-          <text x="8" y="10" font-size="7.5" font-weight="800" fill="${gaugeCol}">${gaugeLabel}</text>
-        </g>
-
-        <g transform="${tilt}">
-          <rect x="86" y="111" width="128" height="46" rx="10" fill="${bodyCol}" stroke="#241F1C" stroke-width="2"/>
-          <rect x="96" y="119" width="34" height="23" rx="4" fill="#FAF5EE"/>
-          <rect x="136" y="119" width="34" height="23" rx="4" fill="#FAF5EE"/>
-          <polygon points="176,119 204,119 210,142 176,142" fill="#FAF5EE"/>
-          <rect x="78" y="151" width="196" height="36" rx="10" fill="${bodyCol}" stroke="#241F1C" stroke-width="2.5"/>
-          ${bonnetAndSteam}
-          <circle cx="122" cy="192" r="20" fill="#1F2937"/><circle cx="122" cy="192" r="8" fill="#FAF5EE" stroke="${bodyCol}" stroke-width="2"/>
-          <circle cx="236" cy="192" r="20" fill="#1F2937"/><circle cx="236" cy="192" r="8" fill="#FAF5EE" stroke="${bodyCol}" stroke-width="2"/>
-        </g>
-
-        ${tag(180, 44,  s.community, '📡 UHF: Mob')}
-        ${tag(290, 62,  s.spirit,    '🔦 Lights: Spirit')}
-        ${tag(72,  82,  s.culture,   '🪃 Map: Culture')}
-        ${tag(180, 248, s.body,      isHigh ? '⛽ Pull Over & Rest' : '⛽ Fuel: Body')}
-        ${tag(180, 286, s.country,   isBroome ? '🛤️ Track: Pindan' : '🛤️ Track: Country')}
-      `;
-    }
-
-    function renderWheel() {
       const dist = getDistressLevel();
-      const svg = document.getElementById('sewb-wheel');
-      if (state.metaphor === 'boat') svg.innerHTML = buildBoatSVG(dist);
-      else if (state.metaphor === 'garden') svg.innerHTML = buildGardenSVG(dist);
-      else if (state.metaphor === 'car') svg.innerHTML = buildCarSVG(dist);
-      else svg.innerHTML = buildRegionalTreeSVG(dist);
-
-      const banner = document.getElementById('visual-distress-banner');
-      const mInfo = METAPHOR_COPY[state.metaphor] || METAPHOR_COPY.tree;
-
-      if (dist.key === 'high') {
-        banner.className = 'max-w-3xl mx-auto rounded-xl px-4 py-2 text-xs sm:text-sm font-bold text-center bg-terracottaLight text-terracotta border border-terracotta';
-        banner.textContent = `Internal Pressure High (K10: ${dist.total}/50) — ${mInfo.title}`;
-      } else if (dist.key === 'mod') {
-        banner.className = 'max-w-3xl mx-auto rounded-xl px-4 py-2 text-xs sm:text-sm font-bold text-center bg-ochreLight text-charcoal border border-ochre';
-        banner.textContent = `Internal Pressure Building (K10: ${dist.total}/50) — ${mInfo.title}`;
-      } else {
-        banner.className = 'max-w-3xl mx-auto rounded-xl px-4 py-2 text-xs sm:text-sm font-bold text-center bg-eucalyptusLight text-eucalyptus border border-eucalyptus/30';
-        banner.textContent = `Steady Inside (K10: ${dist.total}/50) — ${mInfo.title}`;
-      }
-
-      const strongDomains = SEWB_DOMAINS.filter(d => state.sewb[d.id] === 'strong');
-      const box = document.getElementById('strengths-guidance');
-      if ((dist.key === 'high' || dist.key === 'mod') && strongDomains.length > 0) {
-        box.innerHTML = `
-          <div class="font-bold text-amber-900">💡 ${mInfo.title}</div>
-          <p class="text-xs sm:text-sm text-earth"><strong>What it feels like inside:</strong> ${mInfo.conflict}</p>
-          <p class="text-xs sm:text-sm text-earth"><strong>Using your strengths to cope:</strong> ${mInfo.cope}</p>
-          <ul class="list-disc pl-5 text-xs sm:text-sm space-y-1 pt-1">
-            ${strongDomains.map(d => `<li><strong>${d.emoji} ${d.name}:</strong> ${d.soothe}</li>`).join('')}
-          </ul>
-        `;
-      } else if (dist.key === 'high' || dist.key === 'mod') {
-        box.innerHTML = `
-          <div class="font-bold text-terracotta">❤️‍🩹 ${mInfo.title}</div>
-          <p class="text-xs sm:text-sm text-earth">${mInfo.conflict} When it feels too heavy to carry alone, tap <strong>13YARN (13 92 76)</strong> or <strong>Kids Helpline (1800 55 1800)</strong> anytime.</p>
-        `;
-      } else {
-        box.innerHTML = `
-          <div class="font-bold text-eucalyptus">✨ Steady Inside (${strongDomains.length}/7 Deadly)</div>
-          <p class="text-xs sm:text-sm text-earth">Your K10 score (${dist.total}/50) and strong SEWB circles show clear ground right now. Keep practising what keeps you steady.</p>
-        `;
-      }
-
-      const care = SEWB_DOMAINS.filter(d => state.sewb[d.id] === 'care').map(d => d.name);
-      document.getElementById('metaphor-caption').innerHTML = care.length
-        ? `<span class="text-terracotta font-bold">Need Support right now: ${care.join(', ')}.</span>`
-        : `<span class="text-eucalyptus font-bold">${strongDomains.length}/7 circles marked Deadly!</span>`;
+      document.getElementById('sewb-visual').innerHTML = buildVisualSVG(dist);
+      const b = document.getElementById('visual-distress-banner');
+      b.style.background = dist.badgeBg; b.style.color = dist.badgeFg; b.style.borderColor = dist.badgeFg;
+      b.textContent = `${dist.label} (K10: ${dist.total}/50)`;
+      const strong = domains.filter(d => state.sewb[d.id] === 'strong').map(d => d.name);
+      const care = domains.filter(d => state.sewb[d.id] === 'care').map(d => d.name);
+      document.getElementById('strengths-guidance').innerHTML = `<div><strong>Strong right now:</strong> ${strong.length ? strong.join(', ') : 'None selected yet'}</div><div><strong>Showing wear / needs support:</strong> ${care.length ? care.join(', ') : 'All steady'}</div>`;
     }
 
     function renderK10() {
-      document.getElementById('k10-list').innerHTML = K10_QUESTIONS.map((q, idx) => `
-        <div class="p-3 rounded-xl bg-sand border border-amber-900/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div class="flex items-center gap-2 text-sm font-semibold text-charcoal">
-            <button type="button" onclick="speakText('Question ${idx + 1}. In the last four weeks, how often have you felt ${q.replace(/'/g, '')}')" class="text-xs px-2 py-1 rounded-lg bg-white border border-stone-300" title="Read question">🔊</button>
-            <span>${idx + 1}. ${q}</span>
+      const opts = [{v:1,l:'None'},{v:2,l:'A little'},{v:3,l:'Some'},{v:4,l:'Most'},{v:5,l:'All'}];
+      document.getElementById('k10-list').innerHTML = K10_QUESTIONS.map((q, i) => `
+        <div class="p-3 rounded-xl bg-bg border border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-sm font-semibold">
+            <button type="button" onclick="speakText('Question ${i+1}. ${q}')" class="text-xs px-2 py-1 rounded bg-white border border-stone-300">🔊</button>
+            <span>${i+1}. ${q}</span>
           </div>
           <div class="flex flex-wrap gap-1.5">
-            ${K10_OPTIONS.map(o => `
-              <button onclick="setK10(${idx}, ${o.val})" class="text-xs font-bold px-2.5 py-1.5 rounded-lg border transition ${state.k10[idx] === o.val ? 'bg-charcoal text-sand border-charcoal' : 'bg-white text-charcoal border-stone-300 hover:bg-sandDark'}">${o.label}</button>
-            `).join('')}
+            ${opts.map(o => `<button onclick="state.k10[${i}]=${o.v}; renderK10(); renderSEWB();" class="text-xs font-bold px-2.5 py-1.5 rounded-lg border ${state.k10[i]===o.v ? 'bg-charcoal text-white border-charcoal' : 'bg-white border-stone-300'}">${o.l}</button>`).join('')}
           </div>
         </div>
       `).join('');
-      updateK10Score();
-    }
-
-    function setK10(idx, val) {
-      state.k10[idx] = val;
-      renderK10();
-      renderWheel();
-    }
-
-    function updateK10Score() {
-      const total = state.k10.reduce((a, b) => a + b, 0);
+      const total = state.k10.reduce((a,b) => a+b, 0);
       document.getElementById('k10-total').textContent = total;
+      const dist = getDistressLevel();
       const fb = document.getElementById('k10-feedback');
-      if (total <= 19) {
-        fb.className = 'p-4 rounded-xl bg-eucalyptusLight border border-eucalyptus/30 text-sm text-charcoal';
-        fb.innerHTML = `<strong>Likely to be well (${total}/50):</strong> Keep doing the deadly things that keep your spirit strong!`;
-      } else if (total <= 24) {
-        fb.className = 'p-4 rounded-xl bg-ochreLight border border-ochre/40 text-sm text-charcoal';
-        fb.innerHTML = `<strong>Mild distress (${total}/50):</strong> Good time to draw on your healthy self-soothing tools above or yarn with mob.`;
-      } else if (total <= 29) {
-        fb.className = 'p-4 rounded-xl bg-ochreLight border border-terracotta/40 text-sm text-charcoal';
-        fb.innerHTML = `<strong>Moderate distress (${total}/50):</strong> You don't have to carry this alone. Consider leaning on your safe person or calling 13YARN (13 92 76).`;
-      } else {
-        fb.className = 'p-4 rounded-xl bg-terracottaLight border border-terracotta text-sm text-charcoal';
-        fb.innerHTML = `<strong>High distress (${total}/50):</strong> Please reach out to someone you trust, or call <strong>13YARN (13 92 76)</strong> or <strong>Kids Helpline (1800 55 1800)</strong>. If unsafe, call <strong>000</strong>.`;
-      }
+      fb.style.background = dist.badgeBg; fb.style.color = dist.badgeFg;
+      fb.innerHTML = `<strong>${dist.band} (${total}/50)</strong>`;
+    }
+
+    function renderSafetyFields() {
+      document.getElementById('safety-plan-fields').innerHTML = SAFETY_FIELDS.map(f => `
+        <div class="p-4 rounded-xl bg-bg border border-black/10 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <label for="${f.id}" class="font-bold text-sm">${f.label}</label>
+            <div class="flex gap-1 shrink-0">
+              <button type="button" onclick="speakText('${f.say}')" class="text-xs px-2 py-1 rounded bg-white border border-stone-300">🔊</button>
+              <button type="button" onclick="startDictation('${f.id}', this)" class="text-xs font-bold px-2 py-1 rounded bg-accent text-white">🎙️ Speak</button>
+            </div>
+          </div>
+          ${f.type === 'input'
+            ? `<input id="${f.id}" type="text" placeholder="${f.placeholder}" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm" />`
+            : `<textarea id="${f.id}" rows="2" placeholder="${f.placeholder}" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>`}
+          <div class="flex flex-wrap gap-1.5">
+            ${f.chips.map(c => `<button type="button" onclick="toggleChip('${f.id}', '${c.replace(/'/g, "\'")}')" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-black/15">${c}</button>`).join('')}
+          </div>
+        </div>
+      `).join('');
     }
 
     function renderServices() {
-      const list = [...(SERVICES_BY_REGION[state.region] || []), ...SERVICES_BY_REGION.common];
-      document.getElementById('services-grid').innerHTML = list.map(s => `
-        <div class="p-4 rounded-xl bg-sand border border-amber-900/10 flex flex-col justify-between gap-2">
-          <div>
-            <div class="font-bold text-sm text-charcoal">${s.name}</div>
-            <p class="text-xs text-earth mt-1">${s.note}</p>
-          </div>
-          <a href="tel:${s.phone.replace(/[^0-9]/g, '')}" class="inline-block text-center bg-eucalyptus text-white font-bold text-xs py-2 px-3 rounded-lg hover:opacity-90">
-            📞 Call ${s.phone}
-          </a>
+      document.getElementById('services-grid').innerHTML = REGIONS[state.region].services.map(s => `
+        <div class="p-4 rounded-xl bg-bg border border-black/10 flex flex-col justify-between gap-2">
+          <div><div class="font-bold text-sm">${s.name}</div><p class="text-xs text-earth mt-1">${s.note}</p></div>
+          <a href="tel:${s.phone.replace(/[^0-9]/g,'')}" class="text-center bg-accent text-white font-bold text-xs py-2 px-3 rounded-lg">📞 Call ${s.phone}</a>
         </div>
       `).join('');
     }
 
-    // === DEDICATED 2-PAGE PRINT REPORT (CLINICAL & SAFETY ONLY — NO REGION LABELS) ===
     function buildPrintReport() {
       const dist = getDistressLevel();
       const today = new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
-      const name = escapeHtml(document.getElementById('sp-name').value.trim()) || 'Not provided';
-      const warning = escapeHtml(document.getElementById('sp-warning').value.trim()) || 'None entered yet';
-      const coping = escapeHtml(document.getElementById('sp-coping').value.trim()) || 'None entered yet';
-      const places = escapeHtml(document.getElementById('sp-places').value.trim()) || 'None entered yet';
-      const people = escapeHtml(document.getElementById('sp-people').value.trim()) || 'None entered yet';
-      const strength = escapeHtml(document.getElementById('sp-strength').value.trim()) || 'None entered yet';
-
-      const mInfo = METAPHOR_COPY[state.metaphor] || METAPHOR_COPY.tree;
-      const svgInner = document.getElementById('sewb-wheel').innerHTML;
-
-      const labelMap = {
-        strong: { txt: '👍 Deadly', bg: '#DCEBE5', fg: '#153F2F' },
-        steady: { txt: '🙂 Alright', bg: '#F4E3CE', fg: '#5C340C' },
-        care:   { txt: '❤️‍🩹 Need Support', bg: '#F6DFD8', fg: '#68200D' }
-      };
-
-      const strongList = SEWB_DOMAINS.filter(d => state.sewb[d.id] === 'strong').map(d => `${d.emoji} ${d.name}`);
-      const careList = SEWB_DOMAINS.filter(d => state.sewb[d.id] === 'care').map(d => `${d.emoji} ${d.name}`);
-      const services = [...(SERVICES_BY_REGION[state.region] || []), ...SERVICES_BY_REGION.common];
-
+      const val = id => escapeHtml((document.getElementById(id)?.value || '').trim()) || '—';
+      const svgInner = document.getElementById('sewb-visual').innerHTML;
+      const domains = REGIONS[state.region].domains;
       const optLabels = { 1: 'None', 2: 'A little', 3: 'Some', 4: 'Most', 5: 'All' };
       const k10Rows = K10_QUESTIONS.map((q, i) => `
-        <tr style="border-bottom: 1px solid #e5e7eb;">
-          <td style="padding: 3.5px 6px; font-size: 9.5px;">${i + 1}. ${q}</td>
-          <td style="padding: 3.5px 6px; font-size: 9.5px; font-weight: 700; text-align: right; white-space: nowrap;">${optLabels[state.k10[i]]} (${state.k10[i]}/5)</td>
+        <tr style="border-bottom:1px solid #e5e7eb;">
+          <td style="padding:3.5px 6px; font-size:9.5px;">${i+1}. ${q}</td>
+          <td style="padding:3.5px 6px; font-size:9.5px; font-weight:700; text-align:right;">${optLabels[state.k10[i]]} (${state.k10[i]}/5)</td>
         </tr>
       `).join('');
 
       document.getElementById('print-report').innerHTML = `
-        <!-- PAGE 1: DISTRESS OVERVIEW & VISUAL SEWB -->
-        <div class="print-page print-page-break" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif;">
+        <!-- PAGE 1: USER & FAMILY SAFETY PLAN -->
+        <div class="print-page print-page-break" style="font-family:'Plus Jakarta Sans',sans-serif;">
           <div>
-            <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom: 2px solid #241F1C; padding-bottom: 8px; margin-bottom: 12px;">
+            <div style="display:flex; justify-content:space-between; border-bottom:2px solid #241F1C; padding-bottom:8px; margin-bottom:12px;">
               <div>
-                <div style="font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #3A6B5C;">Page 1 of 2 • Personal Wellbeing Snapshot</div>
-                <h1 style="font-family: 'Fraunces', Georgia, serif; font-size: 20px; font-weight: 700; margin: 2px 0 0 0;">SEWB Check-In &amp; Distress Overview</h1>
+                <div style="font-size:9.5px; font-weight:700; text-transform:uppercase; color:#3A6B5C;">Page 1 of 2 • For Me &amp; My Family</div>
+                <h1 style="font-family:'Fraunces',serif; font-size:20px; font-weight:700; margin:2px 0 0 0;">My Safety Plan</h1>
               </div>
-              <div style="text-align:right; font-size: 10px; color: #594D46;">
-                <div><strong>Name:</strong> ${name}</div>
+              <div style="text-align:right; font-size:10px; color:#594D46;">
+                <div><strong>Name:</strong> ${val('sp-name')}</div>
                 <div><strong>Date:</strong> ${today}</div>
               </div>
             </div>
-
-            <div style="background:${dist.badgeBg}; color:${dist.badgeFg}; border:1.5px solid ${dist.badgeFg}; border-radius:10px; padding:9px 14px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
-              <div>
-                <div style="font-size: 9.5px; font-weight: 700; text-transform: uppercase;">Current Distress Level (K10)</div>
-                <div style="font-size: 15px; font-weight: 700;">${dist.band}</div>
-              </div>
-              <div style="font-size: 20px; font-weight: 800;">${dist.total} / 50</div>
+            <div style="border:1px solid #d6ccc2; border-radius:12px; padding:8px; margin-bottom:10px; text-align:center;">
+              <svg viewBox="0 0 360 320" style="width:100%; max-width:290px; height:auto; margin:0 auto; display:block;">${svgInner}</svg>
             </div>
-
-            <div style="border: 1px solid #d6ccc2; border-radius: 12px; padding: 10px; margin-bottom: 12px; text-align:center;">
-              <div style="font-size: 11.5px; font-weight: 700; color:#241F1C; margin-bottom: 3px;">${mInfo.title}</div>
-              <div style="font-size: 9.5px; color:#594D46; margin-bottom: 6px;">${mInfo.conflict}</div>
-              <svg viewBox="0 0 360 320" style="width: 100%; max-width: 310px; height: auto; margin: 0 auto; display:block;">${svgInner}</svg>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:10px;">
+              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:8px; padding:8px;"><strong style="color:#B54A2C;">1. Warning Signs</strong><div style="margin-top:3px;">${val('sp-warning')}</div></div>
+              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:8px; padding:8px;"><strong style="color:#2E5A4C;">2. Ways I Stay Steady</strong><div style="margin-top:3px;">${val('sp-coping')}</div></div>
+              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:8px; padding:8px;"><strong>3. Safe Places</strong><div style="margin-top:3px;">${val('sp-places')}</div></div>
+              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:8px; padding:8px;"><strong>4. My Safe Mob &amp; Adults</strong><div style="margin-top:3px;">${val('sp-people')}</div></div>
             </div>
-
-            <div style="margin-bottom: 12px;">
-              <h2 style="font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #3A6B5C; margin: 0 0 6px 0;">My 7 Life Circles (SEWB)</h2>
-              <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 5px;">
-                ${SEWB_DOMAINS.map(d => {
-                  const l = labelMap[state.sewb[d.id] || 'steady'];
-                  return `
-                    <div style="border:1px solid #e5e0d8; border-radius:7px; padding:5px 9px; display:flex; justify-content:space-between; align-items:center; font-size:10px;">
-                      <span><strong>${d.emoji} ${d.name}</strong></span>
-                      <span style="background:${l.bg}; color:${l.fg}; font-weight:700; padding:1.5px 7px; border-radius:999px; font-size:9px;">${l.txt}</span>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 9px;">
-              <div style="background:#FAF5EE; border:1px solid #e5d8c8; border-radius:9px; padding:9px;">
-                <div style="font-size:10px; font-weight:700; color:#B54A2C; margin-bottom:3px;">Current Stressors / Warning Signs</div>
-                <div style="font-size:9.5px; color:#241F1C; white-space:pre-wrap; line-height:1.35;">${warning}</div>
-                ${careList.length ? `<div style="font-size:9px; color:#B54A2C; margin-top:5px;"><strong>Areas needing support:</strong> ${careList.join(', ')}</div>` : ''}
-              </div>
-              <div style="background:#F2F7F4; border:1px solid #cce0d4; border-radius:9px; padding:9px;">
-                <div style="font-size:10px; font-weight:700; color:#2E5A4C; margin-bottom:3px;">Protective Strengths Right Now</div>
-                <div style="font-size:9.5px; color:#241F1C; line-height:1.35;">${strongList.length ? strongList.join(', ') : 'Building support around me'}</div>
-                <div style="font-size:9px; color:#3A6B5C; margin-top:5px;">${mInfo.cope}</div>
-              </div>
+            <div style="border:1px solid #cce0d4; background:#F2F7F4; border-radius:8px; padding:8px; margin-top:8px; font-size:10px;">
+              <strong style="color:#2E5A4C;">5. What Keeps My Spirit Strong</strong><div style="margin-top:3px;">${val('sp-strength')}</div>
             </div>
           </div>
-
-          <div style="font-size: 8.5px; color:#78716c; text-align:center; border-top:1px dashed #d6ccc2; padding-top:6px;">
-            Zero-Storage Privacy: This document was generated locally in your browser. Nothing is stored or sent online.
+          <div style="border:1.5px solid #B54A2C; border-radius:8px; padding:8px; font-size:9.5px; display:flex; justify-content:space-between;">
+            <span><strong>24/7 Support:</strong> 13YARN (13 92 76) • Kids Helpline (1800 55 1800) • Lifeline (13 11 14)</span>
+            <strong style="color:#B54A2C;">Emergency: 000</strong>
           </div>
         </div>
 
-        <!-- PAGE 2: CLINICAL K10 BREAKDOWN, SAFETY PLAN & SUPPORT SERVICES -->
-        <div class="print-page" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif;">
+        <!-- PAGE 2: CLINICAL ASSESSMENT & SAFETY NOTES -->
+        <div class="print-page" style="font-family:'Plus Jakarta Sans',sans-serif;">
           <div>
-            <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom: 2px solid #241F1C; padding-bottom: 8px; margin-bottom: 11px;">
+            <div style="display:flex; justify-content:space-between; border-bottom:2px solid #241F1C; padding-bottom:8px; margin-bottom:12px;">
               <div>
-                <div style="font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #B54A2C;">Page 2 of 2 • Clinical Summary &amp; Safety Plan</div>
-                <h1 style="font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 700; margin: 2px 0 0 0;">Cultural Safety Plan &amp; Clinical Notes</h1>
+                <div style="font-size:9.5px; font-weight:700; text-transform:uppercase; color:#B54A2C;">Page 2 of 2 • Clinical Summary</div>
+                <h1 style="font-family:'Fraunces',serif; font-size:19px; font-weight:700; margin:2px 0 0 0;">K10 &amp; SEWB Clinical Notes</h1>
               </div>
-              <div style="text-align:right; font-size: 10px; color: #594D46;">
-                <div><strong>Name:</strong> ${name}</div>
+              <div style="text-align:right; font-size:10px; color:#594D46;">
+                <div><strong>Name:</strong> ${val('sp-name')}</div>
                 <div><strong>Date:</strong> ${today}</div>
               </div>
             </div>
-
-            <div style="border: 1px solid #d6ccc2; border-radius: 9px; padding: 9px; margin-bottom: 11px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                <h2 style="font-size: 10.5px; font-weight: 700; text-transform: uppercase; color:#241F1C; margin:0;">K10 Clinical Assessment Breakdown (Past 4 Weeks)</h2>
-                <span style="font-size: 10.5px; font-weight: 800; color:${dist.badgeFg};">Total: ${dist.total}/50 — ${dist.label}</span>
-              </div>
-              <table style="width:100%; border-collapse:collapse;">
-                ${k10Rows}
-              </table>
+            <div style="background:${dist.badgeBg}; color:${dist.badgeFg}; border:1.5px solid ${dist.badgeFg}; border-radius:8px; padding:8px 12px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:12px;">${dist.band}</strong>
+              <strong style="font-size:18px;">${dist.total} / 50</strong>
             </div>
-
-            <div style="margin-bottom: 11px;">
-              <h2 style="font-size: 10.5px; font-weight: 700; text-transform: uppercase; color:#3A6B5C; margin:0 0 6px 0;">My Personal Cultural Safety Plan</h2>
-              <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 7px;">
-                <div style="border:1px solid #e5e0d8; border-radius:8px; padding:7px; background:#FAF5EE;">
-                  <div style="font-size:9.5px; font-weight:700; color:#B54A2C; margin-bottom:2px;">1. My Warning Signs &amp; Stressors</div>
-                  <div style="font-size:9.5px; white-space:pre-wrap; line-height:1.35;">${warning}</div>
-                </div>
-                <div style="border:1px solid #e5e0d8; border-radius:8px; padding:7px; background:#FAF5EE;">
-                  <div style="font-size:9.5px; font-weight:700; color:#2E5A4C; margin-bottom:2px;">2. Healthy Ways I Self-Soothe</div>
-                  <div style="font-size:9.5px; white-space:pre-wrap; line-height:1.35;">${coping}</div>
-                </div>
-                <div style="border:1px solid #e5e0d8; border-radius:8px; padding:7px; background:#FAF5EE;">
-                  <div style="font-size:9.5px; font-weight:700; color:#241F1C; margin-bottom:2px;">3. Safe Places I Can Go</div>
-                  <div style="font-size:9.5px; white-space:pre-wrap; line-height:1.35;">${places}</div>
-                </div>
-                <div style="border:1px solid #e5e0d8; border-radius:8px; padding:7px; background:#FAF5EE;">
-                  <div style="font-size:9.5px; font-weight:700; color:#241F1C; margin-bottom:2px;">4. My Safe Mob &amp; Trusted Adults</div>
-                  <div style="font-size:9.5px; white-space:pre-wrap; line-height:1.35;">${people}</div>
-                </div>
-              </div>
-              <div style="border:1px solid #cce0d4; border-radius:8px; padding:7px; background:#F2F7F4; margin-top:7px;">
-                <div style="font-size:9.5px; font-weight:700; color:#2E5A4C; margin-bottom:2px;">5. What Makes My Spirit Strong &amp; Keeps Me Going</div>
-                <div style="font-size:9.5px; white-space:pre-wrap; line-height:1.35;">${strength}</div>
+            <table style="width:100%; border-collapse:collapse; border:1px solid #d6ccc2; margin-bottom:12px;">${k10Rows}</table>
+            <div style="border:1px solid #d6ccc2; border-radius:8px; padding:9px; margin-bottom:10px; font-size:9.5px;">
+              <strong style="text-transform:uppercase; font-size:10px;">SEWB Domain Status</strong>
+              <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:4px; margin-top:5px;">
+                ${domains.map(d => `<div><strong>${d.name}:</strong> ${state.sewb[d.id] === 'strong' ? 'Strong / Deadly' : state.sewb[d.id] === 'care' ? 'Needs Support' : 'Steady / Alright'}</div>`).join('')}
               </div>
             </div>
-
-            <div style="border: 1.5px solid #B54A2C; border-radius: 9px; padding: 9px; background:#FFFDFB;">
-              <div style="font-size: 10px; font-weight: 800; color:#B54A2C; text-transform: uppercase; margin-bottom: 5px;">24/7 Crisis &amp; Support Contacts</div>
-              <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 5px; font-size: 9.5px;">
-                ${services.map(s => `
-                  <div style="border:1px solid #f0e4dc; border-radius:6px; padding:4px 8px;">
-                    <div style="font-weight:700; color:#241F1C;">${s.name}</div>
-                    <div style="font-weight:800; color:#2E5A4C;">📞 ${s.phone}</div>
-                  </div>
-                `).join('')}
-                <div style="border:1px solid #B54A2C; background:#F6DFD8; border-radius:6px; padding:4px 8px; grid-column: span 2; display:flex; justify-content:space-between; align-items:center;">
-                  <span style="font-weight:700; color:#B54A2C;">Emergency (Immediate Risk to Safety)</span>
-                  <span style="font-weight:800; color:#B54A2C;">🚨 Call 000</span>
-                </div>
-              </div>
+            <div style="border:1px solid #d6ccc2; border-radius:8px; padding:9px; font-size:9.5px; line-height:1.8;">
+              <strong>Clinician / Support Worker Notes:</strong><br/>
+              ___________________________________________________________________________<br/>
+              ___________________________________________________________________________<br/>
+              ___________________________________________________________________________
             </div>
           </div>
-
-          <div style="font-size: 9px; color:#594D46; display:flex; justify-content:space-between; border-top:1px dashed #d6ccc2; padding-top:7px;">
-            <span>Worker / Support Person Notes (optional): ______________________________</span>
+          <div style="font-size:9px; color:#594D46; display:flex; justify-content:space-between; border-top:1px dashed #d6ccc2; padding-top:7px;">
+            <span>Zero-Storage Privacy: Generated locally in browser.</span>
             <span>Review Date: ____ / ____ / 20____</span>
           </div>
         </div>
       `;
     }
 
-    function printSafetyPlan() {
-      buildPrintReport();
-      window.print();
-    }
-
-    function generateSafetySummary() {
-      const total = state.k10.reduce((a, b) => a + b, 0);
-      const name = escapeHtml(document.getElementById('sp-name').value) || 'Not entered';
-      const warning = escapeHtml(document.getElementById('sp-warning').value) || '—';
-      const coping = escapeHtml(document.getElementById('sp-coping').value) || '—';
-      const places = escapeHtml(document.getElementById('sp-places').value) || '—';
-      const people = escapeHtml(document.getElementById('sp-people').value) || '—';
-      const strength = escapeHtml(document.getElementById('sp-strength').value) || '—';
-
-      const box = document.getElementById('compiled-summary');
-      box.classList.remove('hidden');
-      box.innerHTML = `
-        <h3 class="font-display font-bold text-lg text-charcoal">🛡️ Safety Plan Summary (${name})</h3>
-        <p><strong>K10 Score:</strong> ${total}/50</p>
-        <p><strong>Warning Signs &amp; Stressors:</strong> ${warning}</p>
-        <p><strong>Healthy Ways I Self-Soothe:</strong> ${coping}</p>
-        <p><strong>Safe Places:</strong> ${places}</p>
-        <p><strong>Safe Mob &amp; Adults:</strong> ${people}</p>
-        <p><strong>What Keeps My Spirit Strong:</strong> ${strength}</p>
-      `;
-      buildPrintReport();
-    }
-
+    function printSafetyPlan() { buildPrintReport(); window.print(); }
     function clearAllData() {
       stopNarration();
-      if (activeRec) {
-        try { activeRec.stop(); } catch (_) {}
-        activeRec = null;
-      }
       state.k10 = Array(10).fill(1);
-      SAFETY_FIELDS.forEach(f => {
-        const el = document.getElementById(f.id);
-        if (el) el.value = '';
-      });
-      document.getElementById('sp-voice-status').classList.add('hidden');
-      document.getElementById('compiled-summary').classList.add('hidden');
-      renderK10();
-      renderWheel();
+      SAFETY_FIELDS.forEach(f => { const el = document.getElementById(f.id); if (el) el.value = ''; });
+      renderK10(); renderSEWB();
     }
 
     window.addEventListener('beforeprint', buildPrintReport);
-
-    setRegionTheme('broome');
-    renderSEWB();
+    setRegion('kimberley');
     renderK10();
     renderSafetyFields();
   </script>

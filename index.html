@@ -176,10 +176,10 @@
         </div>
 
         <nav class="flex flex-wrap gap-2 pt-1">
-          <a href="#step-sewb" id="nav-metaphor" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">1. 4WD Pindan Trip</a>
-          <a href="#step-k10" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">2. K10 Check-In</a>
+          <a href="#step-sewb" id="nav-metaphor" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">1. Check-In &amp; Visual</a>
+          <a href="#step-k10" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">2. Feelings &amp; Quick Safety</a>
           <a href="#step-safety" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">3. Safety Plan</a>
-          <a href="#step-shared-safety" class="bg-amber-100 text-amber-950 text-xs font-bold px-3 py-2 rounded-xl border border-amber-300">4. Shared Safety, Risk Triage &amp; Clinical</a>
+          <a href="#step-shared-safety" class="bg-amber-100 text-amber-950 text-xs font-bold px-3 py-2 rounded-xl border border-amber-300">4. Clinician Review &amp; Family Plan</a>
           <a href="#step-services" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">5. Support Lines</a>
           <button onclick="printSafetyPlan()" class="ml-auto bg-charcoal text-white text-xs font-bold px-3.5 py-2 rounded-xl hover:opacity-90">🖨️ Print / Save 2-Page Clinic PDF</button>
         </nav>
@@ -205,6 +205,15 @@
           <svg id="sewb-visual" viewBox="0 0 360 320" class="w-full h-auto max-h-[420px] mx-auto" role="img" aria-label="Interactive cultural wellbeing visual"></svg>
         </div>
 
+        <div id="immediate-risk-alert" class="hidden max-w-3xl mx-auto rounded-2xl p-4 bg-red-50 border-2 border-red-600 text-red-950 text-sm space-y-1">
+          <div class="font-extrabold uppercase tracking-wider text-xs text-red-700">🚨 Immediate Risk Flagged — Clinician Review Required</div>
+          <div id="immediate-risk-text" class="text-xs sm:text-sm font-medium"></div>
+        </div>
+
+        <div class="max-w-3xl mx-auto text-center text-xs text-earth">
+          💡 <strong>Tip:</strong> Tap the labels directly on the picture (or use the buttons below) to edit how each part feels right now.
+        </div>
+
         <div id="strengths-guidance" class="max-w-3xl mx-auto rounded-2xl p-4 bg-amber-50 border border-amber-300 text-sm text-charcoal space-y-1.5"></div>
 
         <div id="sewb-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
@@ -226,6 +235,19 @@
         </div>
         <div id="k10-list" class="space-y-3"></div>
         <div id="k10-feedback" class="p-4 rounded-xl bg-accentLight border border-accent/30 text-sm text-charcoal"></div>
+
+        <!-- COMBINED QUICK SAFETY & IMMEDIATE RISK CHECK-IN (YOUTH-FRIENDLY) -->
+        <div class="mt-5 pt-4 border-t border-black/10 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Step 2B • Quick Safety Check-In</span>
+              <h3 class="text-base sm:text-lg font-display font-bold text-charcoal">Checking In On Your Safety Right Now</h3>
+              <p class="text-xs text-earth">Tick anything that feels true for you right now—this helps your worker or trusted adult know how to keep you safe.</p>
+            </div>
+            <button type="button" onclick="speakText('Checking in on your safety right now. Tick anything that feels true so your worker knows how to help keep you safe.')" class="self-start sm:self-auto text-xs font-bold px-3 py-1.5 rounded-lg bg-terracottaLight text-terracotta border border-terracotta/30">🔊 Listen</button>
+          </div>
+          <div id="quick-risk-youth-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
       </section>
 
       <!-- STEP 3: YOUTH SAFETY PLAN -->
@@ -281,9 +303,16 @@
           </div>
         </div>
 
-        <!-- A. STRUCTURED RISK SCREEN -->
-        <div class="space-y-2">
-          <h3 class="text-sm font-bold uppercase tracking-wider text-charcoal">A. Structured Youth Mental Health &amp; Child Safety Risk Screen</h3>
+        <!-- A. CLINICIAN REVIEW OF RISK & CHILD'S PRESENTATION -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-charcoal">A. Clinician Review: Immediate Risk &amp; Child's Presentation</h3>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">Synced with Step 2B Check-In</span>
+          </div>
+          <div class="bg-bg p-3.5 rounded-xl border border-black/10 space-y-1.5">
+            <label for="clin-presentation" class="block text-xs font-bold text-charcoal">Clinician View of Presentation (How the young person appeared &amp; engaged)</label>
+            <textarea id="clin-presentation" rows="2" oninput="renderClinical()" placeholder="e.g. Quiet and flat initially, warmed up when talking about footy; tearful when discussing school stress; denied immediate plan..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
+          </div>
           <div id="risk-screen-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
         </div>
 
@@ -664,13 +693,19 @@
       };
     }
 
-    function tag(x, y, st, text) {
+    function cycleSEWBDomain(id) {
+      const order = ['strong', 'steady', 'care'];
+      const next = order[(order.indexOf(state.sewb[id] || 'steady') + 1) % order.length];
+      setSEWBDomain(id, next);
+    }
+    function tag(x, y, st, text, id) {
       const c = {
         strong: { bg: '#E6F4EC', stroke: '#1F5C44', fg: '#153F2F' },
         steady: { bg: '#F7EBD8', stroke: '#B86E24', fg: '#5C340C' },
         care:   { bg: '#F8E1DC', stroke: '#A63A1E', fg: '#68200D' }
       }[st || 'steady'];
-      return `<g><rect x="${x-48}" y="${y-10}" width="96" height="20" rx="10" fill="${c.bg}" stroke="${c.stroke}" stroke-width="1.8"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="8.2" font-weight="800" fill="${c.fg}">${text}</text></g>`;
+      const clickAttr = id ? `onclick="cycleSEWBDomain('${id}')" style="cursor:pointer;"` : '';
+      return `<g ${clickAttr}><rect x="${x-48}" y="${y-10}" width="96" height="20" rx="10" fill="${c.bg}" stroke="${c.stroke}" stroke-width="1.8"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="8.2" font-weight="800" fill="${c.fg}">${text}</text></g>`;
     }
 
     function buildKimberleySVG(dist) {
@@ -746,11 +781,11 @@
           <circle cx="126" cy="192" r="20" fill="#1F2937"/><circle cx="126" cy="192" r="8" fill="#FAF5EE"/>
           <circle cx="240" cy="192" r="20" fill="#1F2937"/><circle cx="240" cy="192" r="8" fill="#FAF5EE"/>
         </g>
-        ${tag(185, 42,  s.community, '📡 UHF: Mob')}
-        ${tag(294, 62,  s.spirit,    '🔦 Lights: Spirit')}
-        ${tag(88,  46,  s.culture,   '🪃 Map: Culture')}
-        ${tag(195, 250, s.body,      '🚙 Body: ' + s.body)}
-        ${tag(195, 288, s.country,   '🛤️ Track: Pindan')}
+        ${tag(185, 42,  s.community, '📡 UHF: Mob', 'community')}
+        ${tag(294, 62,  s.spirit,    '🔦 Lights: Spirit', 'spirit')}
+        ${tag(88,  46,  s.culture,   '🪃 Map: Culture', 'culture')}
+        ${tag(195, 250, s.body,      '🚙 Body: ' + s.body, 'body')}
+        ${tag(195, 288, s.country,   '🛤️ Track: Pindan', 'country')}
       `;
     }
 
@@ -781,13 +816,13 @@
           ${canopy(96, 90, 'family', 38, 22)}
           ${canopy(264, 90, 'community', 38, 22)}
         </g>
-        ${tag(180, 54,  s.mind,      '🧠 Mind')}
-        ${tag(96,  90,  s.family,    '👨🏽‍👩🏽‍👧🏽 Family')}
-        ${tag(264, 90,  s.community, '🏘️ Mob')}
-        ${tag(180, 174, s.body,      '🪵 Trunk: Body')}
-        ${tag(68,  256, s.country,   '🌿 Country')}
-        ${tag(292, 256, s.culture,   '🪃 Culture')}
-        ${tag(180, 286, s.spirit,    '✨ Spirit')}
+        ${tag(180, 54,  s.mind,      '🧠 Mind', 'mind')}
+        ${tag(96,  90,  s.family,    '👨🏽‍👩🏽‍👧🏽 Family', 'family')}
+        ${tag(264, 90,  s.community, '🏘️ Mob', 'community')}
+        ${tag(180, 174, s.body,      '🪵 Trunk: Body', 'body')}
+        ${tag(68,  256, s.country,   '🌿 Country', 'country')}
+        ${tag(292, 256, s.culture,   '🪃 Culture', 'culture')}
+        ${tag(180, 286, s.spirit,    '✨ Spirit', 'spirit')}
       `;
     }
 
@@ -818,13 +853,13 @@
         </g>
         <line x1="180" y1="204" x2="180" y2="270" stroke="#1E293B" stroke-width="2" stroke-dasharray="4 3"/>
         <circle cx="180" cy="272" r="5" fill="#475569"/>
-        ${tag(180, 44,  s.spirit,    '✨ Stars / Spirit')}
-        ${tag(78,  86,  s.culture,   '🪃 Culture / Sea')}
-        ${tag(282, 86,  s.community, '📡 Radio: Mob')}
-        ${tag(180, 122, s.mind,      '🧭 Compass: Mind')}
-        ${tag(180, 232, s.body,      '🚤 Hull: Body')}
-        ${tag(76,  270, s.family,    '👨🏽‍👩🏽‍👧🏽 Crew: Family')}
-        ${tag(284, 270, s.country,   '⚓ Anchor: Reef')}
+        ${tag(180, 44,  s.spirit,    '✨ Stars / Spirit', 'spirit')}
+        ${tag(78,  86,  s.culture,   '🪃 Culture / Sea', 'culture')}
+        ${tag(282, 86,  s.community, '📡 Radio: Mob', 'community')}
+        ${tag(180, 122, s.mind,      '🧭 Compass: Mind', 'mind')}
+        ${tag(180, 232, s.body,      '🚤 Hull: Body', 'body')}
+        ${tag(76,  270, s.family,    '👨🏽‍👩🏽‍👧🏽 Crew: Family', 'family')}
+        ${tag(284, 270, s.country,   '⚓ Anchor: Reef', 'country')}
       `;
     }
 
@@ -915,10 +950,34 @@
       `).join('');
     }
 
+    const YOUTH_RISK_LABELS = {
+      r_ideation: "I've been having thoughts about not wanting to be here",
+      r_plan: "I've been thinking of a specific way or time to hurt myself",
+      r_intent: "I feel like I might hurt myself soon or don't feel safe",
+      r_selfharm: "I've been hurting myself or feel strong urges to",
+      r_harmothers: "I feel so angry/worked up I might hurt someone else",
+      r_substance: "Alcohol or other stuff has been making things heavier",
+      r_homeunsafe: "Home doesn't feel safe or steady for me right now",
+      r_childsafety: "Someone has been hurting me or making me feel unsafe"
+    };
+    function toggleRiskItem(id, checked) {
+      state.riskChecks[id] = checked;
+      renderRiskScreen();
+      renderClinical();
+    }
     function renderRiskScreen() {
+      const youthEl = document.getElementById('quick-risk-youth-grid');
+      if (youthEl) {
+        youthEl.innerHTML = RISK_ITEMS.map(item => `
+          <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition ${state.riskChecks[item.id] ? (item.critical ? 'bg-red-50 border-red-400' : 'bg-amber-50 border-amber-400') : 'bg-bg border-black/10'}">
+            <input type="checkbox" ${state.riskChecks[item.id] ? 'checked' : ''} onchange="toggleRiskItem('${item.id}', this.checked)" class="mt-0.5 w-4 h-4 accent-red-700" />
+            <span class="text-xs sm:text-sm font-medium text-charcoal leading-snug">${YOUTH_RISK_LABELS[item.id] || item.label}</span>
+          </label>
+        `).join('');
+      }
       document.getElementById('risk-screen-grid').innerHTML = RISK_ITEMS.map(item => `
         <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition ${state.riskChecks[item.id] ? (item.critical ? 'bg-red-50 border-red-400' : 'bg-amber-50 border-amber-400') : 'bg-bg border-black/10'}">
-          <input type="checkbox" ${state.riskChecks[item.id] ? 'checked' : ''} onchange="state.riskChecks['${item.id}']=this.checked; renderRiskScreen(); renderClinical();" class="mt-0.5 w-4 h-4 accent-red-700" />
+          <input type="checkbox" ${state.riskChecks[item.id] ? 'checked' : ''} onchange="toggleRiskItem('${item.id}', this.checked)" class="mt-0.5 w-4 h-4 accent-red-700" />
           <span class="text-xs sm:text-sm font-medium text-charcoal leading-snug">${item.label}${item.critical ? ' <span class="text-[10px] font-extrabold text-red-700 uppercase">(Critical)</span>' : ''}</span>
         </label>
       `).join('');
@@ -953,8 +1012,21 @@
       pill.style.borderColor = risk.border;
       document.getElementById('triage-pill-label').textContent = risk.tier;
 
+      const alertEl = document.getElementById('immediate-risk-alert');
+      const alertText = document.getElementById('immediate-risk-text');
+      if (alertEl && alertText) {
+        if (risk.tier === 'HIGH / ACUTE') {
+          alertEl.classList.remove('hidden');
+          alertText.textContent = `Immediate clinician review flagged (${risk.ats}). Flags: ${risk.checked.join('; ') || 'High distress + risk screen'}.`;
+        } else {
+          alertEl.classList.add('hidden');
+        }
+      }
+
+      const clinPres = (document.getElementById('clin-presentation')?.value || '').trim();
       document.getElementById('clinical-formulation-box').innerHTML = `
         <p><strong>Presenting Distress Profile:</strong> ${escapeHtml(form.presenting)}</p>
+        ${clinPres ? `<p><strong>Clinician View of Presentation:</strong> ${escapeHtml(clinPres)}</p>` : ''}
         <p><strong>Cultural &amp; SEWB Balance:</strong> ${escapeHtml(form.sewb)}</p>
         <p><strong>Risk &amp; Safety Formulation:</strong> ${escapeHtml(form.risk)}</p>
       `;
@@ -1140,6 +1212,7 @@
               <p style="margin:0 0 3px 0;"><strong>Presenting Distress Profile:</strong> ${escapeHtml(form.presenting)}</p>
               <p style="margin:0 0 3px 0;"><strong>Cultural &amp; SEWB Balance:</strong> ${escapeHtml(form.sewb)}</p>
               <p style="margin:0 0 3px 0;"><strong>Risk &amp; Safety Formulation:</strong> ${escapeHtml(form.risk)}</p>
+              <p style="margin:0 0 3px 0;"><strong>Clinician View of Presentation:</strong> ${val('clin-presentation')}</p>
               <p style="margin:0;"><strong>Additional MSE / Observations:</strong> ${val('clin-extra-formulation')}</p>
             </div>
 

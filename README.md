@@ -1,28 +1,14 @@
-# First Nations Youth SEWB Check-In & Cultural Safety Plan
+# First Nations Youth SEWB Check-In, Risk Triage & Cultural Safety Plan
 
-A zero-storage, single-file HTML5 web application combining **three regional editions** of the Social and Emotional Wellbeing (SEWB) Youth Check-In & Cultural Safety Plan with a live switcher:
-
-* **Kimberley Youth** — 4WD & Boab Country edition (pindan/teal theme)
-* **Far North QLD** — Rainforest Spirit Tree edition (green/ochre theme)
-* **Torres Strait** — Dinghy & Reef edition (reef blue/teal theme)
+A zero-storage, single-file HTML5 web application combining **three regional editions** (Kimberley 4WD & Boab, Far North QLD Spirit Tree, Torres Strait Dinghy & Reef) with a **Parent/Carer Home Safety Plan**, **Clinician / ED Risk Triage**, **In-Depth Clinical Formulation**, and **Guideline-Aligned Next Steps**.
 
 ## Key Features
-* **One-tap region switching:** Instantly updates palette, SVG metaphor, language, narrator voice script, and local support numbers while carrying over the user's current SEWB and K10 answers.
-* **Interactive SVG wear & distress indicators:** Visualizes how each domain is travelling alongside the K10 psychological distress score (10–50).
-* **Voice & pictorial accessibility:** Built-in natural Web Speech API read-aloud narrator, AU voice selector, pace control, one-tap picture chips, and voice-to-text dictation.
-* **2-page printable A4 PDF:**
-  * **Page 1:** User & Family Safety Plan with visual snapshot and emergency contacts.
-  * **Page 2:** Clinical Summary with K10 item breakdown, SEWB domain status, and notes space.
-* **Zero-storage privacy:** All data stays strictly in browser RAM—nothing is stored, logged, or sent to any server (aligned with Australian Privacy Principles).
+* **Fixed Regional Visuals:** Crisp Kimberley Boab tree with swollen bottle trunk, branches, foliage & boab nuts alongside the 4WD, plus FNQ Spirit Tree and Torres Strait Dinghy.
+* **Parent / Carer Home Safety Plan:** Explicit shared-responsibility checklist (lethal-means/medication lockup, supervision, calm de-escalation, crisis escalation, follow-up) with carer details and printable sign-off line.
+* **Clinician / ED Triage & Risk Screen:** Structured youth mental health and child-safety risk screen (suicidal ideation/plan/intent, self-harm, harm to others, substance use, home safety, child protection) with auto-calculated Risk Tier and suggested Australasian Triage Scale (ATS) category.
+* **In-Depth Clinical Formulation & Next Steps:** Live synthesis of K10 symptom clusters (somatic, anxiety, depressive), SEWB protective vs. vulnerability domains, MSE notes, and guideline-aligned recommended actions.
+* **3-Page Printable A4 Clinic/ED PDF:** Page 1 (Youth Safety Plan + Carer Home Safety Agreement), Page 2 (K10, SEWB & Risk Triage), Page 3 (Formulation, Next Steps & Clinician Sign-off).
+* **Zero-Storage RAM-Only Privacy:** No data is stored, logged, or transmitted.
 
 ## Deploy on GitHub Pages
-1. Upload all files in this repository to your GitHub repo (`index.html`, `README.md`, `LICENSE`, `.nojekyll`).
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select **`main`** and **`/ (root)`**, then click **Save**.
-4. Your site will be live at `https://<your-username>.github.io/<repo-name>/`.
-
-## Files Included
-* `index.html` — Complete self-contained application
-* `README.md` — Project overview and GitHub Pages setup instructions
-* `.nojekyll` — Disables Jekyll processing on GitHub Pages
-* `LICENSE` — MIT License
+Upload `index.html`, `README.md`, `.nojekyll`, and `LICENSE` to your repository root, then enable **Settings → Pages → Deploy from a branch (`main` / root)**.

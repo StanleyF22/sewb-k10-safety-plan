@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
-  <title>First Nations Youth SEWB Check-In &amp; Cultural Safety Plan</title>
+  <title>First Nations Youth SEWB Check-In, Risk Triage &amp; Cultural Safety Plan</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -73,10 +73,10 @@
       background-image: radial-gradient(var(--c-accent2) 1.25px, transparent 1.25px);
       background-size: 18px 18px;
     }
-    /* === 2-PAGE A4 PRINT LAYOUT (PAGE 1: USER & FAMILY | PAGE 2: CLINICAL, NO REGION LABELS) === */
+    /* === 3-PAGE A4 PRINT PACKET === */
     #print-report { display: none; }
     @media print {
-      @page { size: A4 portrait; margin: 10mm; }
+      @page { size: A4 portrait; margin: 9mm; }
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; width: 100% !important; }
       #screen-app { display: none !important; }
@@ -84,7 +84,7 @@
       .print-page {
         box-sizing: border-box;
         width: 100%;
-        height: 274mm;
+        height: 277mm;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -102,12 +102,12 @@
     <!-- TOP 24/7 BANNER -->
     <div class="bg-charcoal text-white text-xs sm:text-sm py-2 px-3 sm:px-6 sticky top-0 z-50 shadow-md">
       <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        <span class="font-semibold">24/7 Support:</span>
+        <span class="font-semibold">24/7 Crisis &amp; Support:</span>
         <div class="flex flex-wrap items-center gap-1.5">
           <a href="tel:139276" class="bg-accent2 text-white font-bold px-2.5 py-1 rounded-lg">13YARN (13 92 76)</a>
-          <a href="tel:1800551800" class="bg-sky-700 text-white font-semibold px-2.5 py-1 rounded-lg">Kids Helpline</a>
+          <a href="tel:1800551800" class="bg-sky-700 text-white font-semibold px-2.5 py-1 rounded-lg">Kids Helpline (1800 55 1800)</a>
           <a href="tel:131114" class="bg-stone-700 text-white font-semibold px-2.5 py-1 rounded-lg">Lifeline (13 11 14)</a>
-          <a href="tel:000" class="bg-terracotta text-white font-bold px-2.5 py-1 rounded-lg">000</a>
+          <a href="tel:000" class="bg-terracotta text-white font-bold px-2.5 py-1 rounded-lg">Emergency 000</a>
         </div>
       </div>
     </div>
@@ -137,7 +137,7 @@
             </select>
           </label>
         </div>
-        <span class="font-semibold bg-black/20 px-3 py-0.5 rounded-full">🔒 Zero-Storage Private Check-In</span>
+        <span class="font-semibold bg-black/20 px-3 py-0.5 rounded-full">🔒 Zero-Storage RAM-Only (APP Aligned)</span>
       </div>
     </div>
 
@@ -162,13 +162,13 @@
           <div class="bg-white/95 rounded-2xl p-3 border border-black/10 shadow-sm space-y-2 w-full md:w-auto min-w-[260px]">
             <div class="text-xs font-bold text-charcoal">📍 Switch Region Version:</div>
             <div class="grid grid-cols-1 gap-1.5" id="region-switcher">
-              <button type="button" onclick="setRegion('kimberley')" data-btn="kimberley" class="region-btn text-left text-xs font-bold px-3 py-2.5 rounded-xl border transition">
+              <button type="button" onclick="setRegion('kimberley')" data-btn="kimberley" class="region-btn text-left text-xs font-bold px-3 py-2 rounded-xl border transition">
                 🌅 Kimberley Youth (4WD &amp; Boabs)
               </button>
-              <button type="button" onclick="setRegion('fnq')" data-btn="fnq" class="region-btn text-left text-xs font-bold px-3 py-2.5 rounded-xl border transition">
+              <button type="button" onclick="setRegion('fnq')" data-btn="fnq" class="region-btn text-left text-xs font-bold px-3 py-2 rounded-xl border transition">
                 🌴 Far North QLD (Spirit Tree)
               </button>
-              <button type="button" onclick="setRegion('tsi')" data-btn="tsi" class="region-btn text-left text-xs font-bold px-3 py-2.5 rounded-xl border transition">
+              <button type="button" onclick="setRegion('tsi')" data-btn="tsi" class="region-btn text-left text-xs font-bold px-3 py-2 rounded-xl border transition">
                 🏝️ Torres Strait (Dinghy &amp; Fishing)
               </button>
             </div>
@@ -178,9 +178,11 @@
         <nav class="flex flex-wrap gap-2 pt-1">
           <a href="#step-sewb" id="nav-metaphor" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">1. 4WD Pindan Trip</a>
           <a href="#step-k10" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">2. K10 Check-In</a>
-          <a href="#step-safety" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">3. My Safety Plan</a>
-          <a href="#step-services" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">4. Support Lines</a>
-          <button onclick="printSafetyPlan()" class="ml-auto bg-charcoal text-white text-xs font-bold px-3.5 py-2 rounded-xl hover:opacity-90">🖨️ Print / Save 2-Page PDF</button>
+          <a href="#step-safety" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">3. Safety Plan</a>
+          <a href="#step-carer" class="bg-amber-100 text-amber-950 text-xs font-bold px-3 py-2 rounded-xl border border-amber-300">4. Parent / Carer Home Safety</a>
+          <a href="#step-clinical" class="bg-terracottaLight text-terracotta text-xs font-bold px-3 py-2 rounded-xl border border-terracotta/40">5. Risk Triage &amp; Clinical</a>
+          <a href="#step-services" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">6. Support Lines</a>
+          <button onclick="printSafetyPlan()" class="ml-auto bg-charcoal text-white text-xs font-bold px-3.5 py-2 rounded-xl hover:opacity-90">🖨️ Print / Save 3-Page Clinic PDF</button>
         </nav>
       </div>
     </header>
@@ -201,7 +203,7 @@
         </div>
 
         <div class="w-full max-w-3xl mx-auto bg-white rounded-2xl border border-black/10 p-2 sm:p-4 shadow-inner">
-          <svg id="sewb-visual" viewBox="0 0 360 320" class="w-full h-auto max-h-[420px] mx-auto"></svg>
+          <svg id="sewb-visual" viewBox="0 0 360 320" class="w-full h-auto max-h-[420px] mx-auto" role="img" aria-label="Interactive cultural wellbeing visual"></svg>
         </div>
 
         <div id="strengths-guidance" class="max-w-3xl mx-auto rounded-2xl p-4 bg-amber-50 border border-amber-300 text-sm text-charcoal space-y-1.5"></div>
@@ -227,11 +229,11 @@
         <div id="k10-feedback" class="p-4 rounded-xl bg-accentLight border border-accent/30 text-sm text-charcoal"></div>
       </section>
 
-      <!-- STEP 3: SAFETY PLAN -->
+      <!-- STEP 3: YOUTH SAFETY PLAN -->
       <section id="step-safety" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-black/10 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Step 3 • My Safety Plan</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Step 3 • Young Person's Plan</span>
             <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">My Cultural Safety Plan</h2>
             <p class="text-xs sm:text-sm text-earth">Tap the <strong>picture buttons</strong> or press <strong>🎙️ Speak</strong> to add answers without typing.</p>
           </div>
@@ -239,35 +241,139 @@
         </div>
         <div id="sp-voice-status" class="hidden text-xs font-bold text-center py-2 px-3 rounded-xl bg-amber-100 text-amber-900 border border-amber-300"></div>
         <div id="safety-plan-fields" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <button onclick="printSafetyPlan()" class="bg-charcoal text-white font-bold text-sm px-5 py-2.5 rounded-xl hover:opacity-90">🖨️ Print / Save 2-Page PDF</button>
-          <button onclick="clearAllData()" class="bg-stone-200 text-charcoal font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-stone-300">🧹 Clear Screen</button>
+      </section>
+
+      <!-- STEP 4: PARENT / CARER HOME SAFETY RESPONSIBILITIES -->
+      <section id="step-carer" class="bg-amber-50/70 rounded-2xl p-5 sm:p-7 shadow-sm border-2 border-amber-300 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-900">Step 4 • Shared Home Safety</span>
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">Parent / Carer Home Safety Plan &amp; Responsibilities</h2>
+            <p class="text-xs sm:text-sm text-earth">Young people stay safest when adults at home share responsibility for lethal-means safety, supervision, calm support, and follow-up.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white p-4 rounded-xl border border-amber-200">
+          <div>
+            <label for="carer-name" class="block text-xs font-bold text-charcoal mb-1">Parent / Carer Name</label>
+            <input id="carer-name" type="text" placeholder="Full name" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label for="carer-rel" class="block text-xs font-bold text-charcoal mb-1">Relationship to Young Person</label>
+            <input id="carer-rel" type="text" placeholder="e.g. Mum, Dad, Aunty, Nan" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
+          </div>
+          <div>
+            <label for="carer-phone" class="block text-xs font-bold text-charcoal mb-1">Best Contact Phone</label>
+            <input id="carer-phone" type="tel" placeholder="04xx xxx xxx" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
+          </div>
+        </div>
+
+        <div id="carer-checklist" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+        <div class="bg-white p-4 rounded-xl border border-amber-200 space-y-2">
+          <label for="carer-notes" class="block text-xs font-bold text-charcoal">Specific Home Safety Actions &amp; Who Will Check In</label>
+          <textarea id="carer-notes" rows="2" placeholder="e.g. Medications locked in kitchen top cupboard; Aunty staying overnight; check-in at 7pm &amp; before school..." class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm"></textarea>
         </div>
       </section>
 
-      <!-- STEP 4: SERVICES -->
+      <!-- STEP 5: CLINICIAN / ED TRIAGE, RISK ASSESSMENT & FORMULATION -->
+      <section id="step-clinical" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border-2 border-terracotta/40 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-stone-200 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Step 5 • Clinic / Health Service / ED Triage</span>
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">Risk Assessment, Triage &amp; Clinical Formulation</h2>
+            <p class="text-xs text-earth mt-0.5">Decision-support aid for qualified clinicians and SEWB workers. Does not replace clinical judgment or local ED/health service escalation protocols.</p>
+          </div>
+          <div id="triage-pill" class="px-4 py-2 rounded-xl border-2 text-center shrink-0">
+            <div class="text-[10px] font-bold uppercase tracking-wider">Suggested Triage</div>
+            <div id="triage-pill-label" class="text-sm font-extrabold">LOW / ROUTINE</div>
+          </div>
+        </div>
+
+        <!-- PATIENT / PRESENTATION META -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-bg p-3.5 rounded-xl border border-black/10">
+          <div>
+            <label for="clin-age" class="block text-xs font-bold mb-1">Age / DOB</label>
+            <input id="clin-age" type="text" placeholder="e.g. 14 yrs" oninput="renderClinical()" class="w-full px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-sm" />
+          </div>
+          <div>
+            <label for="clin-setting" class="block text-xs font-bold mb-1">Setting</label>
+            <select id="clin-setting" onchange="renderClinical()" class="w-full px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-sm">
+              <option value="Clinic / Health Service (ACCHO)">Clinic / Health Service (ACCHO)</option>
+              <option value="Emergency Department (ED)">Emergency Department (ED)</option>
+              <option value="School / Youth Hub">School / Youth Hub</option>
+              <option value="Home / Outreach Visit">Home / Outreach Visit</option>
+            </select>
+          </div>
+          <div>
+            <label for="clin-worker" class="block text-xs font-bold mb-1">Clinician / SEWB Worker</label>
+            <input id="clin-worker" type="text" placeholder="Name &amp; role" class="w-full px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-sm" />
+          </div>
+          <div>
+            <label for="clin-referral" class="block text-xs font-bold mb-1">Referral / Accompanied By</label>
+            <input id="clin-referral" type="text" placeholder="Self, parent, school, police..." class="w-full px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-sm" />
+          </div>
+        </div>
+
+        <!-- STRUCTURED RISK SCREEN -->
+        <div class="space-y-2">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-charcoal">A. Structured Youth Mental Health &amp; Child Safety Risk Screen</h3>
+          <div id="risk-screen-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- AUTO-GENERATED IN-DEPTH CLINICAL FORMULATION -->
+        <div class="space-y-2">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-charcoal">B. Automated Clinical Formulation (Live Synthesis)</h3>
+          <div id="clinical-formulation-box" class="p-4 rounded-xl bg-surface/60 border border-black/15 text-sm text-charcoal space-y-2 leading-relaxed"></div>
+        </div>
+
+        <!-- GUIDELINE-ALIGNED NEXT STEPS -->
+        <div class="space-y-2">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-charcoal">C. Recommended Next Steps (Guideline-Aligned)</h3>
+          <div id="clinical-actions-box" class="p-4 rounded-xl bg-white border-2 border-stone-300 text-sm text-charcoal space-y-2"></div>
+        </div>
+
+        <!-- CLINICIAN ADDITIONAL NOTES -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label for="clin-extra-formulation" class="block text-xs font-bold mb-1">Additional Clinician Observations / Mental State Exam (MSE)</label>
+            <textarea id="clin-extra-formulation" rows="3" placeholder="Appearance, affect, speech, thought content, insight, cultural strengths noted during yarn..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
+          </div>
+          <div>
+            <label for="clin-plan-notes" class="block text-xs font-bold mb-1">Agreed Handover, Referral &amp; Follow-Up Plan</label>
+            <textarea id="clin-plan-notes" rows="3" placeholder="Warm handover to, appointment date/time, transport support, 24–72h follow-up responsibility..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button onclick="printSafetyPlan()" class="bg-charcoal text-white font-bold text-sm px-5 py-2.5 rounded-xl hover:opacity-90">🖨️ Print / Save 3-Page Clinic PDF</button>
+          <button onclick="clearAllData()" class="bg-stone-200 text-charcoal font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-stone-300">🧹 Clear Screen &amp; Reset</button>
+        </div>
+      </section>
+
+      <!-- STEP 6: SERVICES -->
       <section id="step-services" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-black/10 space-y-4">
-        <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">24/7 &amp; Local Support</h2>
+        <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">24/7 &amp; Local Support Services</h2>
         <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </section>
     </main>
   </div>
 
-  <!-- 2-PAGE PRINT REPORT (PAGE 1: USER & FAMILY | PAGE 2: CLINICAL, NO REGION LABELS) -->
+  <!-- 3-PAGE A4 PRINT REPORT -->
   <div id="print-report"></div>
 
   <script>
     const K10_QUESTIONS = [
-      'Tired out for no good reason?',
-      'Feeling nervous or worried?',
-      'So nervous nothing could calm you down?',
-      'Feeling hopeless?',
-      'Feeling restless or fidgety?',
-      'So restless you could not sit still?',
-      'Feeling really down or depressed?',
-      'Feeling that everything was a big effort?',
-      'So sad that nothing could cheer you up?',
-      'Feeling worthless?'
+      { text: 'Tired out for no good reason?', cluster: 'somatic' },
+      { text: 'Feeling nervous or worried?', cluster: 'anxiety' },
+      { text: 'So nervous nothing could calm you down?', cluster: 'anxiety' },
+      { text: 'Feeling hopeless?', cluster: 'depressive' },
+      { text: 'Feeling restless or fidgety?', cluster: 'anxiety' },
+      { text: 'So restless you could not sit still?', cluster: 'anxiety' },
+      { text: 'Feeling really down or depressed?', cluster: 'depressive' },
+      { text: 'Feeling that everything was a big effort?', cluster: 'somatic' },
+      { text: 'So sad that nothing could cheer you up?', cluster: 'depressive' },
+      { text: 'Feeling worthless?', cluster: 'depressive' }
     ];
 
     const SAFETY_FIELDS = [
@@ -277,6 +383,26 @@
       { id: 'sp-places', type: 'textarea', label: '4. Safe Places I Can Go', say: 'Where can you go to feel safe?', placeholder: 'Aunty house, Youth Hub...', chips: ['🏠 Aunty/Uncle house', '🏀 Youth Hub', '🏖️ Beach / river', '🏫 Wellbeing room'] },
       { id: 'sp-people', type: 'textarea', label: '5. My Safe Mob & Adults', say: 'Who can you yarn with?', placeholder: 'Aunty, Uncle, Youth Worker...', chips: ['👩🏽 Aunty', '👨🏽 Uncle', '👵🏽 Elder / Nan / Pop', '🧑🏽 Youth Worker', '📞 13YARN (13 92 76)'] },
       { id: 'sp-strength', type: 'textarea', label: '6. What Keeps My Spirit Strong', say: 'What keeps you going?', placeholder: 'Family, culture, sport...', chips: ['👶🏽 Family / siblings', '🏈 Footy / sport', '🪃 My culture', '🎵 Music', '🌅 My future'] }
+    ];
+
+    const CARER_ITEMS = [
+      { id: 'c_meds', label: 'Lock away or remove all medications (prescription & OTC), poisons, and household chemicals.' },
+      { id: 'c_sharps', label: 'Lock away or remove sharp objects, ropes, cords, or other means of self-harm.' },
+      { id: 'c_supervision', label: 'Arrange active adult supervision at home and avoid leaving the young person alone when distressed.' },
+      { id: 'c_calm', label: 'Use a calm, non-judgmental voice and support the coping steps on Page 1 before escalating.' },
+      { id: 'c_crisis', label: 'Keep 13YARN (13 92 76), Kids Helpline, and 000 saved in phone; bring young person to ED if safety drops.' },
+      { id: 'c_followup', label: 'Support attendance at the next clinic/SEWB/mental health follow-up appointment.' }
+    ];
+
+    const RISK_ITEMS = [
+      { id: 'r_ideation', label: 'Current suicidal ideation (thoughts of wanting to die / end life)', weight: 2 },
+      { id: 'r_plan', label: 'Specific suicidal plan, timeline, or access to lethal means', weight: 4, critical: true },
+      { id: 'r_intent', label: 'Active suicidal intent, recent attempt, or inability to commit to safety', weight: 5, critical: true },
+      { id: 'r_selfharm', label: 'Recent or escalating non-suicidal self-harm', weight: 2 },
+      { id: 'r_harmothers', label: 'Thoughts or risk of harm to others / severe agitation', weight: 3 },
+      { id: 'r_substance', label: 'Current intoxication or heavy alcohol/substance use increasing impulsivity', weight: 2 },
+      { id: 'r_homeunsafe', label: 'Unsafe home environment, lack of supervising adult, or acute carer stress', weight: 3 },
+      { id: 'r_childsafety', label: 'Child protection / abuse / neglect concern requiring mandatory reporting review', weight: 4, critical: true }
     ];
 
     const REGIONS = {
@@ -372,7 +498,9 @@
     const state = {
       region: 'kimberley',
       sewb: { body: 'steady', mind: 'strong', family: 'strong', community: 'steady', culture: 'strong', country: 'steady', spirit: 'steady' },
-      k10: Array(10).fill(1)
+      k10: Array(10).fill(1),
+      carerChecks: {},
+      riskChecks: {}
     };
     const narratorState = { voiceURI: '', rate: 0.90, pitch: 0.96, queue: [], speaking: false };
 
@@ -392,14 +520,15 @@
 
       document.querySelectorAll('.region-btn').forEach(btn => {
         if (btn.getAttribute('data-btn') === r) {
-          btn.className = 'region-btn text-left text-xs font-bold px-3 py-2.5 rounded-xl border bg-charcoal text-white border-charcoal transition';
+          btn.className = 'region-btn text-left text-xs font-bold px-3 py-2 rounded-xl border bg-charcoal text-white border-charcoal transition';
         } else {
-          btn.className = 'region-btn text-left text-xs font-bold px-3 py-2.5 rounded-xl border bg-white text-charcoal border-stone-300 hover:bg-stone-100 transition';
+          btn.className = 'region-btn text-left text-xs font-bold px-3 py-2 rounded-xl border bg-white text-charcoal border-stone-300 hover:bg-stone-100 transition';
         }
       });
 
       renderSEWB();
       renderServices();
+      renderClinical();
     }
 
     function scoreVoice(v) {
@@ -477,13 +606,69 @@
       return { key: 'low', total, label: 'Low Distress / Going Well', badgeBg: '#DCEBE5', badgeFg: '#2E5A4C', band: 'Likely to be Well (10–19)' };
     }
 
+    function getRiskSummary() {
+      const dist = getDistressLevel();
+      let score = 0;
+      let hasCritical = false;
+      const checked = [];
+      RISK_ITEMS.forEach(item => {
+        if (state.riskChecks[item.id]) {
+          score += item.weight;
+          if (item.critical) hasCritical = true;
+          checked.push(item.label);
+        }
+      });
+      if (hasCritical || score >= 6 || (dist.key === 'high' && score >= 4)) {
+        return {
+          tier: 'HIGH / ACUTE',
+          ats: 'ED Triage Consideration: ATS 2–3 (Imminent/Urgent)',
+          bg: '#FEE2E2', fg: '#991B1B', border: '#DC2626',
+          score, checked,
+          actions: [
+            'Do NOT leave young person unattended; ensure continuous 1:1 visual observation if in ED or clinic.',
+            'Escalate immediately to senior clinician, on-call psychiatry / CAMHS, or ED medical lead.',
+            'Complete immediate lethal-means removal & confirm whether discharge home is safe with an active supervising adult.',
+            'If child safety / abuse / neglect concern is ticked, follow mandatory reporting procedures immediately.',
+            'Arrange warm handover before any transfer/discharge; document Mental State Exam (MSE) & safety agreement.'
+          ]
+        };
+      }
+      if (score >= 2 || dist.key === 'high' || dist.key === 'mod') {
+        return {
+          tier: 'MODERATE / URGENT',
+          ats: 'ED Triage Consideration: ATS 3–4 (Urgent / Semi-Urgent)',
+          bg: '#FEF3C7', fg: '#92400E', border: '#D97706',
+          score, checked,
+          actions: [
+            'Conduct structured psychosocial screen (HEADSS) and clarify onset, triggers, and recent stressors.',
+            'Review and co-sign the Parent/Carer Home Safety Plan (Step 4), confirming locked medications/sharps.',
+            'Make a warm referral to local ACCHO SEWB team, headspace, or CAMHS with a booked appointment.',
+            'Schedule active follow-up phone/in-person check-in within 24–72 hours.',
+            'Provide written copy of Page 1 Safety Plan with 13YARN (13 92 76), Kids Helpline & 000.'
+          ]
+        };
+      }
+      return {
+        tier: 'LOW / ROUTINE',
+        ats: 'ED Triage Consideration: ATS 4–5 (Routine / Primary Care)',
+        bg: '#DCFCE7', fg: '#166534', border: '#16A34A',
+        score, checked,
+        actions: [
+          'Validate strengths and cultural protective factors identified in the SEWB check-in.',
+          'Provide young person and parent/carer a copy of Page 1 Safety Plan for early prevention.',
+          'Offer optional routine link to youth hub, GP, or SEWB worker for ongoing wellbeing support.',
+          'Advise parent/carer when to re-present or call 13YARN / 000 if warning signs increase.'
+        ]
+      };
+    }
+
     function tag(x, y, st, text) {
       const c = {
         strong: { bg: '#E6F4EC', stroke: '#1F5C44', fg: '#153F2F' },
         steady: { bg: '#F7EBD8', stroke: '#B86E24', fg: '#5C340C' },
         care:   { bg: '#F8E1DC', stroke: '#A63A1E', fg: '#68200D' }
       }[st || 'steady'];
-      return `<g><rect x="${x-50}" y="${y-10}" width="100" height="20" rx="10" fill="${c.bg}" stroke="${c.stroke}" stroke-width="1.8"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="8.6" font-weight="800" fill="${c.fg}">${text}</text></g>`;
+      return `<g><rect x="${x-48}" y="${y-10}" width="96" height="20" rx="10" fill="${c.bg}" stroke="${c.stroke}" stroke-width="1.8"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="8.2" font-weight="800" fill="${c.fg}">${text}</text></g>`;
     }
 
     function buildKimberleySVG(dist) {
@@ -492,47 +677,78 @@
       const isMod = dist.key === 'mod';
       const bodyCol = s.body === 'care' ? '#7C4F3E' : s.body === 'steady' ? '#B87434' : '#0F766E';
       const bodyWear = s.body === 'care'
-        ? `<path d="M98 164 L112 170 L106 178" fill="none" stroke="#3B231A" stroke-width="2.5"/><ellipse cx="165" cy="176" rx="14" ry="5" fill="#5C3D28" opacity="0.7"/>`
+        ? `<path d="M128 164 L142 170 L136 178" fill="none" stroke="#3B231A" stroke-width="2.5"/><ellipse cx="195" cy="176" rx="14" ry="5" fill="#5C3D28" opacity="0.7"/>`
         : s.body === 'steady'
-          ? `<ellipse cx="150" cy="178" rx="8" ry="3" fill="#7D5A3B" opacity="0.5"/>`
+          ? `<ellipse cx="180" cy="178" rx="8" ry="3" fill="#7D5A3B" opacity="0.5"/>`
           : '';
       const winCrack = s.mind === 'care'
-        ? `<path d="M186 122 L194 132 L188 140 M194 132 L204 128" fill="none" stroke="#475569" stroke-width="1.8"/>`
+        ? `<path d="M216 122 L224 132 L218 140 M224 132 L234 128" fill="none" stroke="#475569" stroke-width="1.8"/>`
         : '';
       const steam = isHigh
-        ? `<path d="M250 132 Q242 114 256 102 Q264 88 250 74" fill="none" stroke="#6B7280" stroke-width="6" stroke-linecap="round" opacity="0.65"/>`
+        ? `<path d="M280 132 Q272 114 286 102 Q294 88 280 74" fill="none" stroke="#6B7280" stroke-width="6" stroke-linecap="round" opacity="0.65"/>`
         : '';
       const gaugeCol = isHigh ? '#DC2626' : isMod ? '#D97706' : '#16A34A';
       const gaugePct = isHigh ? 86 : isMod ? 58 : 26;
+      const boabLeafCol = isHigh ? '#78716C' : isMod ? '#84A98C' : '#2E6F52';
       return `
-        <rect x="0" y="0" width="360" height="218" fill="${isHigh ? '#B9BEC2' : '#DDF3F5'}"/>
-        <circle cx="308" cy="48" r="20" fill="#F4A261" opacity="0.85"/>
-        <rect x="0" y="182" width="360" height="36" fill="#26A69A" opacity="0.55"/>
-        <path d="M44 218 C38 192, 42 170, 52 156 L38 146 L46 140 L56 150 L62 132 L68 132 L72 150 L82 140 L90 146 L76 156 C86 170, 90 192, 84 218 Z" fill="#7D6250" opacity="0.55"/>
+        <!-- Sky & Sun -->
+        <rect x="0" y="0" width="360" height="218" fill="${isHigh ? '#C2C7CB' : '#DDF3F5'}"/>
+        <circle cx="312" cy="46" r="20" fill="${isHigh ? '#E2E8F0' : '#F4A261'}" opacity="0.9"/>
+        <!-- Distant Roebuck Bay Water & Horizon -->
+        <rect x="0" y="182" width="360" height="36" fill="#26A69A" opacity="0.48"/>
+        <!-- Pindan Red Dirt Track -->
         <rect x="0" y="218" width="360" height="102" fill="#C96F4B"/>
+        <path d="M0 242 Q90 236 180 242 T360 240" fill="none" stroke="#A85535" stroke-width="3" opacity="0.5"/>
+        <!-- CRISP KIMBERLEY BOAB TREE (LEFT FOREGROUND) -->
+        <g id="kimberley-boab">
+          <!-- Root base -->
+          <ellipse cx="52" cy="222" rx="28" ry="6" fill="#9A482A" opacity="0.45"/>
+          <!-- Iconic swollen bottle-shaped trunk -->
+          <path d="M36 222 C28 205, 22 184, 30 162 C36 146, 40 134, 42 122 L62 122 C64 134, 68 146, 74 162 C82 184, 76 205, 68 222 Z" fill="#8C6D59" stroke="#4B382C" stroke-width="2"/>
+          <!-- Bark highlight & texture lines -->
+          <path d="M40 198 C44 186, 42 172, 46 158" fill="none" stroke="#5C4435" stroke-width="1.3" opacity="0.6"/>
+          <path d="M62 204 C59 190, 62 176, 58 160" fill="none" stroke="#5C4435" stroke-width="1.3" opacity="0.6"/>
+          <ellipse cx="44" cy="176" rx="3.5" ry="9" fill="#A68874" opacity="0.5"/>
+          <!-- Gnarled spreading Boab branches -->
+          <path d="M44 124 C34 110, 22 104, 14 96" fill="none" stroke="#4B382C" stroke-width="4" stroke-linecap="round"/>
+          <path d="M48 122 C44 102, 36 88, 28 76" fill="none" stroke="#4B382C" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M52 122 C52 100, 56 86, 54 70" fill="none" stroke="#4B382C" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M58 122 C66 104, 78 92, 86 80" fill="none" stroke="#4B382C" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M60 124 C74 114, 84 108, 94 102" fill="none" stroke="#4B382C" stroke-width="3" stroke-linecap="round"/>
+          <!-- Canopy foliage clusters -->
+          <ellipse cx="22" cy="86" rx="14" ry="8" fill="${boabLeafCol}" opacity="0.85"/>
+          <ellipse cx="46" cy="70" rx="18" ry="10" fill="${boabLeafCol}" opacity="0.9"/>
+          <ellipse cx="76" cy="82" rx="16" ry="9" fill="${boabLeafCol}" opacity="0.88"/>
+          <ellipse cx="90" cy="100" rx="10" ry="6" fill="${boabLeafCol}" opacity="0.8"/>
+          <!-- Hanging Boab nuts -->
+          <ellipse cx="26" cy="96" rx="2.5" ry="4.5" fill="#6B4F3B"/>
+          <ellipse cx="72" cy="93" rx="2.5" ry="4.5" fill="#6B4F3B"/>
+        </g>
+        <!-- Temp Gauge -->
         <g transform="translate(14,14)">
-          <rect x="0" y="0" width="112" height="26" rx="8" fill="#FFF" stroke="#D6CCC2"/>
-          <rect x="8" y="13" width="96" height="6" rx="3" fill="#E5E7EB"/>
+          <rect x="0" y="0" width="114" height="26" rx="8" fill="#FFF" stroke="#D6CCC2"/>
+          <rect x="8" y="13" width="98" height="6" rx="3" fill="#E5E7EB"/>
           <rect x="8" y="13" width="${gaugePct}" height="6" rx="3" fill="${gaugeCol}"/>
           <text x="8" y="10" font-size="7.5" font-weight="800" fill="${gaugeCol}">${isHigh ? 'OVERHEATING' : isMod ? 'WARM' : 'RUNNING COOL'}</text>
         </g>
-        <g transform="${isHigh ? 'rotate(4 180 185)' : ''}">
-          <rect x="86" y="111" width="128" height="46" rx="10" fill="${bodyCol}" stroke="#241F1C" stroke-width="2"/>
-          <rect x="96" y="119" width="34" height="23" rx="4" fill="#FAF5EE"/>
-          <rect x="136" y="119" width="34" height="23" rx="4" fill="#FAF5EE"/>
-          <polygon points="176,119 204,119 210,142 176,142" fill="#FAF5EE"/>
+        <!-- 4WD (shifted slightly right to give Boab full visibility) -->
+        <g transform="translate(26,0) ${isHigh ? 'rotate(3 190 185)' : ''}">
+          <rect x="90" y="111" width="128" height="46" rx="10" fill="${bodyCol}" stroke="#241F1C" stroke-width="2"/>
+          <rect x="100" y="119" width="34" height="23" rx="4" fill="#FAF5EE"/>
+          <rect x="140" y="119" width="34" height="23" rx="4" fill="#FAF5EE"/>
+          <polygon points="180,119 208,119 214,142 180,142" fill="#FAF5EE"/>
           ${winCrack}
-          <rect x="78" y="151" width="196" height="36" rx="10" fill="${bodyCol}" stroke="#241F1C" stroke-width="2.5"/>
+          <rect x="82" y="151" width="196" height="36" rx="10" fill="${bodyCol}" stroke="#241F1C" stroke-width="2.5"/>
           ${bodyWear}
           ${steam}
-          <circle cx="122" cy="192" r="20" fill="#1F2937"/><circle cx="122" cy="192" r="8" fill="#FAF5EE"/>
-          <circle cx="236" cy="192" r="20" fill="#1F2937"/><circle cx="236" cy="192" r="8" fill="#FAF5EE"/>
+          <circle cx="126" cy="192" r="20" fill="#1F2937"/><circle cx="126" cy="192" r="8" fill="#FAF5EE"/>
+          <circle cx="240" cy="192" r="20" fill="#1F2937"/><circle cx="240" cy="192" r="8" fill="#FAF5EE"/>
         </g>
-        ${tag(180, 44,  s.community, '📡 UHF: Mob')}
-        ${tag(290, 62,  s.spirit,    '🔦 Lights: Spirit')}
-        ${tag(72,  82,  s.culture,   '🪃 Map: Culture')}
-        ${tag(180, 248, s.body,      '🚙 Body: ' + s.body)}
-        ${tag(180, 286, s.country,   '🛤️ Track: Pindan')}
+        ${tag(185, 42,  s.community, '📡 UHF: Mob')}
+        ${tag(294, 62,  s.spirit,    '🔦 Lights: Spirit')}
+        ${tag(88,  46,  s.culture,   '🪃 Map: Culture')}
+        ${tag(195, 250, s.body,      '🚙 Body: ' + s.body)}
+        ${tag(195, 288, s.country,   '🛤️ Track: Pindan')}
       `;
     }
 
@@ -616,7 +832,7 @@
       return buildKimberleySVG(dist);
     }
 
-    function setSEWBDomain(id, lvl) { state.sewb[id] = lvl; renderSEWB(); }
+    function setSEWBDomain(id, lvl) { state.sewb[id] = lvl; renderSEWB(); renderClinical(); }
     function renderSEWB() {
       const domains = REGIONS[state.region].domains;
       document.getElementById('sewb-cards').innerHTML = domains.map(d => {
@@ -652,11 +868,11 @@
       document.getElementById('k10-list').innerHTML = K10_QUESTIONS.map((q, i) => `
         <div class="p-3 rounded-xl bg-bg border border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div class="flex items-center gap-2 text-sm font-semibold">
-            <button type="button" onclick="speakText('Question ${i+1}. ${q}')" class="text-xs px-2 py-1 rounded bg-white border border-stone-300">🔊</button>
-            <span>${i+1}. ${q}</span>
+            <button type="button" onclick="speakText('Question ${i+1}. ${q.text}')" class="text-xs px-2 py-1 rounded bg-white border border-stone-300">🔊</button>
+            <span>${i+1}. ${q.text}</span>
           </div>
           <div class="flex flex-wrap gap-1.5">
-            ${opts.map(o => `<button onclick="state.k10[${i}]=${o.v}; renderK10(); renderSEWB();" class="text-xs font-bold px-2.5 py-1.5 rounded-lg border ${state.k10[i]===o.v ? 'bg-charcoal text-white border-charcoal' : 'bg-white border-stone-300'}">${o.l}</button>`).join('')}
+            ${opts.map(o => `<button onclick="state.k10[${i}]=${o.v}; renderK10(); renderSEWB(); renderClinical();" class="text-xs font-bold px-2.5 py-1.5 rounded-lg border ${state.k10[i]===o.v ? 'bg-charcoal text-white border-charcoal' : 'bg-white border-stone-300'}">${o.l}</button>`).join('')}
           </div>
         </div>
       `).join('');
@@ -682,10 +898,71 @@
             ? `<input id="${f.id}" type="text" placeholder="${f.placeholder}" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm" />`
             : `<textarea id="${f.id}" rows="2" placeholder="${f.placeholder}" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>`}
           <div class="flex flex-wrap gap-1.5">
-            ${f.chips.map(c => `<button type="button" onclick="toggleChip('${f.id}', '${c.replace(/'/g, "\'")}')" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-black/15">${c}</button>`).join('')}
+            ${f.chips.map(c => `<button type="button" onclick="toggleChip('${f.id}', '${c.replace(/'/g, "\\'")}')" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-black/15">${c}</button>`).join('')}
           </div>
         </div>
       `).join('');
+    }
+
+    function renderCarerChecklist() {
+      document.getElementById('carer-checklist').innerHTML = CARER_ITEMS.map(item => `
+        <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-amber-200 cursor-pointer hover:bg-amber-50">
+          <input type="checkbox" ${state.carerChecks[item.id] ? 'checked' : ''} onchange="state.carerChecks['${item.id}']=this.checked;" class="mt-0.5 w-4 h-4 accent-amber-700" />
+          <span class="text-xs sm:text-sm text-charcoal leading-snug">${item.label}</span>
+        </label>
+      `).join('');
+    }
+
+    function renderRiskScreen() {
+      document.getElementById('risk-screen-grid').innerHTML = RISK_ITEMS.map(item => `
+        <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition ${state.riskChecks[item.id] ? (item.critical ? 'bg-red-50 border-red-400' : 'bg-amber-50 border-amber-400') : 'bg-bg border-black/10'}">
+          <input type="checkbox" ${state.riskChecks[item.id] ? 'checked' : ''} onchange="state.riskChecks['${item.id}']=this.checked; renderRiskScreen(); renderClinical();" class="mt-0.5 w-4 h-4 accent-red-700" />
+          <span class="text-xs sm:text-sm font-medium text-charcoal leading-snug">${item.label}${item.critical ? ' <span class="text-[10px] font-extrabold text-red-700 uppercase">(Critical)</span>' : ''}</span>
+        </label>
+      `).join('');
+    }
+
+    function buildFormulationText() {
+      const dist = getDistressLevel();
+      const risk = getRiskSummary();
+      const domains = REGIONS[state.region].domains;
+      const strong = domains.filter(d => state.sewb[d.id] === 'strong').map(d => d.name);
+      const care = domains.filter(d => state.sewb[d.id] === 'care').map(d => d.name);
+      const somatic = K10_QUESTIONS.filter((q,i)=>q.cluster==='somatic').reduce((a,_,i)=>a+state.k10[i],0);
+      const anxiety = K10_QUESTIONS.filter((q,i)=>q.cluster==='anxiety').reduce((a,_,i)=>a+state.k10[i],0);
+      const depressive = K10_QUESTIONS.filter((q,i)=>q.cluster==='depressive').reduce((a,_,i)=>a+state.k10[i],0);
+      const setting = document.getElementById('clin-setting')?.value || 'Clinic / Health Service';
+      const age = (document.getElementById('clin-age')?.value || '').trim();
+      return {
+        presenting: `Young person${age ? ` (${age})` : ''} assessed in ${setting} presenting with ${dist.band} (K10 total: ${dist.total}/50). Symptom cluster breakdown: Somatic/fatigue ${somatic}/10, Anxiety/agitation ${anxiety}/20, Depressive/hopelessness ${depressive}/20.`,
+        sewb: `Protective SEWB domains currently strong: ${strong.length ? strong.join(', ') : 'none selected yet'}. Areas of vulnerability / needing immediate support: ${care.length ? care.join(', ') : 'none flagged as acute'}.`,
+        risk: risk.checked.length
+          ? `Structured risk screen flagged ${risk.checked.length} factor(s): ${risk.checked.join('; ')}. Overall triage risk tier is ${risk.tier} (${risk.ats}).`
+          : `No acute risk screen flags ticked at this time. Overall triage risk tier is ${risk.tier} (${risk.ats}).`
+      };
+    }
+
+    function renderClinical() {
+      const risk = getRiskSummary();
+      const form = buildFormulationText();
+      const pill = document.getElementById('triage-pill');
+      pill.style.background = risk.bg;
+      pill.style.color = risk.fg;
+      pill.style.borderColor = risk.border;
+      document.getElementById('triage-pill-label').textContent = risk.tier;
+
+      document.getElementById('clinical-formulation-box').innerHTML = `
+        <p><strong>Presenting Distress Profile:</strong> ${escapeHtml(form.presenting)}</p>
+        <p><strong>Cultural &amp; SEWB Balance:</strong> ${escapeHtml(form.sewb)}</p>
+        <p><strong>Risk &amp; Safety Formulation:</strong> ${escapeHtml(form.risk)}</p>
+      `;
+
+      document.getElementById('clinical-actions-box').innerHTML = `
+        <div class="text-xs font-extrabold uppercase tracking-wider mb-1" style="color:${risk.fg};">${escapeHtml(risk.ats)}</div>
+        <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+          ${risk.actions.map(a => `<li>${escapeHtml(a)}</li>`).join('')}
+        </ul>
+      `;
     }
 
     function renderServices() {
@@ -699,6 +976,8 @@
 
     function buildPrintReport() {
       const dist = getDistressLevel();
+      const risk = getRiskSummary();
+      const form = buildFormulationText();
       const today = new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
       const val = id => escapeHtml((document.getElementById(id)?.value || '').trim()) || '—';
       const svgInner = document.getElementById('sewb-visual').innerHTML;
@@ -706,78 +985,138 @@
       const optLabels = { 1: 'None', 2: 'A little', 3: 'Some', 4: 'Most', 5: 'All' };
       const k10Rows = K10_QUESTIONS.map((q, i) => `
         <tr style="border-bottom:1px solid #e5e7eb;">
-          <td style="padding:3.5px 6px; font-size:9.5px;">${i+1}. ${q}</td>
-          <td style="padding:3.5px 6px; font-size:9.5px; font-weight:700; text-align:right;">${optLabels[state.k10[i]]} (${state.k10[i]}/5)</td>
+          <td style="padding:3px 6px; font-size:9px;">${i+1}. ${q.text}</td>
+          <td style="padding:3px 6px; font-size:9px; font-weight:700; text-align:right;">${optLabels[state.k10[i]]} (${state.k10[i]}/5)</td>
         </tr>
+      `).join('');
+      const carerRows = CARER_ITEMS.map(item => `
+        <div style="font-size:8.8px; margin-bottom:2px;">${state.carerChecks[item.id] ? '☑' : '☐'} ${item.label}</div>
+      `).join('');
+      const riskRows = RISK_ITEMS.map(item => `
+        <div style="font-size:9px; margin-bottom:2px; ${state.riskChecks[item.id] && item.critical ? 'color:#991B1B; font-weight:700;' : ''}">${state.riskChecks[item.id] ? '☑' : '☐'} ${item.label}</div>
       `).join('');
 
       document.getElementById('print-report').innerHTML = `
-        <!-- PAGE 1: USER & FAMILY SAFETY PLAN -->
+        <!-- PAGE 1: YOUTH SAFETY PLAN + PARENT/CARER HOME SAFETY AGREEMENT -->
         <div class="print-page print-page-break" style="font-family:'Plus Jakarta Sans',sans-serif;">
           <div>
-            <div style="display:flex; justify-content:space-between; border-bottom:2px solid #241F1C; padding-bottom:8px; margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; border-bottom:2px solid #241F1C; padding-bottom:6px; margin-bottom:8px;">
               <div>
-                <div style="font-size:9.5px; font-weight:700; text-transform:uppercase; color:#3A6B5C;">Page 1 of 2 • For Me &amp; My Family</div>
-                <h1 style="font-family:'Fraunces',serif; font-size:20px; font-weight:700; margin:2px 0 0 0;">My Safety Plan</h1>
+                <div style="font-size:9px; font-weight:700; text-transform:uppercase; color:#3A6B5C;">Page 1 of 3 • Youth &amp; Family Safety Plan</div>
+                <h1 style="font-family:'Fraunces',serif; font-size:19px; font-weight:700; margin:1px 0 0 0;">My Cultural Safety Plan</h1>
               </div>
-              <div style="text-align:right; font-size:10px; color:#594D46;">
+              <div style="text-align:right; font-size:9.5px; color:#594D46;">
                 <div><strong>Name:</strong> ${val('sp-name')}</div>
                 <div><strong>Date:</strong> ${today}</div>
               </div>
             </div>
-            <div style="border:1px solid #d6ccc2; border-radius:12px; padding:8px; margin-bottom:10px; text-align:center;">
-              <svg viewBox="0 0 360 320" style="width:100%; max-width:290px; height:auto; margin:0 auto; display:block;">${svgInner}</svg>
+            <div style="border:1px solid #d6ccc2; border-radius:10px; padding:5px; margin-bottom:7px; text-align:center;">
+              <svg viewBox="0 0 360 320" style="width:100%; max-width:230px; height:auto; margin:0 auto; display:block;">${svgInner}</svg>
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:10px;">
-              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:8px; padding:8px;"><strong style="color:#B54A2C;">1. Warning Signs</strong><div style="margin-top:3px;">${val('sp-warning')}</div></div>
-              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:8px; padding:8px;"><strong style="color:#2E5A4C;">2. Ways I Stay Steady</strong><div style="margin-top:3px;">${val('sp-coping')}</div></div>
-              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:8px; padding:8px;"><strong>3. Safe Places</strong><div style="margin-top:3px;">${val('sp-places')}</div></div>
-              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:8px; padding:8px;"><strong>4. My Safe Mob &amp; Adults</strong><div style="margin-top:3px;">${val('sp-people')}</div></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:9px; margin-bottom:7px;">
+              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:6px; padding:6px;"><strong style="color:#B54A2C;">1. Warning Signs</strong><div style="margin-top:2px;">${val('sp-warning')}</div></div>
+              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:6px; padding:6px;"><strong style="color:#2E5A4C;">2. Ways I Stay Steady</strong><div style="margin-top:2px;">${val('sp-coping')}</div></div>
+              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:6px; padding:6px;"><strong>3. Safe Places</strong><div style="margin-top:2px;">${val('sp-places')}</div></div>
+              <div style="border:1px solid #e5d8c8; background:#FAF5EE; border-radius:6px; padding:6px;"><strong>4. My Safe Mob &amp; Adults</strong><div style="margin-top:2px;">${val('sp-people')}</div></div>
             </div>
-            <div style="border:1px solid #cce0d4; background:#F2F7F4; border-radius:8px; padding:8px; margin-top:8px; font-size:10px;">
-              <strong style="color:#2E5A4C;">5. What Keeps My Spirit Strong</strong><div style="margin-top:3px;">${val('sp-strength')}</div>
+            <div style="border:1px solid #cce0d4; background:#F2F7F4; border-radius:6px; padding:6px; font-size:9px; margin-bottom:7px;">
+              <strong style="color:#2E5A4C;">5. What Keeps My Spirit Strong:</strong> ${val('sp-strength')}
+            </div>
+            <div style="border:1.5px solid #D97706; background:#FFFBEB; border-radius:8px; padding:7px;">
+              <div style="font-size:9.5px; font-weight:800; color:#92400E; margin-bottom:3px;">PARENT / CARER HOME SAFETY AGREEMENT</div>
+              <div style="font-size:8.8px; margin-bottom:4px;"><strong>Carer:</strong> ${val('carer-name')} (${val('carer-rel')}) &nbsp;|&nbsp; <strong>Phone:</strong> ${val('carer-phone')}</div>
+              ${carerRows}
+              <div style="font-size:8.8px; margin-top:4px;"><strong>Home Actions:</strong> ${val('carer-notes')}</div>
+              <div style="display:flex; justify-content:space-between; font-size:8.5px; margin-top:10px; border-top:1px dashed #D97706; padding-top:4px;">
+                <span>Carer Signature: __________________________</span>
+                <span>Date: ____ / ____ / 20____</span>
+              </div>
             </div>
           </div>
-          <div style="border:1.5px solid #B54A2C; border-radius:8px; padding:8px; font-size:9.5px; display:flex; justify-content:space-between;">
+          <div style="border:1.5px solid #B54A2C; border-radius:6px; padding:6px; font-size:9px; display:flex; justify-content:space-between;">
             <span><strong>24/7 Support:</strong> 13YARN (13 92 76) • Kids Helpline (1800 55 1800) • Lifeline (13 11 14)</span>
             <strong style="color:#B54A2C;">Emergency: 000</strong>
           </div>
         </div>
 
-        <!-- PAGE 2: CLINICAL ASSESSMENT & SAFETY NOTES -->
-        <div class="print-page" style="font-family:'Plus Jakarta Sans',sans-serif;">
+        <!-- PAGE 2: K10, SEWB PROFILE & STRUCTURED RISK TRIAGE -->
+        <div class="print-page print-page-break" style="font-family:'Plus Jakarta Sans',sans-serif;">
           <div>
-            <div style="display:flex; justify-content:space-between; border-bottom:2px solid #241F1C; padding-bottom:8px; margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; border-bottom:2px solid #241F1C; padding-bottom:6px; margin-bottom:10px;">
               <div>
-                <div style="font-size:9.5px; font-weight:700; text-transform:uppercase; color:#B54A2C;">Page 2 of 2 • Clinical Summary</div>
-                <h1 style="font-family:'Fraunces',serif; font-size:19px; font-weight:700; margin:2px 0 0 0;">K10 &amp; SEWB Clinical Notes</h1>
+                <div style="font-size:9px; font-weight:700; text-transform:uppercase; color:#B54A2C;">Page 2 of 3 • Clinic / ED Triage Summary</div>
+                <h1 style="font-family:'Fraunces',serif; font-size:19px; font-weight:700; margin:1px 0 0 0;">K10, SEWB &amp; Risk Assessment</h1>
               </div>
-              <div style="text-align:right; font-size:10px; color:#594D46;">
-                <div><strong>Name:</strong> ${val('sp-name')}</div>
-                <div><strong>Date:</strong> ${today}</div>
+              <div style="text-align:right; font-size:9.5px; color:#594D46;">
+                <div><strong>Name:</strong> ${val('sp-name')} (${val('clin-age')})</div>
+                <div><strong>Setting:</strong> ${val('clin-setting')} | ${today}</div>
               </div>
             </div>
-            <div style="background:${dist.badgeBg}; color:${dist.badgeFg}; border:1.5px solid ${dist.badgeFg}; border-radius:8px; padding:8px 12px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
-              <strong style="font-size:12px;">${dist.band}</strong>
-              <strong style="font-size:18px;">${dist.total} / 50</strong>
+            <div style="background:${risk.bg}; color:${risk.fg}; border:2px solid ${risk.border}; border-radius:8px; padding:8px 12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-size:8.5px; font-weight:800; text-transform:uppercase;">${risk.ats}</div>
+                <div style="font-size:13px; font-weight:800;">Risk Tier: ${risk.tier}</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:8.5px;">K10 Total</div>
+                <div style="font-size:17px; font-weight:800;">${dist.total} / 50</div>
+              </div>
             </div>
-            <table style="width:100%; border-collapse:collapse; border:1px solid #d6ccc2; margin-bottom:12px;">${k10Rows}</table>
-            <div style="border:1px solid #d6ccc2; border-radius:8px; padding:9px; margin-bottom:10px; font-size:9.5px;">
-              <strong style="text-transform:uppercase; font-size:10px;">SEWB Domain Status</strong>
-              <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:4px; margin-top:5px;">
+            <div style="border:1px solid #d6ccc2; border-radius:8px; padding:8px; margin-bottom:8px;">
+              <strong style="font-size:9.5px; text-transform:uppercase; display:block; margin-bottom:4px;">Structured Youth Mental Health &amp; Child Safety Risk Screen</strong>
+              ${riskRows}
+            </div>
+            <table style="width:100%; border-collapse:collapse; border:1px solid #d6ccc2; margin-bottom:8px;">${k10Rows}</table>
+            <div style="border:1px solid #d6ccc2; border-radius:8px; padding:8px; font-size:9px;">
+              <strong style="text-transform:uppercase; font-size:9.5px;">SEWB Domain Status</strong>
+              <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:3px; margin-top:4px;">
                 ${domains.map(d => `<div><strong>${d.name}:</strong> ${state.sewb[d.id] === 'strong' ? 'Strong / Deadly' : state.sewb[d.id] === 'care' ? 'Needs Support' : 'Steady / Alright'}</div>`).join('')}
               </div>
             </div>
-            <div style="border:1px solid #d6ccc2; border-radius:8px; padding:9px; font-size:9.5px; line-height:1.8;">
-              <strong>Clinician / Support Worker Notes:</strong><br/>
-              ___________________________________________________________________________<br/>
-              ___________________________________________________________________________<br/>
-              ___________________________________________________________________________
+          </div>
+          <div style="font-size:8.5px; color:#594D46; display:flex; justify-content:space-between; border-top:1px dashed #d6ccc2; padding-top:5px;">
+            <span>Decision-support aid only — does not replace clinical judgment.</span>
+            <span>Clinician: ${val('clin-worker')}</span>
+          </div>
+        </div>
+
+        <!-- PAGE 3: IN-DEPTH CLINICAL FORMULATION & GUIDELINE NEXT STEPS -->
+        <div class="print-page" style="font-family:'Plus Jakarta Sans',sans-serif;">
+          <div>
+            <div style="display:flex; justify-content:space-between; border-bottom:2px solid #241F1C; padding-bottom:6px; margin-bottom:10px;">
+              <div>
+                <div style="font-size:9px; font-weight:700; text-transform:uppercase; color:#B54A2C;">Page 3 of 3 • Clinical Formulation &amp; Action Plan</div>
+                <h1 style="font-family:'Fraunces',serif; font-size:19px; font-weight:700; margin:1px 0 0 0;">Formulation &amp; Next Steps</h1>
+              </div>
+              <div style="text-align:right; font-size:9.5px; color:#594D46;">
+                <div><strong>Referral/With:</strong> ${val('clin-referral')}</div>
+                <div><strong>Date:</strong> ${today}</div>
+              </div>
+            </div>
+            <div style="border:1px solid #d6ccc2; background:#F8FAFC; border-radius:8px; padding:10px; margin-bottom:10px; font-size:9.5px; line-height:1.45;">
+              <strong style="font-size:10px; text-transform:uppercase; display:block; margin-bottom:4px;">In-Depth Clinical Formulation</strong>
+              <p style="margin:0 0 5px 0;"><strong>Presenting Distress Profile:</strong> ${escapeHtml(form.presenting)}</p>
+              <p style="margin:0 0 5px 0;"><strong>Cultural &amp; SEWB Balance:</strong> ${escapeHtml(form.sewb)}</p>
+              <p style="margin:0 0 5px 0;"><strong>Risk &amp; Safety Formulation:</strong> ${escapeHtml(form.risk)}</p>
+              <p style="margin:0;"><strong>Additional MSE / Observations:</strong> ${val('clin-extra-formulation')}</p>
+            </div>
+            <div style="border:1.5px solid ${risk.border}; background:#fff; border-radius:8px; padding:10px; margin-bottom:10px; font-size:9.5px;">
+              <strong style="font-size:10px; text-transform:uppercase; color:${risk.fg}; display:block; margin-bottom:4px;">Guideline-Aligned Recommended Next Steps (${risk.tier})</strong>
+              <ul style="margin:0; padding-left:16px; line-height:1.5;">
+                ${risk.actions.map(a => `<li>${escapeHtml(a)}</li>`).join('')}
+              </ul>
+            </div>
+            <div style="border:1px solid #d6ccc2; border-radius:8px; padding:10px; font-size:9.5px; min-height:70mm;">
+              <strong style="font-size:10px; text-transform:uppercase; display:block; margin-bottom:4px;">Handover, Referral &amp; Follow-Up Plan</strong>
+              <div style="line-height:1.6;">${val('clin-plan-notes')}</div>
             </div>
           </div>
-          <div style="font-size:9px; color:#594D46; display:flex; justify-content:space-between; border-top:1px dashed #d6ccc2; padding-top:7px;">
-            <span>Zero-Storage Privacy: Generated locally in browser.</span>
-            <span>Review Date: ____ / ____ / 20____</span>
+          <div style="font-size:9px; color:#241F1C; border-top:1.5px solid #241F1C; padding-top:8px;">
+            <div style="display:flex; justify-content:space-between;">
+              <span>Clinician / SEWB Worker Signature: ___________________________</span>
+              <span>Review Date: ____ / ____ / 20____</span>
+            </div>
+            <div style="font-size:8px; color:#594D46; margin-top:4px;">Zero-Storage Privacy: Generated locally in browser RAM. Aligned with Australian Privacy Principles (APPs).</div>
           </div>
         </div>
       `;
@@ -787,14 +1126,19 @@
     function clearAllData() {
       stopNarration();
       state.k10 = Array(10).fill(1);
-      SAFETY_FIELDS.forEach(f => { const el = document.getElementById(f.id); if (el) el.value = ''; });
-      renderK10(); renderSEWB();
+      state.carerChecks = {};
+      state.riskChecks = {};
+      document.querySelectorAll('input[type="text"], input[type="tel"], textarea').forEach(el => el.value = '');
+      renderK10(); renderSEWB(); renderCarerChecklist(); renderRiskScreen(); renderClinical();
     }
 
     window.addEventListener('beforeprint', buildPrintReport);
     setRegion('kimberley');
     renderK10();
     renderSafetyFields();
+    renderCarerChecklist();
+    renderRiskScreen();
+    renderClinical();
   </script>
 </body>
 </html>

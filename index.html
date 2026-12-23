@@ -166,7 +166,7 @@
                 🌅 Kimberley Youth (4WD &amp; Boabs)
               </button>
               <button type="button" onclick="setRegion('fnq')" data-btn="fnq" class="region-btn text-left text-xs font-bold px-3 py-2 rounded-xl border transition">
-                🌴 Far North QLD (Spirit Tree)
+                🌴 FNQ &amp; Townsville (Spirit Tree)
               </button>
               <button type="button" onclick="setRegion('tsi')" data-btn="tsi" class="region-btn text-left text-xs font-bold px-3 py-2 rounded-xl border transition">
                 🏝️ Torres Strait (Dinghy &amp; Fishing)
@@ -179,9 +179,8 @@
           <a href="#step-sewb" id="nav-metaphor" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">1. 4WD Pindan Trip</a>
           <a href="#step-k10" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">2. K10 Check-In</a>
           <a href="#step-safety" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">3. Safety Plan</a>
-          <a href="#step-carer" class="bg-amber-100 text-amber-950 text-xs font-bold px-3 py-2 rounded-xl border border-amber-300">4. Parent / Carer Home Safety</a>
-          <a href="#step-clinical" class="bg-terracottaLight text-terracotta text-xs font-bold px-3 py-2 rounded-xl border border-terracotta/40">5. Risk Triage &amp; Clinical</a>
-          <a href="#step-services" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">6. Support Lines</a>
+          <a href="#step-shared-safety" class="bg-amber-100 text-amber-950 text-xs font-bold px-3 py-2 rounded-xl border border-amber-300">4. Shared Safety, Risk Triage &amp; Clinical</a>
+          <a href="#step-services" class="bg-white/90 text-charcoal text-xs font-bold px-3 py-2 rounded-xl border border-black/10">5. Support Lines</a>
           <button onclick="printSafetyPlan()" class="ml-auto bg-charcoal text-white text-xs font-bold px-3.5 py-2 rounded-xl hover:opacity-90">🖨️ Print / Save 3-Page Clinic PDF</button>
         </nav>
       </div>
@@ -243,46 +242,13 @@
         <div id="safety-plan-fields" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
-      <!-- STEP 4: PARENT / CARER HOME SAFETY RESPONSIBILITIES -->
-      <section id="step-carer" class="bg-amber-50/70 rounded-2xl p-5 sm:p-7 shadow-sm border-2 border-amber-300 space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-900">Step 4 • Shared Home Safety</span>
-            <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">Parent / Carer Home Safety Plan &amp; Responsibilities</h2>
-            <p class="text-xs sm:text-sm text-earth">Young people stay safest when adults at home share responsibility for lethal-means safety, supervision, calm support, and follow-up.</p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white p-4 rounded-xl border border-amber-200">
-          <div>
-            <label for="carer-name" class="block text-xs font-bold text-charcoal mb-1">Parent / Carer Name</label>
-            <input id="carer-name" type="text" placeholder="Full name" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-          </div>
-          <div>
-            <label for="carer-rel" class="block text-xs font-bold text-charcoal mb-1">Relationship to Young Person</label>
-            <input id="carer-rel" type="text" placeholder="e.g. Mum, Dad, Aunty, Nan" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-          </div>
-          <div>
-            <label for="carer-phone" class="block text-xs font-bold text-charcoal mb-1">Best Contact Phone</label>
-            <input id="carer-phone" type="tel" placeholder="04xx xxx xxx" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
-          </div>
-        </div>
-
-        <div id="carer-checklist" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-
-        <div class="bg-white p-4 rounded-xl border border-amber-200 space-y-2">
-          <label for="carer-notes" class="block text-xs font-bold text-charcoal">Specific Home Safety Actions &amp; Who Will Check In</label>
-          <textarea id="carer-notes" rows="2" placeholder="e.g. Medications locked in kitchen top cupboard; Aunty staying overnight; check-in at 7pm &amp; before school..." class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm"></textarea>
-        </div>
-      </section>
-
-      <!-- STEP 5: CLINICIAN / ED TRIAGE, RISK ASSESSMENT & FORMULATION -->
-      <section id="step-clinical" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border-2 border-terracotta/40 space-y-5">
+      <!-- STEP 4: SHARED PARENTAL & CLINICAL RESPONSIBILITY, RISK TRIAGE & FORMULATION -->
+      <section id="step-shared-safety" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border-2 border-amber-400 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-stone-200 pb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Step 5 • Clinic / Health Service / ED Triage</span>
-            <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">Risk Assessment, Triage &amp; Clinical Formulation</h2>
-            <p class="text-xs text-earth mt-0.5">Decision-support aid for qualified clinicians and SEWB workers. Does not replace clinical judgment or local ED/health service escalation protocols.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-900">Step 4 • Shared Parental &amp; Clinical Responsibility (Clinic / Health Service / ED)</span>
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">Joint Safety Agreement, Risk Triage &amp; Clinical Formulation</h2>
+            <p class="text-xs sm:text-sm text-earth mt-0.5">Brings parent/carer home-safety duties and clinician/SEWB triage responsibilities together in one shared plan. Decision-support aid only—does not replace clinical judgment or local escalation protocols.</p>
           </div>
           <div id="triage-pill" class="px-4 py-2 rounded-xl border-2 text-center shrink-0">
             <div class="text-[10px] font-bold uppercase tracking-wider">Suggested Triage</div>
@@ -290,10 +256,10 @@
           </div>
         </div>
 
-        <!-- PATIENT / PRESENTATION META -->
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-bg p-3.5 rounded-xl border border-black/10">
+        <!-- PRESENTATION & SHARED TEAM META -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-bg p-3.5 rounded-xl border border-black/10">
           <div>
-            <label for="clin-age" class="block text-xs font-bold mb-1">Age / DOB</label>
+            <label for="clin-age" class="block text-xs font-bold mb-1">Young Person Age / DOB</label>
             <input id="clin-age" type="text" placeholder="e.g. 14 yrs" oninput="renderClinical()" class="w-full px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-sm" />
           </div>
           <div>
@@ -315,33 +281,60 @@
           </div>
         </div>
 
-        <!-- STRUCTURED RISK SCREEN -->
+        <!-- A. STRUCTURED RISK SCREEN -->
         <div class="space-y-2">
           <h3 class="text-sm font-bold uppercase tracking-wider text-charcoal">A. Structured Youth Mental Health &amp; Child Safety Risk Screen</h3>
           <div id="risk-screen-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
         </div>
 
-        <!-- AUTO-GENERATED IN-DEPTH CLINICAL FORMULATION -->
+        <!-- B. PARENT / CARER HOME SAFETY RESPONSIBILITIES (CO-LOCATED) -->
+        <div class="bg-amber-50/80 rounded-2xl p-4 sm:p-5 border border-amber-300 space-y-4">
+          <div>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-amber-950">B. Parent / Carer Home Safety Plan &amp; Responsibilities</h3>
+            <p class="text-xs text-earth mt-0.5">Adults at home share responsibility with the clinical team for lethal-means restriction, supervision, calm support, and follow-up.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white p-3.5 rounded-xl border border-amber-200">
+            <div>
+              <label for="carer-name" class="block text-xs font-bold text-charcoal mb-1">Parent / Carer Name</label>
+              <input id="carer-name" type="text" placeholder="Full name" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
+            </div>
+            <div>
+              <label for="carer-rel" class="block text-xs font-bold text-charcoal mb-1">Relationship to Young Person</label>
+              <input id="carer-rel" type="text" placeholder="e.g. Mum, Dad, Aunty, Nan" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
+            </div>
+            <div>
+              <label for="carer-phone" class="block text-xs font-bold text-charcoal mb-1">Best Contact Phone</label>
+              <input id="carer-phone" type="tel" placeholder="04xx xxx xxx" class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm" />
+            </div>
+          </div>
+          <div id="carer-checklist" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+          <div class="bg-white p-3.5 rounded-xl border border-amber-200 space-y-1.5">
+            <label for="carer-notes" class="block text-xs font-bold text-charcoal">Specific Home Safety Actions &amp; Who Will Check In</label>
+            <textarea id="carer-notes" rows="2" placeholder="e.g. Medications locked in kitchen top cupboard; Aunty staying overnight; check-in at 7pm &amp; before school..." class="w-full px-3 py-2 rounded-lg border border-stone-300 text-sm"></textarea>
+          </div>
+        </div>
+
+        <!-- C. AUTOMATED IN-DEPTH CLINICAL FORMULATION -->
         <div class="space-y-2">
-          <h3 class="text-sm font-bold uppercase tracking-wider text-charcoal">B. Automated Clinical Formulation (Live Synthesis)</h3>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-charcoal">C. Automated Clinical Formulation (Live Synthesis)</h3>
           <div id="clinical-formulation-box" class="p-4 rounded-xl bg-surface/60 border border-black/15 text-sm text-charcoal space-y-2 leading-relaxed"></div>
         </div>
 
-        <!-- GUIDELINE-ALIGNED NEXT STEPS -->
+        <!-- D. GUIDELINE-ALIGNED NEXT STEPS -->
         <div class="space-y-2">
-          <h3 class="text-sm font-bold uppercase tracking-wider text-charcoal">C. Recommended Next Steps (Guideline-Aligned)</h3>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-charcoal">D. Recommended Next Steps (Guideline-Aligned)</h3>
           <div id="clinical-actions-box" class="p-4 rounded-xl bg-white border-2 border-stone-300 text-sm text-charcoal space-y-2"></div>
         </div>
 
-        <!-- CLINICIAN ADDITIONAL NOTES -->
+        <!-- E. CLINICIAN ADDITIONAL NOTES & HANDOVER -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div>
             <label for="clin-extra-formulation" class="block text-xs font-bold mb-1">Additional Clinician Observations / Mental State Exam (MSE)</label>
             <textarea id="clin-extra-formulation" rows="3" placeholder="Appearance, affect, speech, thought content, insight, cultural strengths noted during yarn..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
           </div>
           <div>
-            <label for="clin-plan-notes" class="block text-xs font-bold mb-1">Agreed Handover, Referral &amp; Follow-Up Plan</label>
-            <textarea id="clin-plan-notes" rows="3" placeholder="Warm handover to, appointment date/time, transport support, 24–72h follow-up responsibility..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
+            <label for="clin-plan-notes" class="block text-xs font-bold mb-1">Agreed Handover, Referral &amp; Follow-Up Plan (Shared Responsibility)</label>
+            <textarea id="clin-plan-notes" rows="3" placeholder="Warm handover to, appointment date/time, transport support, parent/clinician follow-up roles..." class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white text-sm"></textarea>
           </div>
         </div>
 
@@ -351,7 +344,7 @@
         </div>
       </section>
 
-      <!-- STEP 6: SERVICES -->
+      <!-- STEP 5: SERVICES -->
       <section id="step-services" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-black/10 space-y-4">
         <h2 class="text-xl sm:text-2xl font-display font-bold text-charcoal">24/7 &amp; Local Support Services</h2>
         <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
@@ -428,6 +421,8 @@
           { id: 'spirit', emoji: '🔦', name: 'Spirit & Old People', mapLabel: 'Headlights & beacon' }
         ],
         services: [
+          { name: 'WA Child & Adolescent Mental Health Service (CAMHS) – Kimberley', phone: '(08) 9194 2640', note: 'Government specialist child & youth mental health (WA Country Health Service).' },
+          { name: 'WA Mental Health Emergency Response Line (RuralLink)', phone: '1800 552 002', note: '24/7 government rural & remote mental health crisis line (after hours & weekends).' },
           { name: 'BRAMS (Broome Regional Aboriginal Medical Service)', phone: '(08) 9194 4800', note: 'SEWB & youth support in Broome.' },
           { name: 'headspace Broome', phone: '(08) 9193 6222', note: 'Free youth mental health (12–25).' },
           { name: '13YARN', phone: '13 92 76', note: '24/7 confidential First Nations crisis line.' },
@@ -436,13 +431,13 @@
         ]
       },
       fnq: {
-        badge: '🌴 Far North QLD Youth • Spirit Tree Edition',
-        heading: 'FNQ Youth SEWB Check-In & Safety Plan',
-        subtitle: "Whichway! Your Rainforest Spirit Tree shows how each part of life is going — when a circle needs support, you'll see cracks, bare branches, or dry roots.",
+        badge: '🌴 FNQ & Townsville Youth • Spirit Tree Edition',
+        heading: 'FNQ & Townsville Youth SEWB Check-In & Safety Plan',
+        subtitle: "Whichway! Covering Far North Queensland & Townsville. Your Rainforest Spirit Tree shows how each part of life is going — when a circle needs support, you'll see cracks, bare branches, or dry roots.",
         navMetaphor: '1. Spirit Tree',
         metaphorTitle: 'Your Rainforest & Reef Spirit Tree',
         voice: {
-          greeting: 'Whichway! Welcome to your Far North Queensland check-in. Nothing here is saved online.',
+          greeting: 'Whichway! Welcome to your Far North Queensland and Townsville check-in. Nothing here is saved online.',
           step1: 'Step one. Tap how each part of your life feels. Your Spirit Tree shows wear on the trunk, branches, and roots when things feel heavy.',
           k10Intro: 'Step two. Over the past four weeks, tap how often things felt heavy. Press the speaker button anytime.',
           safety: 'Step three. Your safety plan. Tap the picture buttons or press Speak.'
@@ -457,8 +452,13 @@
           { id: 'spirit', emoji: '✨', name: 'Spirit & Old People', mapLabel: 'Deep taproot' }
         ],
         services: [
-          { name: 'Wuchopperen Health Service (Cairns)', phone: '(07) 4080 1000', note: 'Aboriginal & TSI health and SEWB.' },
-          { name: 'headspace Cairns', phone: '(07) 4041 3780', note: 'Free youth mental health support.' },
+          { name: 'Queensland Health – Child & Youth Mental Health (CYMHS) Cairns', phone: '(07) 4226 3100', note: 'Government specialist child & youth mental health (Cairns & Hinterland HHS).' },
+          { name: 'Queensland Health – Child & Youth Mental Health (CYMHS) Townsville', phone: '(07) 4433 9000', note: 'Government specialist child & youth mental health (Townsville HHS).' },
+          { name: '1300 MH CALL (QLD Health Mental Health Access)', phone: '1300 642 255', note: '24/7 confidential Queensland Government mental health triage & crisis line.' },
+          { name: 'Wuchopperen Health Service (Cairns)', phone: '(07) 4080 1000', note: 'Aboriginal & TSI health and SEWB (Cairns).' },
+          { name: 'TAIHS (Townsville Aboriginal & Islanders Health Services)', phone: '(07) 4759 4000', note: 'Aboriginal & TSI health and SEWB (Townsville).' },
+          { name: 'headspace Cairns', phone: '(07) 4041 3780', note: 'Free youth mental health support (Cairns).' },
+          { name: 'headspace Townsville', phone: '(07) 4799 1799', note: 'Free youth mental health support (Townsville).' },
           { name: '13YARN', phone: '13 92 76', note: '24/7 confidential First Nations crisis line.' },
           { name: 'Kids Helpline', phone: '1800 55 1800', note: '24/7 support (ages 5–25).' },
           { name: 'Lifeline', phone: '13 11 14', note: '24/7 crisis support.' }
@@ -486,7 +486,9 @@
           { id: 'spirit', emoji: '✨', name: 'Spirit & Old People', mapLabel: 'Stars & nav light' }
         ],
         services: [
-          { name: 'Torres & Cape Hospital & Health Service', phone: '(07) 4030 6100', note: 'Regional health & SEWB support.' },
+          { name: 'Queensland Health – Child & Youth Mental Health (CYMHS)', phone: '1300 642 255', note: 'Government specialist child & youth mental health via 1300 MH CALL / Torres & Cape HHS.' },
+          { name: '1300 MH CALL (QLD Health Mental Health Access)', phone: '1300 642 255', note: '24/7 confidential Queensland Government mental health triage & crisis line.' },
+          { name: 'Torres & Cape Hospital & Health Service', phone: '(07) 4030 6100', note: 'Regional government health & SEWB support.' },
           { name: 'headspace National / eheadspace', phone: '1800 650 890', note: 'Free online & phone support (12–25).' },
           { name: '13YARN', phone: '13 92 76', note: '24/7 confidential First Nations crisis line.' },
           { name: 'Kids Helpline', phone: '1800 55 1800', note: '24/7 support (ages 5–25).' },
